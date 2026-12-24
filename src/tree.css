@@ -12,7 +12,6 @@
   --nav-item-background-active: transparent;
   --nav-item-background-selected: transparent;
   --sk-row-pad: 5px;
-  --sk-row-mark: inset 2px 0 var(--sk-link);
   --sk-row-height: 30px;
   --nav-item-children-margin-start: var(--sk-tree-step);
   --nav-item-children-padding-start: 0;
@@ -62,7 +61,7 @@
   padding-block: var(--sk-row-pad);
   margin-block: 0;
   font-size: var(--sk-tree-font);
-  line-height: 1.35;
+  line-height: var(--line-height-tight);
   container-type: inline-size;
   isolation: isolate;
   box-sizing: content-box;
@@ -73,6 +72,10 @@
 
 .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content, input) {
   font-size: var(--sk-tree-font);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-file-title-content {
+  font-weight: 400;
 }
 
 .nav-files-container .nav-folder-title {
@@ -88,10 +91,9 @@
   position: absolute;
   inset-block: -1px;
   inset-inline-end: 1px;
-  inline-size: calc(100cqi + 14px);
+  inline-size: calc(100cqi + 14px + var(--sk-tree-shift, 0px));
   border-radius: var(--nav-item-radius);
   background-color: var(--sk-row-fill, transparent);
-  box-shadow: var(--sk-row-edge, none);
   z-index: -1;
   pointer-events: none;
 }
@@ -115,13 +117,8 @@
 .nav-files-container .nav-file.is-active > .nav-file-title,
 .nav-files-container .nav-file-title.is-active {
   --sk-row-fill: var(--sk-tree-current);
-  --sk-row-edge: var(--sk-row-mark);
 
   font-weight: 600;
-}
-
-.nav-files-container:dir(rtl) {
-  --sk-row-mark: inset -2px 0 var(--sk-link);
 }
 
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {

@@ -1,4 +1,4 @@
-import {navigation,documentLayout} from './regressions.mjs';
+import {navigation,documentLayout,inlineSpacing,graphAndDrawers,quoteAccents,desktopControls} from './regressions.mjs';
 import {lists,bodySizes} from './lists.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -15,11 +15,17 @@ const bodyClasses='is-ios is-phone is-mobile has-native-chrome is-floating-nav h
 
 async function panes(page){
   let count=0;
+  await page.evaluate(()=>{
+    const leaf=document.querySelector('[data-type="markdown"]');
+    leaf.querySelector('.markdown-source-view').classList.add('is-readable-line-width');
+    leaf.insertAdjacentHTML('afterbegin','<div class="view-header"><div class="view-header-left"></div><div class="view-header-title-container"><div class="view-header-title-parent"><b class="view-header-breadcrumb">Walks</b></div><div class="view-header-title">Jetty</div></div><div class="view-actions"></div></div>');
+    document.head.insertAdjacentHTML('beforeend','<style>.view-header-title-container{display:flex;flex:1 1 auto;min-width:0;justify-content:center;overflow:hidden}[data-type="markdown"] .view-actions{margin-inline-start:auto;min-width:236px;border:1px solid transparent}.view-header-breadcrumb{padding:0 4px}</style>');
+  });
   const cases=[
     [469,669,'leading'],[469,669,'trailing'],[469,669,'trailing',true],[469,669,'leading'],
     [466,678,'trailing'],[466,678,'leading'],[951,669,'trailing',true],
     [951,669,'trailing',true,'left'],[951,669,'trailing',false,'right'],
-    [320,568,'none'],[390,844,'none'],[469,669,'trailing',false,'',1.5],
+    [320,568,'none'],[393,852,'none'],[852,393,'none'],[469,669,'trailing',false,'',1.5],
     [469,669,'trailing',true,'',2],[320,568,'none',false,'',2]
   ];
   for(const [width,height,rail,marked=false,pinned='',scale=1] of cases){
@@ -29,6 +35,12 @@ async function panes(page){
       const q=s=>document.querySelector(s);
       document.body.className=classes+' theme-dark'+(rail==='none'?'':' has-'+rail+'-rail')+(width>=800?' is-fold-open':'');
       document.body.style.setProperty('--preferred-text-scale',scale);
+      if(rail==='none')document.body.classList.remove('has-native-bar');
+      for(const edge of ['left','right']){
+        const name='--safe-area-inset-'+edge;
+        if(rail==='none'&&width===852)document.body.style.setProperty(name,'59px');
+        else document.body.style.removeProperty(name);
+      }
       q('.workspace-tabs').classList.toggle('mod-beside-rail',marked);
       q('.workspace-drawer')?.remove();
       q('.workspace').className='workspace';
@@ -57,6 +69,7 @@ async function panes(page){
           buttons:[...document.querySelectorAll('.empty-state-action')].map(n=>{
             const r=n.getBoundingClientRect();return [r.x+r.width/2,r.height,r.height-2*parseFloat(getComputedStyle(n).borderTopWidth)]}),
           header:bounds('.view-header-title-container span'),root:bounds('.mod-root'),
+          path:bounds('.view-header-title-parent'),
           size:getComputedStyle(q('#reading')).fontSize,
           family:getComputedStyle(q('#reading')).fontFamily,
           loaded:[...document.fonts].some(f=>f.family.includes('skepvox')&&f.status==='loaded')};
@@ -73,14 +86,23 @@ async function panes(page){
         const [x,w,end,h]=data[item];
         assert.ok(x>=left&&end<=right+1&&w>120&&h>0,id+' '+item+' '+data[item]);
       }
-      if(rail!=='none'){
-        near(data.read[1],data.live[1],id+' editing width');
-        near(data.read[0],data.live[0],id+' numbered origin');
-        if(rail==='leading')near(data.read[0],left+40,id+' rail reserve');
+      near(data.path[0],data.read[0],id+' path at first word');
+      near(data.read[1],data.live[1],id+' editing width');
+      near(data.read[0],data.live[0],id+' numbered origin');
+      if(rail==='leading')near(data.read[0],left+40,id+' rail reserve');
+      if(rail==='none'){
+        for(const view of ['read','live','plain','source']){
+          near(data[view][0],width-data[view][2],id+' centered '+view);
+        }
+      }
+      if(width===393)near(data.read[1],313,'portrait column');
+      if(width===852){
+        near(data.read[0],99,'landscape left inset');
+        near(width-data.read[2],99,'landscape right inset');
       }
       near(data.read[1],data.plain[1],id+' no numbers width');
       near(data.read[0],data.plain[0],id+' start');
-      near(data.read[3],rail==='none'?data.plain[3]:data.live[3],id+' wraps');
+      near(data.read[3],data.live[3],id+' wraps');
       if(width===469)near(data.read[1],327,id+' 327px');
       if(rail!=='none'){
         assert.ok(data.numbers[0]>=left-1&&data.numbers[2]<=right+1,id+' gutter');
@@ -134,17 +156,74 @@ async function files(page){
         ctx.fillStyle=getComputedStyle(document.querySelector('.nav-folder-title-content'),'::before').backgroundColor;
         ctx.fillRect(0,0,1,1);
         const tint=[...ctx.getImageData(0,0,1,1).data].slice(0,3);
-        return {tint,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
+        const tag=document.createElement('div');
+        tag.className='markdown-rendered';
+        document.body.append(tag);
+        const paint=prop=>{
+          tag.style.color='var(--tag-'+prop+')';
+          ctx.fillStyle=getComputedStyle(tag).color;
+          ctx.fillRect(0,0,1,1);
+          return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
+        };
+        const [ink,fill,hover]=['color','background','background-hover'].map(paint);
+        tag.style.color='';
+        tag.innerHTML='<a class="tag" style="background:var(--tag-background)"></a>'+
+          '<a class="internal-link" style="color:var(--link-color);text-decoration:var(--link-decoration)"></a>'+
+          '<a class="internal-link is-unresolved" style="color:var(--link-unresolved-color)"></a>'+
+          '<div class="workspace-leaf-content" data-type="backlink"><span class="search-result-file-matched-text"></span></div>'+
+          '<div class="workspace-leaf-content" data-type="outline"><div class="tree-item-self is-active"></div></div>';
+        const style=selector=>getComputedStyle(tag.querySelector(selector));
+        const wash=style('.tag').backgroundColor;
+        const active=document.querySelector('.nav-file-title');
+        active.classList.add('is-active');
+        const sameWash=[getComputedStyle(active,'::after').backgroundColor,style('.tree-item-self').backgroundColor].every(fill=>fill===wash);
+        const match=style('.search-result-file-matched-text');
+        const marker=[match.color,match.backgroundColor].map(color=>{
+          ctx.fillStyle=color;
+          ctx.fillRect(0,0,1,1);
+          return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
+        });
+        active.classList.remove('is-active');
+        const resolved=style('.internal-link'),missing=style('.is-unresolved');
+        const links=[resolved.color,missing.color,resolved.textDecorationLine,missing.textDecorationLine,missing.textDecorationStyle];
+        const color=name=>{
+          tag.style.color='var(--'+name+')';
+          return getComputedStyle(tag).color;
+        };
+        const graph=['graph-node','graph-node-unresolved'].map(color);
+        const expected=['sk-accent-ink','text-muted'].map(color);
+        tag.remove();
+        return {tint,ink,fill,hover,links,sameWash,marker,graph,expected,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
           scroll:nav.scrollWidth-nav.clientWidth};
       },{mode,accent});
       const img=await screen(page);
       assert.deepEqual(px(img,420,15),colors[mode]);
       assert.equal(tree.scroll,0);
+      assert.deepEqual(tree.graph,tree.expected,'existing and missing graph nodes');
       assert.notEqual(tree.folders[0].shape,tree.folders[1].shape);
       const surface=px(img,2,2),a=luminance(tree.tint),b=luminance(surface);
       assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=3,'folder contrast '+mode+' '+accent);
       if(accent==='#8a5cf5')assert.ok(tree.tint[2]>tree.tint[0]&&tree.tint[0]>tree.tint[1],'violet tint');
       if(accent==='#047857')assert.ok(tree.tint[1]>tree.tint[2]&&tree.tint[2]>tree.tint[0],'teal tint');
+      assert.ok(tree.sameWash,'matching tag, note and outline fills');
+      const [label,mark]=tree.marker.map(luminance);
+      assert.ok((Math.max(label,mark)+.05)/(Math.min(label,mark)+.05)>=4.5,'backlink contrast');
+      assert.ok(Math.abs(mark-b)>Math.abs(luminance(tree.fill)-b),'backlink stronger than tag');
+      assert.deepEqual(tree.links.slice(0,2),tree.expected,'resolved and missing note colors');
+      assert.notEqual(tree.links[0],tree.links[1]);
+      assert.deepEqual(tree.links.slice(2),['none','underline','dotted']);
+      for(const fill of [tree.fill,tree.hover]){
+        const x=luminance(tree.ink),y=luminance(fill);
+        assert.ok((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'tag contrast '+mode+' '+accent);
+      }
+      const [red,green,blue]=tree.ink;
+      if(accent==='#8a5cf5')assert.ok(blue>red&&red>green,'violet tag');
+      if(accent==='#047857')assert.ok(green>blue&&blue>red,'teal tag');
+      for(const [i,v] of tree.fill.entries()){
+        // Mixing precedes conversion to the canvas's bounded RGB channels.
+        const expected=tree.ink[i]*.11+colors[mode][i]*.89;
+        assert.ok(Math.abs(v-expected)<4,'tag wash '+[mode,accent,v,expected]);
+      }
       for(const f of tree.folders){
         assert.deepEqual(px(img,f.x+7,f.y+9),tree.tint,mode+' '+accent);
         for(let y=0;y<16;y++)for(let x=0;x<16;x++){
@@ -186,12 +265,18 @@ for(const engine of [chromium,webkit]){
     const count=await panes(page);
     await page.setContent(host);
     await page.addStyleTag({content:css});
+    const quotes=await quoteAccents(page,bodyClasses);
+    await page.setContent(host);
+    await page.addStyleTag({content:css});
     await documentLayout(page,bodyClasses);
     await lists(page);
     const sizeChecks=await bodySizes(page,bodyClasses);
+    await inlineSpacing(page,bodyClasses);
     await navigation(page,bodyClasses);
     await files(page);
+    await graphAndDrawers(page,bodyClasses);
+    await desktopControls(page);
     assert.deepEqual(requests,[]);
-    console.log(engine.name(),browser.version(),count+' layout frames, 6 list checks, '+sizeChecks+' text size checks, 12 tree paints, folder transitions, metadata, title and task positions, no requests');
+    console.log(engine.name(),browser.version(),count+' layout frames, 6 list checks, '+sizeChecks+' text size checks, 12 tree paints, '+quotes+' quote accent checks, folder transitions, metadata, tag gaps, highlights, title and task positions, graph and drawer geometry, desktop controls, no requests');
   } finally {await browser.close()}
 }

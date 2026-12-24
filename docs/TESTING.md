@@ -11,27 +11,50 @@ On macOS, Obsidian 1.16.2 loaded the packaged stylesheet in an isolated local va
 - Separately used the app's Reading view toggle at six scroll offsets in Jetty, at 1152 × 650 and 14 px. The same heading stayed at a document coordinate of 519 CSS pixels, rounded to the nearest pixel. At offsets 0, 75 and 430 its screen position stayed fixed. At 325 and 360 it moved by 1 and 10 px in the editor. When the viewport began partway through the image at offset 190, the editor scrolled to 238. Each return to Reading restored the starting position. The theme does not control the editor's scroll restoration.
 - Compared the first digit, bullet and checkbox to their guides in the nested list note. The largest measured offset was under 0.06 CSS pixels. Checked a list crossing from 99 to 100 and an unfinished child below a checked parent. The table in Measure matched between Reading and Live Preview in width to within 0.02 CSS pixels.
 - Opened a [root note at the end of Files](./images/folder-states.png). Both rounded ends of its highlight were visible. The expanded empty folder used a different shape from both its closed neighbor and its expanded parent.
-- Checked [editable fields](./images/properties.png) and [YAML](./images/frontmatter.png) with the inline title visible. The title, date, list of aliases and property controls are examples. The form can take a different amount of space from its YAML source.
+- Compared [Properties in Reading](./images/properties.png) with [source frontmatter in Live Preview](./images/frontmatter.png). The 12 pairs included light and dark schemes, the inline title on and off, and 14, 16 and 20 px text. The two delimiters and three fields stayed within 0.02 px horizontally and 0.10 px vertically. The app formats dates and link labels in Reading. Long values and multiline lists can use different numbers of lines. The editor also shows literal Markdown syntax in Source mode.
+- Measured the first folder in the path against the start of the text in Reading and Live Preview at window widths of 680, 1024, 1152, 1440 and 1920 px. Repeated the checks at default zoom and at approximately 83% zoom. With the bundled typeface and readable line length, their horizontal positions differed by less than 0.02 px.
+- Used [28 tags in one paragraph](./images/tags.png). At 14 px, the gaps measured 3.5 px across and 3.7 px down. Checked for overlap at 16 and 20 px too. The two highlights retained their colors and the final period stayed outside the green highlight. The small extension at either end is relative to the font size. Its distance from punctuation depends on the font and glyph.
+- Checked 20 px icons for the upper sidebar controls and 18 px icons for the ribbon and Files actions. The Files actions start on the left. The document tabs use the native bottom corners. Reviewed both ends of the active tab with one note open and with Graph View in a second tab.
+- In [Graph View](./images/graph-dark.png), the title centered at x = 773 in an 854 px pane starting at x = 346. With orphan notes hidden, 83 notes used the softened accent and nine missing notes stayed gray. Changing the accent from violet to [teal](./images/graph-teal.png) also changed the color of the line beside a quotation in the note.
 
 ### Automated checks
 
 Run `npm run check` with the [development setup](../README.md#development). The build verifies metadata, original icon paths, all 23 masks, embedded fonts, attribution and color contrast. The Chromium and WebKit fixtures block network requests.
 
-Each engine checks 42 layout frames, six guide layouts, 24 text sizing cases and 12 tree renders. The fixtures also test the first word of a task, a heading after an invisible node, compact sizing with and without explicit font sizes, five-digit numbers, header insets, and raw and rendered field sizes. A 469 px split pane with a simulated 84 px leading rail places Reading and Live Preview at x = 124 with a 327 px column, with and without line numbers. The trailing pane keeps x = 18.
+Each engine checks 45 layout frames, six guide layouts, 24 text sizing cases and 12 tree renders. The fixtures also test the first word of a task, a heading after an invisible node, compact sizing with and without explicit font sizes, five-digit numbers, header insets, and raw and rendered field sizes. A 469 px split pane with a simulated 84 px leading rail places Reading and Live Preview at x = 124 with a 327 px column, with and without line numbers. The trailing pane keeps x = 18.
 
 A separate tree test checks the open, closed and empty shapes, adding and removing a child, missing children containers, five combinations of cached padding and margin, and scrolling until the last item clears a simulated floating control. The test reads rendered pixels in both schemes. In a separate 1,500-folder fixture, both engines also updated the icon on each of 75 cycles of adding and removing a first child. This check exercises CSS state changes in a browser. It does not measure the speed of a vault with 1,500 folders.
 
-The stylesheet has eight advisory warnings from the Obsidian Stylelint configuration. Three scoped `!important` rules counter inline offsets for two list indents and the Reading spacer. Four local `:has()` checks cover direct folder contents, the next indented list item and the adjacent header. The remaining advisory concerns `hanging-punctuation`. WebKit can disable hanging punctuation, and engines without the property ignore it.
+The theme also checks 24 combinations of tag layout and type size in each engine. Six accents in two schemes cover the tint and contrast of folders, tags, active files, outline entries and matching links. The tag color has a contrast ratio of at least 4.5 to 1 against its regular and hover backgrounds in these cases. A missing note has a dotted underline even if its color is similar to the selected accent.
+
+Each engine changes the accent in place across seven layouts, two schemes and four colors, including bright yellow and magenta. The 56 combinations check the computed borders of rendered quotes, nested quotes and editor markers against the softened accent. Callouts keep their own color. Separate tests cover desktop icon sizes, active tab corners, drawer clearances, folder positions and equal insets around the selected root note.
+
+Stylelint reported 14 advisories and no errors. Three scoped `!important` rules counter inline offsets for two list indents and the Reading spacer. Nine `:has()` checks cover folder contents, adjacent list items, tag spacing, readable line length and the header spacer. Two compatibility warnings concern dotted underlines and hanging punctuation. Both engines rendered the dotted state. Engines without hanging punctuation support ignore that property.
 
 ### Device coverage
 
-The phone results below describe 1.0.0. Simulated panes cannot establish how the native toolbar, keyboard, picker or gestures behave on a physical phone.
+The physical checks used the native interface and an isolated local vault without snippets or community plugins. All measurements are CSS pixels before device rounding.
+
+#### iPhone Duo
+
+- On the unfolded screen, Reading and Live Preview started at x = 99.09 with a 646.8 px writing column. The first folder in the path lined up with the note. With Files pinned on the left, the path and note started at x = 493.5. With Backlinks pinned on the right, both started at x = 18.
+- Each half of equal Split View measured 469 × 669. The writing column stayed 327 px wide with line numbers on and off. The text started at x = 124 on the left and x = 18 on the right. The gutter follows the side rail. The unfolded screen used the phone tab switcher, with one of two open notes visible at a time.
+- In the pinned Files pane, the first folder moved up 26 px. Its row stayed 34 px tall. The selected root note retained a 16 px inset at each end. An open empty folder used a hollow back.
+- On the folded screen, the first row of Files moved from y = 50 to 78 to clear the native vault name. The first row on the right moved from y = 76 to 32. The graph title centered at x = 191 in the space beside the rail. Checked the note path, Properties, line numbers, links and wrapped tags.
+- These checks took place during development. The final 3 px change to the horizontal position of the folder icons on phones with a rail and the change to quote color were checked in the browser fixtures. We did not reconnect the Duo for those changes.
+
+#### iPhone 15 Pro
+
+- Used Obsidian 1.16.2 build 436 on iOS 27.3 in portrait (393 × 852) and both landscape orientations (852 × 393). In portrait the path, heading and banner started at x = 40. The banner measured 313 px across. In landscape it measured 654 px with 99 px on each side. Reading and Live Preview gave the same measurements.
+- In all three positions the folder icons lined up with the start of the vault name to within one physical pixel. In landscape the first folder row began at y = 74 below the vault switcher. The selected root note retained a 16 px inset at both ends in light and dark mode.
+- With the inline title enabled, compared Properties and source frontmatter in both views. The five short metadata lines aligned within 0.1 px vertically. Reading formatted the date and displayed the link label. The editor preserved the stored characters.
+- The 28 tags wrapped to 11 lines in the centered portrait column and five in landscape. The gaps measured about 2.8 px in each direction. Checked the two drawers, Graph View and switching between two open notes in the phone tab switcher.
 
 ## 1.0.0
 
 The [phone gallery](./SCREENSHOTS.md#iphone-duo) and original list comparisons show version 1.0.0. The following measurements describe that build.
 
-## Physical iPhone Duo
+### Physical iPhone Duo
 
 Tested Obsidian 1.16.2 build 436 on iOS 27.4 with the native interface, no enabled snippets and no community plugins. An isolated local vault held the same note and release files as the desktop test. Both theme files matched the release before and after testing.
 

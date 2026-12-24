@@ -1308,6 +1308,8 @@ body.theme-dark {
   --sk-marker: #7896be;
   --sk-folder-min: 0.60;
   --sk-folder-max: 0.72;
+  --sk-accent-ink-min: 0.74;
+  --sk-accent-ink-max: 0.81;
   --sk-hover: #211b2e;
   --sk-raised: #1c1825;
   --sk-rule: #2a2536;
@@ -1363,6 +1365,8 @@ body.theme-light {
   --sk-marker: #515f79;
   --sk-folder-min: 0.40;
   --sk-folder-max: 0.53;
+  --sk-accent-ink-min: 0.39;
+  --sk-accent-ink-max: 0.45;
   --sk-hover: #edebf3;
   --sk-raised: #fff;
   --sk-rule: #ddd9e6;
@@ -1398,11 +1402,12 @@ body:is(.theme-dark, .theme-light) {
   --text-selection: var(--sk-selected);
   --text-success: var(--sk-green);
   --text-warning: var(--sk-sand);
-  --link-color: var(--sk-link);
-  --link-color-hover: var(--sk-mint);
+  --link-color: var(--sk-accent-ink);
+  --link-color-hover: color-mix(in srgb, var(--sk-accent-ink) 75%, var(--text-normal));
   --link-external-color: var(--sk-cyan);
   --link-external-color-hover: var(--sk-mint);
-  --link-unresolved-color: var(--sk-rose);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-decoration-color: var(--text-muted);
   --link-unresolved-opacity: 1;
   --background-modifier-hover: var(--sk-hover);
   --background-modifier-active-hover: var(--sk-selected);
@@ -1446,11 +1451,16 @@ body:is(.theme-dark, .theme-light) {
   --h5-color: var(--sk-wheat);
   --h6-color: var(--sk-lilac);
   --sk-folder: var(--text-muted);
+  --sk-accent-ink: var(--text-normal);
 }
 
 @supports (color: color-mix(in srgb, #111, #fff)) {
   body:is(.theme-dark, .theme-light) {
+    --sk-wash: color-mix(in srgb, var(--sk-accent-ink) 11%, var(--background-primary));
+    --sk-tree-current: var(--sk-wash);
+    --sk-tree-selected: var(--sk-wash);
     --sk-folder: color-mix(in srgb, var(--sk-accent) 20%, var(--text-muted));
+    --sk-accent-ink: color-mix(in srgb, var(--sk-accent) 24%, var(--text-normal));
     --sk-action: color-mix(in srgb, var(--sk-accent) 20%, var(--text-normal));
     --sk-action-hover: color-mix(in srgb, var(--sk-accent) 12%, var(--sk-title));
     --text-selection: color-mix(in srgb, var(--sk-iris) 30%, transparent);
@@ -1460,6 +1470,7 @@ body:is(.theme-dark, .theme-light) {
 /* Limit brightness and saturation without replacing the user's accent hue. */
 @supports (color: oklch(from red clamp(0.4, l, 0.6) min(c, 0.085) h)) {
   body:is(.theme-dark, .theme-light) {
+    --sk-accent-ink: oklch(from var(--sk-accent) clamp(var(--sk-accent-ink-min), l, var(--sk-accent-ink-max)) min(c, 0.105) h);
     --sk-folder: oklch(from var(--sk-accent) clamp(var(--sk-folder-min), l, var(--sk-folder-max)) min(c, 0.085) h);
   }
 }
@@ -1472,7 +1483,9 @@ body:is(.theme-dark, .theme-light) {
   --file-line-width: 78ch;
   --line-height-normal: 1.62;
   --line-height-tight: 1.36;
-  --file-margins: 24px clamp(16px, 3.5vw, 48px);
+  --sk-file-margin: clamp(16px, 3.5vw, 48px);
+  --sk-file-start: max(42px, var(--sk-file-margin));
+  --file-margins: 24px var(--sk-file-margin);
   --radius-s: 4px;
   --radius-m: 6px;
   --radius-l: 8px;
@@ -1514,11 +1527,11 @@ body:is(.theme-dark, .theme-light) {
   --nav-indentation-guide-color: var(--sk-guide);
   --icon-opacity: 0.9;
   --graph-line: var(--sk-guide);
-  --graph-node: var(--sk-blue);
+  --graph-node: var(--sk-accent-ink);
   --graph-node-tag: var(--sk-mint);
   --graph-node-attachment: var(--sk-sand);
-  --graph-node-focused: var(--sk-iris);
-  --graph-node-unresolved: var(--text-faint);
+  --graph-node-focused: var(--sk-action);
+  --graph-node-unresolved: var(--text-muted);
   --graph-text: var(--text-normal);
   --canvas-background: var(--background-primary);
   --canvas-dot-pattern: var(--sk-guide);
@@ -1529,18 +1542,85 @@ body:is(.theme-dark, .theme-light) {
 }
 
 body:not(.is-mobile) {
+  --ribbon-width: 46px;
+  --tab-font-size: 12px;
   --font-ui-smaller: 12px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
   --font-ui-large: 16px;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
-.workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  font-weight: 600;
+.mod-root .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-title {
+  text-transform: capitalize;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-inner {
+  gap: 7px;
+  letter-spacing: 0.01em;
 }
 
 .workspace .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
   color: var(--sk-action);
+}
+
+.workspace .view-header-breadcrumb {
+  color: var(--text-muted);
+}
+
+body:not(.is-mobile) .view-header {
+  min-height: 40px;
+  border-block-end: 0;
+}
+
+/* Use the note's measure only when readable line length is enabled. */
+.mod-root .workspace-leaf-content[data-type="markdown"]:has(> .view-content > .markdown-source-view.is-readable-line-width) {
+  --sk-readable-width: var(--file-line-width);
+}
+
+/* The navigation buttons stay at the edge. Size their column from the
+   note margins, readable width and the sizer's inner 4% inset. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  /* Use the same native scrollbar reservation as the scroller below. */
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  padding-inline: 0;
+  gap: 0;
+
+  & > .view-header-left {
+    --sk-room: calc(100% - var(--sk-file-start) - var(--sk-file-margin));
+    --sk-center: max(0px, (var(--sk-room) - var(--sk-readable-width, 100%)) / 2);
+    --sk-path-x: calc(var(--sk-file-start) + var(--sk-center) + clamp(6px, var(--sk-room) * 0.04, 22px));
+
+    box-sizing: border-box;
+    flex: 0 0 var(--sk-path-x);
+    min-inline-size: 0;
+    padding-inline-start: clamp(0px, var(--sk-path-x) - 62px, 12px);
+    font: var(--sk-size) var(--font-text, var(--font-text-theme));
+  }
+
+  & > .view-header-left > .view-header-nav-buttons {
+    width: 100%;
+    max-width: 62px;
+    min-width: 0;
+    padding-inline: clamp(0px, 50% - 29px, 2px);
+  }
+
+  & > .view-header-title-container {
+    justify-content: flex-start;
+  }
+
+  & .view-header-breadcrumb:first-child {
+    padding-inline-start: 0;
+  }
+
+  & > .view-actions {
+    margin-inline: 8px 12px;
+  }
 }
 
 .workspace .view-header-title {
@@ -1548,12 +1628,9 @@ body:not(.is-mobile) {
   font-weight: 500;
 }
 
-.workspace .view-header-breadcrumb {
-  color: var(--text-muted);
-}
-
-.workspace .nav-header {
-  padding-block: 10px;
+body:not(.is-mobile) .workspace .view-header-title {
+  font-weight: 540;
+  letter-spacing: 0.015em;
 }
 
 .workspace .workspace-drawer-tab-options,
@@ -1562,16 +1639,39 @@ body:not(.is-mobile) {
   background-color: var(--background-secondary);
 }
 
+body.is-mobile .workspace .nav-header {
+  padding-block: 10px;
+}
+
 body:not(.is-mobile) .workspace-sidedock-vault-profile {
   border-block-start: 1px solid var(--sk-rule);
 }
 
-body:not(.is-mobile) .workspace-ribbon {
-  border-inline-end: 1px solid var(--sk-rule);
+body:not(.is-mobile) .workspace-ribbon,
+body:not(.is-mobile) .workspace-ribbon::before {
+  border-inline-end: 0;
+}
+
+.workspace-leaf-content:is([data-type="outline"], [data-type="tag"], [data-type="bookmarks"], [data-type="backlink"], [data-type="outgoing-link"], [data-type="search"]) {
+  --nav-item-background-active: var(--sk-tree-current);
+  --nav-item-background-selected: var(--sk-tree-selected);
+
+  & :is(.tree-item-self.is-active, .tree-item-self.is-selected, .tree-item.is-active > .tree-item-self, .tree-item.is-selected > .tree-item-self) {
+    background-color: var(--sk-tree-current);
+    color: var(--text-normal);
+  }
+
+  /* A short match needs more contrast than a full selected row. */
+  & .search-result-file-matched-text {
+    color: var(--sk-title);
+    font-weight: 600;
+    background-color: color-mix(in srgb, var(--sk-accent-ink) 26%, var(--background-secondary));
+    border-radius: var(--tag-radius);
+  }
 }
 
 .workspace .search-result-file-title {
-  color: var(--sk-blue);
+  color: var(--text-normal);
   font-weight: 500;
 }
 
@@ -1588,7 +1688,6 @@ body .menu-item.selected {
 
 .workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title,
 .workspace .workspace-leaf.mod-active .view-header-title,
-.workspace .search-result-file-title .tree-item-inner,
 .modal.mod-settings .modal-title {
   color: var(--inline-title-color);
 }
@@ -1600,6 +1699,198 @@ body .menu-item.selected {
 .workspace :is(.outline-container, .backlink-pane, .tag-container, .search-result-container) .tree-item-inner {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+
+.mod-root .workspace-leaf-content[data-type="graph"] > .view-header .view-header-title {
+  text-transform: capitalize;
+}
+
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="graph"] > .view-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+
+  & > .view-actions {
+    justify-self: end;
+  }
+
+  & > .view-header-title-container {
+    justify-content: center;
+  }
+}
+
+/* Two 40px rows. The outer controls stay next to their respective
+   edges when the app moves them between sidebars and document tabs. */
+body:not(.is-mobile) {
+  & .workspace-tab-header-container {
+    min-height: 40px;
+  }
+
+  & :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container {
+    align-items: center;
+  }
+
+  & .workspace-tab-header-container > .sidebar-toggle-button {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button .clickable-icon) {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & .workspace-tab-header-new-tab {
+    margin-inline: 4px 8px;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button) .clickable-icon {
+    --icon-size: 20px;
+
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button) .clickable-icon svg,
+  & :is(.mod-left-split, .mod-right-split) .workspace-tab-header svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .workspace-split:is(.mod-left-split, .mod-right-split) {
+    & .workspace-tab-header-spacer {
+      display: none;
+    }
+
+    & .workspace-tab-header-container-inner {
+      flex: 0 1 auto;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      height: 40px;
+      margin: 0;
+      padding-block: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    & .workspace-tab-header-container .workspace-tab-header {
+      flex: 0 0 32px;
+      height: 32px;
+      min-height: 32px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    & .workspace-tab-header-inner {
+      padding: 5px;
+      height: 100%;
+      justify-content: center;
+    }
+  }
+
+  & .workspace-split.mod-left-split .sidebar-toggle-button.mod-left {
+    order: -1;
+    margin-inline-end: 4px;
+  }
+
+  & .workspace-split.mod-left-split :is(.workspace-tab-header-container-inner, .nav-buttons-container) {
+    margin-inline: 0 auto;
+  }
+
+  & .workspace-split.mod-right-split :is(.workspace-tab-header-container-inner, .nav-buttons-container) {
+    margin-inline: auto 0;
+  }
+
+  & .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) {
+    background: var(--sk-wash);
+    border-color: color-mix(in srgb, var(--sk-accent-ink) 18%, transparent);
+    box-shadow: none;
+  }
+
+  & .workspace .nav-header {
+    gap: 4px;
+    min-height: 40px;
+    padding: 4px 8px;
+  }
+
+  & .nav-header .nav-buttons-container,
+  & .view-header :is(.view-header-nav-buttons, .view-actions) {
+    --icon-size: 18px;
+    --icon-stroke: var(--icon-m-stroke-width);
+
+    min-height: 32px;
+    padding: 2px;
+    gap: 2px;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  & .nav-header .nav-buttons-container {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  & .nav-header .nav-action-button,
+  & .view-header :is(.view-action, .view-header-nav-buttons .clickable-icon) {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    box-sizing: border-box;
+    line-height: 0;
+  }
+
+  & .workspace-ribbon:is(.mod-primary, .mod-left) {
+    padding-block-start: 4px;
+  }
+
+  & :is(.workspace-ribbon, .workspace-drawer-vault-actions) .clickable-icon {
+    --icon-size: 18px;
+    --icon-stroke: var(--icon-m-stroke-width);
+
+    width: 32px;
+    height: 32px;
+    margin-inline: auto;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    box-sizing: border-box;
+    line-height: 0;
+  }
+
+  & .workspace-ribbon .side-dock-ribbon-action .svg-icon {
+    --icon-size: 18px;
+  }
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-mobile, .is-popout-window)
+  .workspace .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: calc(var(--frame-left-space, 0px) + 4px);
+}
+
+/* Let the two history controls share the note margin in a narrow pane. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header
+  > .view-header-left > .view-header-nav-buttons > .clickable-icon {
+  flex: 1 1 28px;
+  min-width: 0;
+  padding-inline: 0;
 }
 
 .nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
@@ -1616,7 +1907,6 @@ body .menu-item.selected {
   --nav-item-background-active: transparent;
   --nav-item-background-selected: transparent;
   --sk-row-pad: 5px;
-  --sk-row-mark: inset 2px 0 var(--sk-link);
   --sk-row-height: 30px;
   --nav-item-children-margin-start: var(--sk-tree-step);
   --nav-item-children-padding-start: 0;
@@ -1666,7 +1956,7 @@ body .menu-item.selected {
   padding-block: var(--sk-row-pad);
   margin-block: 0;
   font-size: var(--sk-tree-font);
-  line-height: 1.35;
+  line-height: var(--line-height-tight);
   container-type: inline-size;
   isolation: isolate;
   box-sizing: content-box;
@@ -1677,6 +1967,10 @@ body .menu-item.selected {
 
 .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content, input) {
   font-size: var(--sk-tree-font);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-file-title-content {
+  font-weight: 400;
 }
 
 .nav-files-container .nav-folder-title {
@@ -1692,10 +1986,9 @@ body .menu-item.selected {
   position: absolute;
   inset-block: -1px;
   inset-inline-end: 1px;
-  inline-size: calc(100cqi + 14px);
+  inline-size: calc(100cqi + 14px + var(--sk-tree-shift, 0px));
   border-radius: var(--nav-item-radius);
   background-color: var(--sk-row-fill, transparent);
-  box-shadow: var(--sk-row-edge, none);
   z-index: -1;
   pointer-events: none;
 }
@@ -1719,13 +2012,8 @@ body .menu-item.selected {
 .nav-files-container .nav-file.is-active > .nav-file-title,
 .nav-files-container .nav-file-title.is-active {
   --sk-row-fill: var(--sk-tree-current);
-  --sk-row-edge: var(--sk-row-mark);
 
   font-weight: 600;
-}
-
-.nav-files-container:dir(rtl) {
-  --sk-row-mark: inset -2px 0 var(--sk-link);
 }
 
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
@@ -1850,7 +2138,7 @@ body:is(.theme-dark, .theme-light) {
   --p-spacing: var(--sk-line);
   --p-spacing-empty: var(--sk-line);
   --blockquote-border-thickness: 1px;
-  --blockquote-border-color: var(--sk-mint);
+  --blockquote-border-color: var(--sk-accent-ink);
   --blockquote-color: var(--text-muted);
   --blockquote-background-color: transparent;
   --checkbox-size: max(16px, var(--sk-size));
@@ -1870,12 +2158,15 @@ body:is(.theme-dark, .theme-light) {
   --metadata-divider-width: 0;
   --code-size: 0.91em;
   --code-radius: 4px;
-  --link-decoration: underline;
+  --link-decoration: none;
+  --link-decoration-hover: none;
   --link-external-decoration: underline;
-  --link-unresolved-decoration-style: dashed;
-  --tag-background: color-mix(in srgb, var(--sk-link) 9%, var(--background-primary));
-  --tag-background-hover: var(--sk-hover);
-  --tag-color: var(--sk-link);
+  --link-unresolved-decoration: underline;
+  --link-unresolved-decoration-style: dotted;
+  --tag-background: var(--sk-wash, var(--sk-code));
+  --tag-background-hover: color-mix(in srgb, var(--sk-accent-ink) 16%, var(--background-primary));
+  --tag-color: var(--sk-accent-ink);
+  --tag-color-hover: var(--sk-accent-ink);
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -1894,6 +2185,9 @@ body:is(.theme-dark, .theme-light) {
 .markdown-rendered,
 .markdown-source-view.mod-cm6 {
   --tag-size: 1em;
+  --tag-padding-y: 0.035em;
+  --tag-padding-x: 0.5em;
+  --tag-background: var(--sk-wash, var(--sk-code));
   --code-size: 1em;
   --table-text-size: 1em;
 
@@ -1915,6 +2209,46 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view .cm-header,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
   letter-spacing: -0.025em;
+}
+
+/* The editor nests the label inside a resolution marker. */
+.markdown-rendered a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline {
+  text-decoration: underline dotted;
+}
+
+/* Keep short names together but allow a long tag to wrap inside a pane. */
+.markdown-reading-view .markdown-rendered a.tag,
+.markdown-source-view.mod-cm6 .cm-line > .cm-hashtag {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Match the vertical gap in the bundled face. A wrapped row starts
+   flush because only the trailing edge of the preceding tag changes.
+   Reserve the same amount at the edge of a wrapped paragraph. This
+   keeps the final background out of the gutter at a close line break. */
+.markdown-reading-view .markdown-rendered :is(p, li):has(> a.tag + a.tag),
+.markdown-source-view.mod-cm6 .cm-line:has(> .cm-hashtag-end + .cm-hashtag-begin) {
+  padding-inline-end: clamp(0px, 1ch - var(--sk-tag-gap, 0.255em), 0.42em);
+}
+
+.markdown-reading-view .markdown-rendered a.tag:has(+ a.tag),
+.markdown-source-view.mod-cm6 .cm-line > .cm-hashtag-end:has(+ .cm-hashtag-begin) {
+  margin-inline-end: clamp(-0.42em, var(--sk-tag-gap, 0.255em) - 1ch, 0px);
+}
+
+/* Extend the paint without changing the width of a word. The smaller
+   trailing edge leaves room for punctuation in the bundled typeface. */
+.markdown-reading-view .markdown-rendered mark[data-highlight],
+.markdown-source-view.mod-cm6 .cm-line > .cm-highlight:not(.cm-formatting) {
+  --sk-mark-fill: var(--highlight-background, var(--text-highlight-bg));
+
+  box-shadow: -0.12em 0 var(--sk-mark-fill), 0.07em 0 var(--sk-mark-fill);
+  border-radius: 0.08em;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- iOS 27.4 supports only the prefixed form for wrapped marks. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* An inline image otherwise adds the font descender under the whole row. */
@@ -1969,7 +2303,7 @@ body:is(.theme-dark, .theme-light) {
   color: var(--sk-mint);
 }
 
-.markdown-source-view.mod-cm6.is-live-preview [class~="cm-contentContainer"] {
+.markdown-source-view.mod-cm6 [class~="cm-contentContainer"] {
   margin-inline: 0;
 }
 
@@ -1977,12 +2311,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   --sk-margin: clamp(6px, 4%, 22px);
 
   & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-  & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+  & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
     box-sizing: border-box;
     padding-inline: var(--sk-margin);
   }
 
-  & .markdown-source-view.is-live-preview .cm-gutters {
+  & .markdown-source-view.mod-cm6 .cm-gutters {
     margin-inline: -3.5em 0.65em;
     flex: 0 0 2.85em;
     min-width: 0;
@@ -2017,11 +2351,14 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     color: var(--sk-link);
   }
 
-  & .cm-hmd-frontmatter:is(.cm-meta, .cm-atom) {
-    color: var(--text-muted);
+  & > [class~="HyperMD-frontmatter"] {
+    min-height: var(--sk-line);
+    padding-block: 0;
+    letter-spacing: 0;
+    font-variant-ligatures: none;
   }
 
-  & .cm-hmd-frontmatter:is(.cm-hr, .cm-def) {
+  & .cm-hmd-frontmatter:is(.cm-meta, .cm-hr, .cm-def) {
     color: var(--sk-rose);
   }
 
@@ -2030,11 +2367,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* Keep the host's heading, disclosure, Add action and editable field controls.
-   A card in an embedded note, a sidebar or the error editor is independent. */
+/* A populated form uses the same lines as the opening and closing YAML
+   fences and one line per short property. Keep the native controls alive.
+   Leave errors, embedded notes, collapsed panels and sidebars to Obsidian. */
 .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
   :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
-  .metadata-container:not(.mod-error, .markdown-embed *) {
+  .metadata-container[data-property-count]:not([data-property-count="0"], .mod-error, .is-collapsed, .markdown-embed *) {
   --metadata-background: transparent;
   --metadata-border-width: 0;
   --metadata-padding: 0;
@@ -2042,113 +2380,241 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   --metadata-property-background: transparent;
   --metadata-label-text-color: var(--sk-leaf);
   --metadata-input-text-color: var(--sk-link);
-  --metadata-input-height: max(var(--sk-line), 24px);
+  --metadata-input-height: var(--sk-line);
   --metadata-gap: 0;
 
-  font-size: var(--metadata-label-font-size);
-  font-weight: 400;
-  color: var(--text-muted);
-  line-height: var(--sk-line);
+  font: 400 var(--metadata-label-font-size)/var(--sk-line) var(--font-text, var(--font-text-theme));
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  color: var(--sk-link);
+  margin: 0;
   padding: 0;
-  margin: 0 0 0.5em;
-  transform: none;
-  border: none;
+  border: 0;
   background: transparent;
   box-shadow: none;
+  transform: none;
+  gap: 0;
 
   & :is(.metadata-content, .metadata-properties) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
+    border-radius: 0;
     background: transparent;
     box-shadow: none;
+    transform: none;
+    gap: 0;
   }
 
-  & .metadata-properties-heading {
-    margin-block: 0;
-    padding-inline: 0;
+  /* Fold and Add remain on their original rows. Their text comes into
+     view on interaction without pushing the document down. */
+  & :is(.metadata-properties-heading, .metadata-add-button) {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-width: 4ch;
+    max-width: 100%;
+    min-height: var(--sk-line);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    background: transparent;
     color: var(--text-muted);
-    font-size: inherit;
+    font: inherit;
+  }
+
+  & .metadata-properties-heading::before,
+  & .metadata-add-button::before {
+    content: "---" / "";
+    flex: none;
+    margin-inline-end: 1ch;
+    font: inherit;
+    color: var(--sk-rose);
+  }
+
+  & :is(.metadata-properties-title, .metadata-add-button > span) {
+    font: inherit;
+    padding-block: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:not(:focus-within, :hover) :is(.metadata-properties-title, .metadata-add-button > span, .collapse-indicator) {
+    opacity: 0;
   }
 
   & .metadata-property {
-    padding-block: 0;
-    align-items: center;
+    display: flex;
+    position: relative;
+    align-items: flex-start;
     gap: 1ch;
-    min-inline-size: 0;
+    min-width: 0;
+    min-height: var(--sk-line);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+  }
+
+  & :is(.metadata-property-key, .metadata-property-value) {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    width: auto;
+    min-width: 0;
+    min-height: var(--sk-line);
+    height: auto;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    font: inherit;
+    letter-spacing: 0;
   }
 
   & .metadata-property-key {
-    flex: 0 1 auto;
-    width: auto;
+    flex: none;
     max-width: 43%;
-    min-width: 0;
-    align-self: center;
     color: var(--sk-leaf);
   }
 
+  & .metadata-property-key::after {
+    content: ":" / "";
+    flex: none;
+    font: inherit;
+    color: var(--sk-rose);
+  }
+
   & .metadata-property-icon {
-    margin-inline-end: 0.5ch;
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    height: var(--sk-line);
+    margin: 0;
+    z-index: 1;
+  }
+
+  & .metadata-property:not(:focus-within, :hover) :is(.metadata-property-icon, .metadata-property-value > .clickable-icon, .metadata-link-flair, .multi-select-pill-remove-button) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & .metadata-property-value {
+    flex: 1 1 auto;
+    color: var(--sk-link);
+    overflow-wrap: anywhere;
+    padding-inline-end: var(--sk-line);
+  }
+
+  & :is(.metadata-property-key-input, .metadata-property-value-input, .metadata-input, .metadata-input-text, .metadata-input-number, .metadata-input-longtext, .metadata-link, .date-input, .multi-select-container) {
+    min-height: var(--sk-line);
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: 0;
+    color: inherit;
   }
 
   & .metadata-property-key-input {
     field-sizing: content;
     flex: 0 1 auto;
-    min-width: 2ch;
     width: auto;
-    font: inherit;
-    color: var(--sk-leaf);
-    padding-inline: 0;
+    min-width: 1ch;
+    max-width: calc(100% - 1ch);
   }
 
-  & .metadata-property-key::after {
-    content: ":" / "";
-    color: var(--text-muted);
-  }
-
-  & .metadata-property-value {
-    min-width: 0;
-    padding-inline: 0;
-    margin-inline: 0;
-    flex-wrap: wrap;
-    color: var(--sk-link);
+  & .metadata-input-longtext {
+    display: block;
+    max-height: none;
+    white-space: break-spaces;
     overflow-wrap: anywhere;
   }
 
-  & .metadata-property-value > :is(.metadata-input-longtext, .metadata-link, .multi-select-container, .metadata-input) {
-    padding: 0;
+  & .metadata-property-value > .date-input {
+    padding-inline-end: 16px;
+  }
+
+  & :is(.date-input-display, .date-input-segments, .date-input-segment, .date-input-literal, .metadata-link-inner) {
+    color: inherit;
     font: inherit;
   }
 
-  & .metadata-property-value > .date-input {
-    padding-inline: 0 16px;
+  & .metadata-property-value > .clickable-icon {
+    max-height: var(--sk-line);
   }
 
-  & :is(.metadata-property-key, .metadata-property-value, .metadata-input, .multi-select-container, .multi-select-pill, .date-input) {
-    font-size: var(--metadata-label-font-size);
-    line-height: inherit;
+  /* Brackets stay with the end items when a list wraps. */
+  & .multi-select-container {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    max-width: 100%;
+    gap: 0;
   }
 
   & .multi-select-pill {
-    color: var(--sk-link);
-    background: var(--tag-background);
-  }
-
-  & .metadata-add-button {
-    margin-block: 0;
-    padding-inline-start: 0;
-    color: var(--text-muted);
-    padding-block: 0;
-    min-height: var(--metadata-input-height);
-  }
-
-  /* The accessible name stays on the original control. */
-  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-properties-title::before,
-  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-add-button::before {
-    content: "---" / "";
+    display: inline-flex;
+    align-items: baseline;
+    flex: 0 1 auto;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font: inherit;
+    color: inherit;
+    gap: 0;
+  }
+
+  & .multi-select-pill-content {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    color: inherit;
+    font: inherit;
+  }
+
+  & .multi-select-pill::before {
+    content: ",\00a0" / "";
     color: var(--sk-rose);
-    margin-inline-end: 1ch;
+  }
+
+  & .multi-select-pill:nth-child(1 of .multi-select-pill)::before {
+    content: "[" / "";
+  }
+
+  & .multi-select-pill:nth-last-child(1 of .multi-select-pill)::after {
+    content: "]" / "";
+    align-self: flex-end;
+    color: var(--sk-rose);
+  }
+
+  & .metadata-property:not(:focus-within) .multi-select-input {
+    flex: 0 0 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  & .multi-select-pill:not(:focus-within, :hover) .multi-select-pill-remove-button {
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
   }
 }
 
@@ -2348,8 +2814,8 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 
 /* At narrow widths the line-number margin must stay inside the scroller. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
-  > :is(.markdown-source-view.is-live-preview, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
-  padding-inline-start: max(42px, clamp(16px, 3.5vw, 48px));
+  > :is(.markdown-source-view.mod-cm6, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
+  padding-inline-start: var(--sk-file-start);
 }
 
 /* A heading followed immediately by a list has no editable blank line. */
@@ -2395,6 +2861,7 @@ body.is-mobile {
   --file-margins-y: 12px;
   --file-margins: var(--file-margins-y) var(--file-margins-x);
   --sk-tracking: -0.004em;
+  --sk-tag-gap: 0.195em;
   --sk-table-edge: max(0px, 24px - var(--file-margins-x));
   --sk-handles: 24px;
   --font-ui-smaller: calc(11px * var(--preferred-text-scale, 1));
@@ -2412,24 +2879,14 @@ body.is-mobile .workspace-leaf-content[data-type="markdown"] .inline-title {
   padding-block-start: 0.25em;
 }
 
-body.is-mobile .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
-  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
-  .metadata-container:not(.mod-error, .markdown-embed *) {
-  --metadata-input-height: max(var(--sk-line), 44px);
-
-  & :is(.metadata-add-button, .metadata-properties-heading, .metadata-property) {
-    min-block-size: var(--metadata-input-height);
-  }
-}
-
 body.is-mobile .nav-files-container {
   --sk-tree-font: calc(13px * var(--preferred-text-scale, 1));
   --sk-row-height: 34px;
   --sk-row-pad: 4px;
-  --sk-row-mark: none;
   --sk-end-space: calc(20px + var(--safe-area-inset-bottom, 0px));
 
   padding: 6px 14px var(--sk-end-space);
+  padding-inline-start: calc(14px + var(--sk-tree-shift, 0px));
   scroll-padding-block-end: var(--sk-end-space);
 }
 
@@ -2447,6 +2904,58 @@ body.is-mobile .workspace-drawer :is(.outline-container, .tag-container, .backli
 /* Add real end travel in both the main and separate Files web views. */
 body.is-mobile.is-phone.is-floating-nav .nav-files-container {
   --sk-end-space: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+}
+
+/* Match the first visible pixel of the root icons to the native vault
+   name. The fixed selection edges stay independent of this inset. */
+body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-container {
+  --sk-tree-shift: 5px;
+}
+
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail) .workspace-drawer.mod-left .nav-files-container {
+  --sk-tree-shift: -3px;
+}
+
+/* Only the left drawer has a native vault switcher. The separate web
+   view otherwise starts Files 28px higher than the pinned drawer. */
+body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:is(.has-leading-rail, .has-trailing-rail) {
+  & .workspace-drawer.mod-left .workspace-drawer-inner {
+    padding-block-start: calc(var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + var(--size-4-2, 8px) + 12px);
+  }
+
+  & .workspace-drawer.mod-right .workspace-drawer-inner {
+    padding-block-start: calc(var(--safe-area-inset-top, 0px) + 20px);
+  }
+}
+
+/* In landscape the status inset vanishes, but the native buttons and
+   vault switcher still sit 24px below the top of the screen. */
+@media (orientation: landscape) {
+  body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:not(.has-leading-rail, .has-trailing-rail) {
+    & .workspace-drawer.mod-left .nav-files-container {
+      --sk-tree-shift: 15px;
+    }
+
+    & .workspace-drawer.mod-left .workspace-drawer-inner {
+      padding-block-start: calc(max(24px, var(--safe-area-inset-top, 0px)) + var(--view-header-height, 44px) - 8px);
+    }
+
+    & .workspace-drawer.mod-right .workspace-drawer-inner {
+      padding-block-start: max(20px, var(--safe-area-inset-top, 0px));
+    }
+  }
+}
+
+/* Preserve the native vault switcher. The unused web toolbar, its panel
+   and the scroll container otherwise add three successive gaps. */
+body.is-mobile.is-phone.has-native-chrome .workspace-leaf-content:is([data-type="file-explorer"], [data-type="backlink"], [data-type="outgoing-link"], [data-type="outline"], [data-type="tag"], [data-type="bookmarks"]) {
+  & > .nav-header.mod-no-buttons {
+    padding-block: 0;
+  }
+
+  & > .view-content > .nav-files-container {
+    padding-block-start: 6px;
+  }
 }
 
 body.is-mobile .nav-folder-title > .collapse-icon {
@@ -2476,6 +2985,79 @@ body.is-ios.is-mobile.is-tablet {
   }
 }
 
+/* Phones with top controls need a separate path row. The two native
+   button groups occupy different widths on either side of the screen. */
+body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav:not(.has-leading-rail, .has-trailing-rail)):dir(ltr) .mod-root {
+  /* The app supplies just the leading safe area in landscape. Leave
+     equal room on the other edge, including the line-number reserve. */
+  @media (orientation: landscape) {
+    padding-inline-end: var(--safe-area-inset-right, 0);
+
+    & .workspace-leaf-content[data-type="markdown"] {
+      --sk-path-offset: 6px;
+    }
+  }
+
+  & .workspace-leaf-content[data-type="graph"] > .view-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    & > .view-actions {
+      justify-self: end;
+    }
+  }
+
+  & .workspace-leaf-content[data-type="markdown"] {
+    /* Reserve the same space opposite the line numbers in both orientations. */
+    --sk-number-space: max(40px, var(--font-ui-smaller) * 3.6);
+
+    & > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
+    & > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
+      box-sizing: border-box;
+      padding-inline: calc(var(--sk-number-space) - var(--file-margins-x));
+    }
+
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
+      flex: 0 0 calc(var(--sk-number-space) - 6px);
+      min-width: 0;
+      margin-inline: calc(-1 * var(--sk-number-space)) 6px;
+      justify-content: flex-end;
+    }
+  }
+}
+
+body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav.show-view-header:not(.has-leading-rail, .has-trailing-rail)):dir(ltr)
+  .mod-root .workspace-leaf-content[data-type="markdown"] {
+  --sk-bar-end: calc(max(var(--native-header-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 44px));
+  --sk-top-space: calc(var(--sk-bar-end) + 8px);
+
+  &:not(.show-inline-title) {
+    --sk-path-height: max(24px, 1.8 * var(--font-ui-medium));
+    --sk-top-space: calc(var(--sk-bar-end) + var(--sk-path-height) + 8px);
+
+    & > .view-header > .view-header-title-container {
+      position: absolute;
+      inset-block-start: calc(100% + var(--sk-path-offset, 0px));
+      inset-inline: 0;
+      box-sizing: border-box;
+      padding-inline: var(--sk-number-space);
+      height: var(--sk-path-height);
+      justify-content: flex-start;
+      background-color: var(--background-primary);
+    }
+
+    & .view-header-breadcrumb:first-child {
+      padding-inline-start: 0;
+    }
+  }
+
+  & > .view-content > .markdown-reading-view > .markdown-preview-view,
+  & > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+    padding-block-start: var(--sk-top-space);
+    scroll-padding-block-start: var(--sk-top-space);
+  }
+}
+
 /* A marked pane already has a safe area. After a swap the only pane
    sometimes loses its marker. Repair only that case. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
@@ -2496,12 +3078,12 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
       box-sizing: border-box;
       padding-inline-end: var(--sk-gutter);
     }
 
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
       order: 1;
       flex: 0 0 36px;
       min-width: 0;
@@ -2553,19 +3135,23 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 }
 
 body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) .mod-root {
+  --sk-path-end: 0px;
+  --sk-path-start: 12px;
+  --sk-path-gutter: 28px;
+
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
       /* The same reserve holds numbers, or stays empty in Reading. */
-      padding-inline: 28px 0;
+      padding-inline: var(--sk-path-gutter) 0;
     }
 
     & > .markdown-reading-view > .markdown-preview-view,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller {
-      padding-inline-start: 12px;
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+      padding-inline-start: var(--sk-path-start);
     }
 
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
       order: -1;
       justify-content: flex-end;
       margin-inline: -40px 4px;
@@ -2590,7 +3176,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   min-width: 20px;
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-lineNumbers"] > [class~="cm-gutterElement"] {
+body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm-gutters > [class~="cm-lineNumbers"] > [class~="cm-gutterElement"] {
   min-width: 0;
   padding-inline: 0;
 }
@@ -2605,6 +3191,10 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-
     &.is-right-sidedock-pinned:not(.is-left-sidedock-open) > .workspace-split.mod-root
       > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
       .workspace-leaf-content {
+      &[data-type="markdown"] {
+        --sk-path-rail: max(0px, 100% + var(--safe-area-inset-right, 0px) - 100vw);
+      }
+
       &[data-type="markdown"] > .view-content {
         & > .markdown-reading-view > .markdown-preview-view,
         & > .markdown-source-view > .cm-editor > .cm-scroller,
@@ -2649,21 +3239,81 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   }
 }
 
+/* The native header already reserves the side rail. Balance the hidden
+   control slots inside that available width for the graph title. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail)
+  .mod-root .workspace-leaf-content[data-type="graph"] > .view-header {
+  & > :is(.view-header-left, .view-actions) {
+    flex: 0 0 0;
+    min-inline-size: 0;
+    margin-inline: 0;
+    border: 0;
+  }
+
+  & > .view-header-title-container {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-inline-size: 0;
+  }
+}
+
 /* One root pane and one native rail. Leave the other header layouts alone. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
-  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] > .view-content {
+  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] {
+  /* With an inline title the phone hides the breadcrumb. */
   --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
 
-  & > .markdown-reading-view > .markdown-preview-view,
-  & > .markdown-source-view > .cm-editor > .cm-scroller {
+  &:not(.show-inline-title) {
+    /* The native top inset runs through the breadcrumb. Leave a small gap
+       below the path and expand it with larger interface text. */
+    --sk-header-space: max(
+      var(--native-header-top, 24px) + var(--view-header-height, 44px) / 2 + 6px,
+      var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + max(8px, var(--font-ui-medium, 14px) - 6px)
+    );
+
+    /* The rail owns these actions. Their invisible placeholders still
+       reserve enough width to clip even a short path in Split View. */
+    & > .view-header {
+      padding-inline: var(--sk-path-start, var(--file-margins-x)) calc(var(--file-margins-x) + var(--sk-path-rail, var(--safe-area-inset-right, 0px)));
+      gap: 0;
+
+      & > :is(.view-header-left, .view-actions) {
+        flex: 0 0 0;
+        min-inline-size: 0;
+        margin-inline: 0;
+        border: 0;
+      }
+
+      & > .view-header-title-container {
+        justify-content: flex-start;
+        margin-inline: auto;
+        box-sizing: border-box;
+        padding-inline: var(--sk-path-gutter, 0) var(--sk-path-end, var(--sk-gutter));
+        max-inline-size: var(--sk-readable-width, none);
+        font: var(--sk-size) var(--font-text, var(--font-text-theme));
+      }
+
+      & .view-header-title-parent {
+        min-inline-size: 0;
+        font-size: var(--font-ui-small);
+      }
+
+      & .view-header-breadcrumb:first-child {
+        padding-inline-start: 0;
+      }
+    }
+  }
+
+  & > .view-content > .markdown-reading-view > .markdown-preview-view,
+  & > .view-content > .markdown-source-view > .cm-editor > .cm-scroller {
     padding-block-start: var(--sk-header-space);
     scroll-padding-block-start: var(--sk-header-space);
   }
 
   /* The host writes a negative inline margin for its taller header. */
-  & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
+  & > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
     > .markdown-preview-pusher:has(+ .mod-header) {
     margin-block-end: 0 !important;
   }
@@ -2691,6 +3341,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
     --sk-folder: var(--text-normal);
+    --sk-accent-ink: var(--text-normal);
     --sk-marker: var(--text-normal);
   }
 }
@@ -2730,6 +3381,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-green: #154425;
     --text-highlight-bg: #f7e6aa;
     --link-color: #143458;
+    --sk-accent-ink: #12121a;
     --tag-background: #eee;
     --text-faint: #444;
   }

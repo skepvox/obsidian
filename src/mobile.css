@@ -6,6 +6,7 @@ body.is-mobile {
   --file-margins-y: 12px;
   --file-margins: var(--file-margins-y) var(--file-margins-x);
   --sk-tracking: -0.004em;
+  --sk-tag-gap: 0.195em;
   --sk-table-edge: max(0px, 24px - var(--file-margins-x));
   --sk-handles: 24px;
   --font-ui-smaller: calc(11px * var(--preferred-text-scale, 1));
@@ -23,24 +24,14 @@ body.is-mobile .workspace-leaf-content[data-type="markdown"] .inline-title {
   padding-block-start: 0.25em;
 }
 
-body.is-mobile .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
-  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
-  .metadata-container:not(.mod-error, .markdown-embed *) {
-  --metadata-input-height: max(var(--sk-line), 44px);
-
-  & :is(.metadata-add-button, .metadata-properties-heading, .metadata-property) {
-    min-block-size: var(--metadata-input-height);
-  }
-}
-
 body.is-mobile .nav-files-container {
   --sk-tree-font: calc(13px * var(--preferred-text-scale, 1));
   --sk-row-height: 34px;
   --sk-row-pad: 4px;
-  --sk-row-mark: none;
   --sk-end-space: calc(20px + var(--safe-area-inset-bottom, 0px));
 
   padding: 6px 14px var(--sk-end-space);
+  padding-inline-start: calc(14px + var(--sk-tree-shift, 0px));
   scroll-padding-block-end: var(--sk-end-space);
 }
 
@@ -58,6 +49,58 @@ body.is-mobile .workspace-drawer :is(.outline-container, .tag-container, .backli
 /* Add real end travel in both the main and separate Files web views. */
 body.is-mobile.is-phone.is-floating-nav .nav-files-container {
   --sk-end-space: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+}
+
+/* Match the first visible pixel of the root icons to the native vault
+   name. The fixed selection edges stay independent of this inset. */
+body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-container {
+  --sk-tree-shift: 5px;
+}
+
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail) .workspace-drawer.mod-left .nav-files-container {
+  --sk-tree-shift: -3px;
+}
+
+/* Only the left drawer has a native vault switcher. The separate web
+   view otherwise starts Files 28px higher than the pinned drawer. */
+body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:is(.has-leading-rail, .has-trailing-rail) {
+  & .workspace-drawer.mod-left .workspace-drawer-inner {
+    padding-block-start: calc(var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + var(--size-4-2, 8px) + 12px);
+  }
+
+  & .workspace-drawer.mod-right .workspace-drawer-inner {
+    padding-block-start: calc(var(--safe-area-inset-top, 0px) + 20px);
+  }
+}
+
+/* In landscape the status inset vanishes, but the native buttons and
+   vault switcher still sit 24px below the top of the screen. */
+@media (orientation: landscape) {
+  body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:not(.has-leading-rail, .has-trailing-rail) {
+    & .workspace-drawer.mod-left .nav-files-container {
+      --sk-tree-shift: 15px;
+    }
+
+    & .workspace-drawer.mod-left .workspace-drawer-inner {
+      padding-block-start: calc(max(24px, var(--safe-area-inset-top, 0px)) + var(--view-header-height, 44px) - 8px);
+    }
+
+    & .workspace-drawer.mod-right .workspace-drawer-inner {
+      padding-block-start: max(20px, var(--safe-area-inset-top, 0px));
+    }
+  }
+}
+
+/* Preserve the native vault switcher. The unused web toolbar, its panel
+   and the scroll container otherwise add three successive gaps. */
+body.is-mobile.is-phone.has-native-chrome .workspace-leaf-content:is([data-type="file-explorer"], [data-type="backlink"], [data-type="outgoing-link"], [data-type="outline"], [data-type="tag"], [data-type="bookmarks"]) {
+  & > .nav-header.mod-no-buttons {
+    padding-block: 0;
+  }
+
+  & > .view-content > .nav-files-container {
+    padding-block-start: 6px;
+  }
 }
 
 body.is-mobile .nav-folder-title > .collapse-icon {
@@ -87,6 +130,79 @@ body.is-ios.is-mobile.is-tablet {
   }
 }
 
+/* Phones with top controls need a separate path row. The two native
+   button groups occupy different widths on either side of the screen. */
+body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav:not(.has-leading-rail, .has-trailing-rail)):dir(ltr) .mod-root {
+  /* The app supplies just the leading safe area in landscape. Leave
+     equal room on the other edge, including the line-number reserve. */
+  @media (orientation: landscape) {
+    padding-inline-end: var(--safe-area-inset-right, 0);
+
+    & .workspace-leaf-content[data-type="markdown"] {
+      --sk-path-offset: 6px;
+    }
+  }
+
+  & .workspace-leaf-content[data-type="graph"] > .view-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    & > .view-actions {
+      justify-self: end;
+    }
+  }
+
+  & .workspace-leaf-content[data-type="markdown"] {
+    /* Reserve the same space opposite the line numbers in both orientations. */
+    --sk-number-space: max(40px, var(--font-ui-smaller) * 3.6);
+
+    & > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
+    & > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
+      box-sizing: border-box;
+      padding-inline: calc(var(--sk-number-space) - var(--file-margins-x));
+    }
+
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
+      flex: 0 0 calc(var(--sk-number-space) - 6px);
+      min-width: 0;
+      margin-inline: calc(-1 * var(--sk-number-space)) 6px;
+      justify-content: flex-end;
+    }
+  }
+}
+
+body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav.show-view-header:not(.has-leading-rail, .has-trailing-rail)):dir(ltr)
+  .mod-root .workspace-leaf-content[data-type="markdown"] {
+  --sk-bar-end: calc(max(var(--native-header-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 44px));
+  --sk-top-space: calc(var(--sk-bar-end) + 8px);
+
+  &:not(.show-inline-title) {
+    --sk-path-height: max(24px, 1.8 * var(--font-ui-medium));
+    --sk-top-space: calc(var(--sk-bar-end) + var(--sk-path-height) + 8px);
+
+    & > .view-header > .view-header-title-container {
+      position: absolute;
+      inset-block-start: calc(100% + var(--sk-path-offset, 0px));
+      inset-inline: 0;
+      box-sizing: border-box;
+      padding-inline: var(--sk-number-space);
+      height: var(--sk-path-height);
+      justify-content: flex-start;
+      background-color: var(--background-primary);
+    }
+
+    & .view-header-breadcrumb:first-child {
+      padding-inline-start: 0;
+    }
+  }
+
+  & > .view-content > .markdown-reading-view > .markdown-preview-view,
+  & > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+    padding-block-start: var(--sk-top-space);
+    scroll-padding-block-start: var(--sk-top-space);
+  }
+}
+
 /* A marked pane already has a safe area. After a swap the only pane
    sometimes loses its marker. Repair only that case. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
@@ -107,12 +223,12 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
       box-sizing: border-box;
       padding-inline-end: var(--sk-gutter);
     }
 
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
       order: 1;
       flex: 0 0 36px;
       min-width: 0;
@@ -164,19 +280,23 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 }
 
 body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) .mod-root {
+  --sk-path-end: 0px;
+  --sk-path-start: 12px;
+  --sk-path-gutter: 28px;
+
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
       /* The same reserve holds numbers, or stays empty in Reading. */
-      padding-inline: 28px 0;
+      padding-inline: var(--sk-path-gutter) 0;
     }
 
     & > .markdown-reading-view > .markdown-preview-view,
-    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller {
-      padding-inline-start: 12px;
+    & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller {
+      padding-inline-start: var(--sk-path-start);
     }
 
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+    & .markdown-source-view.mod-cm6 [class~="cm-contentContainer"] > .cm-gutters {
       order: -1;
       justify-content: flex-end;
       margin-inline: -40px 4px;
@@ -201,7 +321,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   min-width: 20px;
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-lineNumbers"] > [class~="cm-gutterElement"] {
+body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm-gutters > [class~="cm-lineNumbers"] > [class~="cm-gutterElement"] {
   min-width: 0;
   padding-inline: 0;
 }
@@ -216,6 +336,10 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-
     &.is-right-sidedock-pinned:not(.is-left-sidedock-open) > .workspace-split.mod-root
       > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
       .workspace-leaf-content {
+      &[data-type="markdown"] {
+        --sk-path-rail: max(0px, 100% + var(--safe-area-inset-right, 0px) - 100vw);
+      }
+
       &[data-type="markdown"] > .view-content {
         & > .markdown-reading-view > .markdown-preview-view,
         & > .markdown-source-view > .cm-editor > .cm-scroller,
@@ -260,21 +384,81 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   }
 }
 
+/* The native header already reserves the side rail. Balance the hidden
+   control slots inside that available width for the graph title. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail)
+  .mod-root .workspace-leaf-content[data-type="graph"] > .view-header {
+  & > :is(.view-header-left, .view-actions) {
+    flex: 0 0 0;
+    min-inline-size: 0;
+    margin-inline: 0;
+    border: 0;
+  }
+
+  & > .view-header-title-container {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-inline-size: 0;
+  }
+}
+
 /* One root pane and one native rail. Leave the other header layouts alone. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
-  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] > .view-content {
+  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] {
+  /* With an inline title the phone hides the breadcrumb. */
   --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
 
-  & > .markdown-reading-view > .markdown-preview-view,
-  & > .markdown-source-view > .cm-editor > .cm-scroller {
+  &:not(.show-inline-title) {
+    /* The native top inset runs through the breadcrumb. Leave a small gap
+       below the path and expand it with larger interface text. */
+    --sk-header-space: max(
+      var(--native-header-top, 24px) + var(--view-header-height, 44px) / 2 + 6px,
+      var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + max(8px, var(--font-ui-medium, 14px) - 6px)
+    );
+
+    /* The rail owns these actions. Their invisible placeholders still
+       reserve enough width to clip even a short path in Split View. */
+    & > .view-header {
+      padding-inline: var(--sk-path-start, var(--file-margins-x)) calc(var(--file-margins-x) + var(--sk-path-rail, var(--safe-area-inset-right, 0px)));
+      gap: 0;
+
+      & > :is(.view-header-left, .view-actions) {
+        flex: 0 0 0;
+        min-inline-size: 0;
+        margin-inline: 0;
+        border: 0;
+      }
+
+      & > .view-header-title-container {
+        justify-content: flex-start;
+        margin-inline: auto;
+        box-sizing: border-box;
+        padding-inline: var(--sk-path-gutter, 0) var(--sk-path-end, var(--sk-gutter));
+        max-inline-size: var(--sk-readable-width, none);
+        font: var(--sk-size) var(--font-text, var(--font-text-theme));
+      }
+
+      & .view-header-title-parent {
+        min-inline-size: 0;
+        font-size: var(--font-ui-small);
+      }
+
+      & .view-header-breadcrumb:first-child {
+        padding-inline-start: 0;
+      }
+    }
+  }
+
+  & > .view-content > .markdown-reading-view > .markdown-preview-view,
+  & > .view-content > .markdown-source-view > .cm-editor > .cm-scroller {
     padding-block-start: var(--sk-header-space);
     scroll-padding-block-start: var(--sk-header-space);
   }
 
   /* The host writes a negative inline margin for its taller header. */
-  & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
+  & > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
     > .markdown-preview-pusher:has(+ .mod-header) {
     margin-block-end: 0 !important;
   }

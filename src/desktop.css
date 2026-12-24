@@ -1,0 +1,174 @@
+/* Two 40px rows. The outer controls stay next to their respective
+   edges when the app moves them between sidebars and document tabs. */
+body:not(.is-mobile) {
+  & .workspace-tab-header-container {
+    min-height: 40px;
+  }
+
+  & :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container {
+    align-items: center;
+  }
+
+  & .workspace-tab-header-container > .sidebar-toggle-button {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button .clickable-icon) {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & .workspace-tab-header-new-tab {
+    margin-inline: 4px 8px;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button) .clickable-icon {
+    --icon-size: 20px;
+
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+  }
+
+  & :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .sidebar-toggle-button) .clickable-icon svg,
+  & :is(.mod-left-split, .mod-right-split) .workspace-tab-header svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .workspace-split:is(.mod-left-split, .mod-right-split) {
+    & .workspace-tab-header-spacer {
+      display: none;
+    }
+
+    & .workspace-tab-header-container-inner {
+      flex: 0 1 auto;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      height: 40px;
+      margin: 0;
+      padding-block: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    & .workspace-tab-header-container .workspace-tab-header {
+      flex: 0 0 32px;
+      height: 32px;
+      min-height: 32px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    & .workspace-tab-header-inner {
+      padding: 5px;
+      height: 100%;
+      justify-content: center;
+    }
+  }
+
+  & .workspace-split.mod-left-split .sidebar-toggle-button.mod-left {
+    order: -1;
+    margin-inline-end: 4px;
+  }
+
+  & .workspace-split.mod-left-split :is(.workspace-tab-header-container-inner, .nav-buttons-container) {
+    margin-inline: 0 auto;
+  }
+
+  & .workspace-split.mod-right-split :is(.workspace-tab-header-container-inner, .nav-buttons-container) {
+    margin-inline: auto 0;
+  }
+
+  & .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) {
+    background: var(--sk-wash);
+    border-color: color-mix(in srgb, var(--sk-accent-ink) 18%, transparent);
+    box-shadow: none;
+  }
+
+  & .workspace .nav-header {
+    gap: 4px;
+    min-height: 40px;
+    padding: 4px 8px;
+  }
+
+  & .nav-header .nav-buttons-container,
+  & .view-header :is(.view-header-nav-buttons, .view-actions) {
+    --icon-size: 18px;
+    --icon-stroke: var(--icon-m-stroke-width);
+
+    min-height: 32px;
+    padding: 2px;
+    gap: 2px;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  & .nav-header .nav-buttons-container {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  & .nav-header .nav-action-button,
+  & .view-header :is(.view-action, .view-header-nav-buttons .clickable-icon) {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    box-sizing: border-box;
+    line-height: 0;
+  }
+
+  & .workspace-ribbon:is(.mod-primary, .mod-left) {
+    padding-block-start: 4px;
+  }
+
+  & :is(.workspace-ribbon, .workspace-drawer-vault-actions) .clickable-icon {
+    --icon-size: 18px;
+    --icon-stroke: var(--icon-m-stroke-width);
+
+    width: 32px;
+    height: 32px;
+    margin-inline: auto;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    box-sizing: border-box;
+    line-height: 0;
+  }
+
+  & .workspace-ribbon .side-dock-ribbon-action .svg-icon {
+    --icon-size: 18px;
+  }
+}
+
+body.mod-macos.is-hidden-frameless:not(.is-mobile, .is-popout-window)
+  .workspace .mod-left-split .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: calc(var(--frame-left-space, 0px) + 4px);
+}
+
+/* Let the two history controls share the note margin in a narrow pane. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header
+  > .view-header-left > .view-header-nav-buttons > .clickable-icon {
+  flex: 1 1 28px;
+  min-width: 0;
+  padding-inline: 0;
+}

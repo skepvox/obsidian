@@ -5,7 +5,14 @@
 - Keep headings, paragraphs, images, tasks and tables aligned when switching between Reading and Live Preview. Give the first word of a task the same inset as its wrapped lines.
 - Use compact file labels and a softer selection that stays inside the file tree, including at the root. Leave room to scroll past the floating Files control.
 - Tint folders with a quieter shade of the selected accent. Show an outlined back when an expanded folder is empty. Keep existing file icons.
-- Reduce the gap above the note title on phones with a side rail. Reserve line-number space on both sides of Split View, even when numbers are off.
+- Align the folder path with the note and clear the first heading on phones with a side rail. Reserve line-number space on both sides of Split View, even when numbers are off.
+- Align the left edges of the folder icons with the vault name on iPhone. Leave room for the native controls above Files and Backlinks.
+- Center the note and its images in portrait and landscape on phones with top controls. Keep the path on the same left edge as the text.
+- Align the desktop toolbar with the file tree, enlarge the sidebar controls and remove the divider beside the ribbon. Keep the path aligned at different zoom levels.
+- Give inline tags and selected files the same subtle background. Make matches easier to spot in Backlinks.
+- Use the softened accent for links to existing notes and muted gray with a dotted underline for missing notes. Keep external links underlined.
+- Use the softened accent for quote lines and existing notes in Graph View. Leave missing nodes gray and center the graph title in the space beside the rail.
+- Space wrapped tags evenly and extend inline highlights a little beyond the letters.
 - Bring editable Properties and YAML closer together in color and spacing. Keep the property controls available and respect the reader's text size.
 
 ## 1.0.0 · 24 December 2026

@@ -31,6 +31,8 @@ body.theme-dark {
   --sk-marker: #7896be;
   --sk-folder-min: 0.60;
   --sk-folder-max: 0.72;
+  --sk-accent-ink-min: 0.74;
+  --sk-accent-ink-max: 0.81;
   --sk-hover: #211b2e;
   --sk-raised: #1c1825;
   --sk-rule: #2a2536;
@@ -86,6 +88,8 @@ body.theme-light {
   --sk-marker: #515f79;
   --sk-folder-min: 0.40;
   --sk-folder-max: 0.53;
+  --sk-accent-ink-min: 0.39;
+  --sk-accent-ink-max: 0.45;
   --sk-hover: #edebf3;
   --sk-raised: #fff;
   --sk-rule: #ddd9e6;
@@ -121,11 +125,12 @@ body:is(.theme-dark, .theme-light) {
   --text-selection: var(--sk-selected);
   --text-success: var(--sk-green);
   --text-warning: var(--sk-sand);
-  --link-color: var(--sk-link);
-  --link-color-hover: var(--sk-mint);
+  --link-color: var(--sk-accent-ink);
+  --link-color-hover: color-mix(in srgb, var(--sk-accent-ink) 75%, var(--text-normal));
   --link-external-color: var(--sk-cyan);
   --link-external-color-hover: var(--sk-mint);
-  --link-unresolved-color: var(--sk-rose);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-decoration-color: var(--text-muted);
   --link-unresolved-opacity: 1;
   --background-modifier-hover: var(--sk-hover);
   --background-modifier-active-hover: var(--sk-selected);
@@ -169,11 +174,16 @@ body:is(.theme-dark, .theme-light) {
   --h5-color: var(--sk-wheat);
   --h6-color: var(--sk-lilac);
   --sk-folder: var(--text-muted);
+  --sk-accent-ink: var(--text-normal);
 }
 
 @supports (color: color-mix(in srgb, #111, #fff)) {
   body:is(.theme-dark, .theme-light) {
+    --sk-wash: color-mix(in srgb, var(--sk-accent-ink) 11%, var(--background-primary));
+    --sk-tree-current: var(--sk-wash);
+    --sk-tree-selected: var(--sk-wash);
     --sk-folder: color-mix(in srgb, var(--sk-accent) 20%, var(--text-muted));
+    --sk-accent-ink: color-mix(in srgb, var(--sk-accent) 24%, var(--text-normal));
     --sk-action: color-mix(in srgb, var(--sk-accent) 20%, var(--text-normal));
     --sk-action-hover: color-mix(in srgb, var(--sk-accent) 12%, var(--sk-title));
     --text-selection: color-mix(in srgb, var(--sk-iris) 30%, transparent);
@@ -183,6 +193,7 @@ body:is(.theme-dark, .theme-light) {
 /* Limit brightness and saturation without replacing the user's accent hue. */
 @supports (color: oklch(from red clamp(0.4, l, 0.6) min(c, 0.085) h)) {
   body:is(.theme-dark, .theme-light) {
+    --sk-accent-ink: oklch(from var(--sk-accent) clamp(var(--sk-accent-ink-min), l, var(--sk-accent-ink-max)) min(c, 0.105) h);
     --sk-folder: oklch(from var(--sk-accent) clamp(var(--sk-folder-min), l, var(--sk-folder-max)) min(c, 0.085) h);
   }
 }

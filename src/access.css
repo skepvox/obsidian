@@ -20,6 +20,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
     --sk-folder: var(--text-normal);
+    --sk-accent-ink: var(--text-normal);
     --sk-marker: var(--text-normal);
   }
 }
@@ -59,6 +60,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-green: #154425;
     --text-highlight-bg: #f7e6aa;
     --link-color: #143458;
+    --sk-accent-ink: #12121a;
     --tag-background: #eee;
     --text-faint: #444;
   }

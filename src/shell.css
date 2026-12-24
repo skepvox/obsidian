@@ -6,7 +6,9 @@ body:is(.theme-dark, .theme-light) {
   --file-line-width: 78ch;
   --line-height-normal: 1.62;
   --line-height-tight: 1.36;
-  --file-margins: 24px clamp(16px, 3.5vw, 48px);
+  --sk-file-margin: clamp(16px, 3.5vw, 48px);
+  --sk-file-start: max(42px, var(--sk-file-margin));
+  --file-margins: 24px var(--sk-file-margin);
   --radius-s: 4px;
   --radius-m: 6px;
   --radius-l: 8px;
@@ -48,11 +50,11 @@ body:is(.theme-dark, .theme-light) {
   --nav-indentation-guide-color: var(--sk-guide);
   --icon-opacity: 0.9;
   --graph-line: var(--sk-guide);
-  --graph-node: var(--sk-blue);
+  --graph-node: var(--sk-accent-ink);
   --graph-node-tag: var(--sk-mint);
   --graph-node-attachment: var(--sk-sand);
-  --graph-node-focused: var(--sk-iris);
-  --graph-node-unresolved: var(--text-faint);
+  --graph-node-focused: var(--sk-action);
+  --graph-node-unresolved: var(--text-muted);
   --graph-text: var(--text-normal);
   --canvas-background: var(--background-primary);
   --canvas-dot-pattern: var(--sk-guide);
@@ -63,18 +65,85 @@ body:is(.theme-dark, .theme-light) {
 }
 
 body:not(.is-mobile) {
+  --ribbon-width: 46px;
+  --tab-font-size: 12px;
   --font-ui-smaller: 12px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
   --font-ui-large: 16px;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
-.workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  font-weight: 600;
+.mod-root .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-title {
+  text-transform: capitalize;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-inner {
+  gap: 7px;
+  letter-spacing: 0.01em;
 }
 
 .workspace .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
   color: var(--sk-action);
+}
+
+.workspace .view-header-breadcrumb {
+  color: var(--text-muted);
+}
+
+body:not(.is-mobile) .view-header {
+  min-height: 40px;
+  border-block-end: 0;
+}
+
+/* Use the note's measure only when readable line length is enabled. */
+.mod-root .workspace-leaf-content[data-type="markdown"]:has(> .view-content > .markdown-source-view.is-readable-line-width) {
+  --sk-readable-width: var(--file-line-width);
+}
+
+/* The navigation buttons stay at the edge. Size their column from the
+   note margins, readable width and the sizer's inner 4% inset. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+  /* Use the same native scrollbar reservation as the scroller below. */
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  padding-inline: 0;
+  gap: 0;
+
+  & > .view-header-left {
+    --sk-room: calc(100% - var(--sk-file-start) - var(--sk-file-margin));
+    --sk-center: max(0px, (var(--sk-room) - var(--sk-readable-width, 100%)) / 2);
+    --sk-path-x: calc(var(--sk-file-start) + var(--sk-center) + clamp(6px, var(--sk-room) * 0.04, 22px));
+
+    box-sizing: border-box;
+    flex: 0 0 var(--sk-path-x);
+    min-inline-size: 0;
+    padding-inline-start: clamp(0px, var(--sk-path-x) - 62px, 12px);
+    font: var(--sk-size) var(--font-text, var(--font-text-theme));
+  }
+
+  & > .view-header-left > .view-header-nav-buttons {
+    width: 100%;
+    max-width: 62px;
+    min-width: 0;
+    padding-inline: clamp(0px, 50% - 29px, 2px);
+  }
+
+  & > .view-header-title-container {
+    justify-content: flex-start;
+  }
+
+  & .view-header-breadcrumb:first-child {
+    padding-inline-start: 0;
+  }
+
+  & > .view-actions {
+    margin-inline: 8px 12px;
+  }
 }
 
 .workspace .view-header-title {
@@ -82,12 +151,9 @@ body:not(.is-mobile) {
   font-weight: 500;
 }
 
-.workspace .view-header-breadcrumb {
-  color: var(--text-muted);
-}
-
-.workspace .nav-header {
-  padding-block: 10px;
+body:not(.is-mobile) .workspace .view-header-title {
+  font-weight: 540;
+  letter-spacing: 0.015em;
 }
 
 .workspace .workspace-drawer-tab-options,
@@ -96,16 +162,39 @@ body:not(.is-mobile) {
   background-color: var(--background-secondary);
 }
 
+body.is-mobile .workspace .nav-header {
+  padding-block: 10px;
+}
+
 body:not(.is-mobile) .workspace-sidedock-vault-profile {
   border-block-start: 1px solid var(--sk-rule);
 }
 
-body:not(.is-mobile) .workspace-ribbon {
-  border-inline-end: 1px solid var(--sk-rule);
+body:not(.is-mobile) .workspace-ribbon,
+body:not(.is-mobile) .workspace-ribbon::before {
+  border-inline-end: 0;
+}
+
+.workspace-leaf-content:is([data-type="outline"], [data-type="tag"], [data-type="bookmarks"], [data-type="backlink"], [data-type="outgoing-link"], [data-type="search"]) {
+  --nav-item-background-active: var(--sk-tree-current);
+  --nav-item-background-selected: var(--sk-tree-selected);
+
+  & :is(.tree-item-self.is-active, .tree-item-self.is-selected, .tree-item.is-active > .tree-item-self, .tree-item.is-selected > .tree-item-self) {
+    background-color: var(--sk-tree-current);
+    color: var(--text-normal);
+  }
+
+  /* A short match needs more contrast than a full selected row. */
+  & .search-result-file-matched-text {
+    color: var(--sk-title);
+    font-weight: 600;
+    background-color: color-mix(in srgb, var(--sk-accent-ink) 26%, var(--background-secondary));
+    border-radius: var(--tag-radius);
+  }
 }
 
 .workspace .search-result-file-title {
-  color: var(--sk-blue);
+  color: var(--text-normal);
   font-weight: 500;
 }
 
@@ -122,7 +211,6 @@ body .menu-item.selected {
 
 .workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title,
 .workspace .workspace-leaf.mod-active .view-header-title,
-.workspace .search-result-file-title .tree-item-inner,
 .modal.mod-settings .modal-title {
   color: var(--inline-title-color);
 }
@@ -134,4 +222,21 @@ body .menu-item.selected {
 .workspace :is(.outline-container, .backlink-pane, .tag-container, .search-result-container) .tree-item-inner {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+}
+
+.mod-root .workspace-leaf-content[data-type="graph"] > .view-header .view-header-title {
+  text-transform: capitalize;
+}
+
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="graph"] > .view-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+
+  & > .view-actions {
+    justify-self: end;
+  }
+
+  & > .view-header-title-container {
+    justify-content: center;
+  }
 }

@@ -40,7 +40,7 @@ body:is(.theme-dark, .theme-light) {
   --p-spacing: var(--sk-line);
   --p-spacing-empty: var(--sk-line);
   --blockquote-border-thickness: 1px;
-  --blockquote-border-color: var(--sk-mint);
+  --blockquote-border-color: var(--sk-accent-ink);
   --blockquote-color: var(--text-muted);
   --blockquote-background-color: transparent;
   --checkbox-size: max(16px, var(--sk-size));
@@ -60,12 +60,15 @@ body:is(.theme-dark, .theme-light) {
   --metadata-divider-width: 0;
   --code-size: 0.91em;
   --code-radius: 4px;
-  --link-decoration: underline;
+  --link-decoration: none;
+  --link-decoration-hover: none;
   --link-external-decoration: underline;
-  --link-unresolved-decoration-style: dashed;
-  --tag-background: color-mix(in srgb, var(--sk-link) 9%, var(--background-primary));
-  --tag-background-hover: var(--sk-hover);
-  --tag-color: var(--sk-link);
+  --link-unresolved-decoration: underline;
+  --link-unresolved-decoration-style: dotted;
+  --tag-background: var(--sk-wash, var(--sk-code));
+  --tag-background-hover: color-mix(in srgb, var(--sk-accent-ink) 16%, var(--background-primary));
+  --tag-color: var(--sk-accent-ink);
+  --tag-color-hover: var(--sk-accent-ink);
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -84,6 +87,9 @@ body:is(.theme-dark, .theme-light) {
 .markdown-rendered,
 .markdown-source-view.mod-cm6 {
   --tag-size: 1em;
+  --tag-padding-y: 0.035em;
+  --tag-padding-x: 0.5em;
+  --tag-background: var(--sk-wash, var(--sk-code));
   --code-size: 1em;
   --table-text-size: 1em;
 
@@ -105,6 +111,46 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view .cm-header,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
   letter-spacing: -0.025em;
+}
+
+/* The editor nests the label inside a resolution marker. */
+.markdown-rendered a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline {
+  text-decoration: underline dotted;
+}
+
+/* Keep short names together but allow a long tag to wrap inside a pane. */
+.markdown-reading-view .markdown-rendered a.tag,
+.markdown-source-view.mod-cm6 .cm-line > .cm-hashtag {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Match the vertical gap in the bundled face. A wrapped row starts
+   flush because only the trailing edge of the preceding tag changes.
+   Reserve the same amount at the edge of a wrapped paragraph. This
+   keeps the final background out of the gutter at a close line break. */
+.markdown-reading-view .markdown-rendered :is(p, li):has(> a.tag + a.tag),
+.markdown-source-view.mod-cm6 .cm-line:has(> .cm-hashtag-end + .cm-hashtag-begin) {
+  padding-inline-end: clamp(0px, 1ch - var(--sk-tag-gap, 0.255em), 0.42em);
+}
+
+.markdown-reading-view .markdown-rendered a.tag:has(+ a.tag),
+.markdown-source-view.mod-cm6 .cm-line > .cm-hashtag-end:has(+ .cm-hashtag-begin) {
+  margin-inline-end: clamp(-0.42em, var(--sk-tag-gap, 0.255em) - 1ch, 0px);
+}
+
+/* Extend the paint without changing the width of a word. The smaller
+   trailing edge leaves room for punctuation in the bundled typeface. */
+.markdown-reading-view .markdown-rendered mark[data-highlight],
+.markdown-source-view.mod-cm6 .cm-line > .cm-highlight:not(.cm-formatting) {
+  --sk-mark-fill: var(--highlight-background, var(--text-highlight-bg));
+
+  box-shadow: -0.12em 0 var(--sk-mark-fill), 0.07em 0 var(--sk-mark-fill);
+  border-radius: 0.08em;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- iOS 27.4 supports only the prefixed form for wrapped marks. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* An inline image otherwise adds the font descender under the whole row. */
@@ -159,7 +205,7 @@ body:is(.theme-dark, .theme-light) {
   color: var(--sk-mint);
 }
 
-.markdown-source-view.mod-cm6.is-live-preview [class~="cm-contentContainer"] {
+.markdown-source-view.mod-cm6 [class~="cm-contentContainer"] {
   margin-inline: 0;
 }
 
@@ -167,12 +213,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   --sk-margin: clamp(6px, 4%, 22px);
 
   & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
-  & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+  & > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
     box-sizing: border-box;
     padding-inline: var(--sk-margin);
   }
 
-  & .markdown-source-view.is-live-preview .cm-gutters {
+  & .markdown-source-view.mod-cm6 .cm-gutters {
     margin-inline: -3.5em 0.65em;
     flex: 0 0 2.85em;
     min-width: 0;
@@ -207,11 +253,14 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     color: var(--sk-link);
   }
 
-  & .cm-hmd-frontmatter:is(.cm-meta, .cm-atom) {
-    color: var(--text-muted);
+  & > [class~="HyperMD-frontmatter"] {
+    min-height: var(--sk-line);
+    padding-block: 0;
+    letter-spacing: 0;
+    font-variant-ligatures: none;
   }
 
-  & .cm-hmd-frontmatter:is(.cm-hr, .cm-def) {
+  & .cm-hmd-frontmatter:is(.cm-meta, .cm-hr, .cm-def) {
     color: var(--sk-rose);
   }
 
@@ -220,11 +269,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* Keep the host's heading, disclosure, Add action and editable field controls.
-   A card in an embedded note, a sidebar or the error editor is independent. */
+/* A populated form uses the same lines as the opening and closing YAML
+   fences and one line per short property. Keep the native controls alive.
+   Leave errors, embedded notes, collapsed panels and sidebars to Obsidian. */
 .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
   :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
-  .metadata-container:not(.mod-error, .markdown-embed *) {
+  .metadata-container[data-property-count]:not([data-property-count="0"], .mod-error, .is-collapsed, .markdown-embed *) {
   --metadata-background: transparent;
   --metadata-border-width: 0;
   --metadata-padding: 0;
@@ -232,113 +282,241 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   --metadata-property-background: transparent;
   --metadata-label-text-color: var(--sk-leaf);
   --metadata-input-text-color: var(--sk-link);
-  --metadata-input-height: max(var(--sk-line), 24px);
+  --metadata-input-height: var(--sk-line);
   --metadata-gap: 0;
 
-  font-size: var(--metadata-label-font-size);
-  font-weight: 400;
-  color: var(--text-muted);
-  line-height: var(--sk-line);
+  font: 400 var(--metadata-label-font-size)/var(--sk-line) var(--font-text, var(--font-text-theme));
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  color: var(--sk-link);
+  margin: 0;
   padding: 0;
-  margin: 0 0 0.5em;
-  transform: none;
-  border: none;
+  border: 0;
   background: transparent;
   box-shadow: none;
+  transform: none;
+  gap: 0;
 
   & :is(.metadata-content, .metadata-properties) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
+    border-radius: 0;
     background: transparent;
     box-shadow: none;
+    transform: none;
+    gap: 0;
   }
 
-  & .metadata-properties-heading {
-    margin-block: 0;
-    padding-inline: 0;
+  /* Fold and Add remain on their original rows. Their text comes into
+     view on interaction without pushing the document down. */
+  & :is(.metadata-properties-heading, .metadata-add-button) {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-width: 4ch;
+    max-width: 100%;
+    min-height: var(--sk-line);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    background: transparent;
     color: var(--text-muted);
-    font-size: inherit;
+    font: inherit;
+  }
+
+  & .metadata-properties-heading::before,
+  & .metadata-add-button::before {
+    content: "---" / "";
+    flex: none;
+    margin-inline-end: 1ch;
+    font: inherit;
+    color: var(--sk-rose);
+  }
+
+  & :is(.metadata-properties-title, .metadata-add-button > span) {
+    font: inherit;
+    padding-block: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:not(:focus-within, :hover) :is(.metadata-properties-title, .metadata-add-button > span, .collapse-indicator) {
+    opacity: 0;
   }
 
   & .metadata-property {
-    padding-block: 0;
-    align-items: center;
+    display: flex;
+    position: relative;
+    align-items: flex-start;
     gap: 1ch;
-    min-inline-size: 0;
+    min-width: 0;
+    min-height: var(--sk-line);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+  }
+
+  & :is(.metadata-property-key, .metadata-property-value) {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    width: auto;
+    min-width: 0;
+    min-height: var(--sk-line);
+    height: auto;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    font: inherit;
+    letter-spacing: 0;
   }
 
   & .metadata-property-key {
-    flex: 0 1 auto;
-    width: auto;
+    flex: none;
     max-width: 43%;
-    min-width: 0;
-    align-self: center;
     color: var(--sk-leaf);
   }
 
+  & .metadata-property-key::after {
+    content: ":" / "";
+    flex: none;
+    font: inherit;
+    color: var(--sk-rose);
+  }
+
   & .metadata-property-icon {
-    margin-inline-end: 0.5ch;
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    height: var(--sk-line);
+    margin: 0;
+    z-index: 1;
+  }
+
+  & .metadata-property:not(:focus-within, :hover) :is(.metadata-property-icon, .metadata-property-value > .clickable-icon, .metadata-link-flair, .multi-select-pill-remove-button) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & .metadata-property-value {
+    flex: 1 1 auto;
+    color: var(--sk-link);
+    overflow-wrap: anywhere;
+    padding-inline-end: var(--sk-line);
+  }
+
+  & :is(.metadata-property-key-input, .metadata-property-value-input, .metadata-input, .metadata-input-text, .metadata-input-number, .metadata-input-longtext, .metadata-link, .date-input, .multi-select-container) {
+    min-height: var(--sk-line);
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: 0;
+    color: inherit;
   }
 
   & .metadata-property-key-input {
     field-sizing: content;
     flex: 0 1 auto;
-    min-width: 2ch;
     width: auto;
-    font: inherit;
-    color: var(--sk-leaf);
-    padding-inline: 0;
+    min-width: 1ch;
+    max-width: calc(100% - 1ch);
   }
 
-  & .metadata-property-key::after {
-    content: ":" / "";
-    color: var(--text-muted);
-  }
-
-  & .metadata-property-value {
-    min-width: 0;
-    padding-inline: 0;
-    margin-inline: 0;
-    flex-wrap: wrap;
-    color: var(--sk-link);
+  & .metadata-input-longtext {
+    display: block;
+    max-height: none;
+    white-space: break-spaces;
     overflow-wrap: anywhere;
   }
 
-  & .metadata-property-value > :is(.metadata-input-longtext, .metadata-link, .multi-select-container, .metadata-input) {
-    padding: 0;
+  & .metadata-property-value > .date-input {
+    padding-inline-end: 16px;
+  }
+
+  & :is(.date-input-display, .date-input-segments, .date-input-segment, .date-input-literal, .metadata-link-inner) {
+    color: inherit;
     font: inherit;
   }
 
-  & .metadata-property-value > .date-input {
-    padding-inline: 0 16px;
+  & .metadata-property-value > .clickable-icon {
+    max-height: var(--sk-line);
   }
 
-  & :is(.metadata-property-key, .metadata-property-value, .metadata-input, .multi-select-container, .multi-select-pill, .date-input) {
-    font-size: var(--metadata-label-font-size);
-    line-height: inherit;
+  /* Brackets stay with the end items when a list wraps. */
+  & .multi-select-container {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    max-width: 100%;
+    gap: 0;
   }
 
   & .multi-select-pill {
-    color: var(--sk-link);
-    background: var(--tag-background);
-  }
-
-  & .metadata-add-button {
-    margin-block: 0;
-    padding-inline-start: 0;
-    color: var(--text-muted);
-    padding-block: 0;
-    min-height: var(--metadata-input-height);
-  }
-
-  /* The accessible name stays on the original control. */
-  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-properties-title::before,
-  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-add-button::before {
-    content: "---" / "";
+    display: inline-flex;
+    align-items: baseline;
+    flex: 0 1 auto;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font: inherit;
+    color: inherit;
+    gap: 0;
+  }
+
+  & .multi-select-pill-content {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    color: inherit;
+    font: inherit;
+  }
+
+  & .multi-select-pill::before {
+    content: ",\00a0" / "";
     color: var(--sk-rose);
-    margin-inline-end: 1ch;
+  }
+
+  & .multi-select-pill:nth-child(1 of .multi-select-pill)::before {
+    content: "[" / "";
+  }
+
+  & .multi-select-pill:nth-last-child(1 of .multi-select-pill)::after {
+    content: "]" / "";
+    align-self: flex-end;
+    color: var(--sk-rose);
+  }
+
+  & .metadata-property:not(:focus-within) .multi-select-input {
+    flex: 0 0 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  & .multi-select-pill:not(:focus-within, :hover) .multi-select-pill-remove-button {
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
   }
 }
 
@@ -538,8 +716,8 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 
 /* At narrow widths the line-number margin must stay inside the scroller. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
-  > :is(.markdown-source-view.is-live-preview, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
-  padding-inline-start: max(42px, clamp(16px, 3.5vw, 48px));
+  > :is(.markdown-source-view.mod-cm6, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
+  padding-inline-start: var(--sk-file-start);
 }
 
 /* A heading followed immediately by a list has no editable blank line. */

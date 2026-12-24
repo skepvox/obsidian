@@ -9,22 +9,48 @@ export async function documentLayout(page,classes) {
   await page.setViewportSize({width:469,height:669});
   await page.evaluate(()=>{
     const q=s=>document.querySelector(s);
-    const head='<div class="inline-title">Notes</div><div class="metadata-container" data-property-count="1"><div class="metadata-content" style="display:block"><div class="metadata-property"><div class="metadata-property-key"><input class="metadata-property-key-input" value="title"></div><div class="metadata-property-value">A title</div></div><button class="metadata-add-button">Add property</button></div></div>';
+    // On the phone the path floats over both views. A top inset alone
+    // cannot establish that the first line clears the last visible label.
+    q('[data-type="markdown"]').insertAdjacentHTML('afterbegin','<div class="view-header" style="top:calc(var(--safe-area-inset-top) + 12px);height:var(--view-header-height)"><span class="view-header-title-parent" style="font-size:var(--font-ui-small)">Walks /</span><span class="view-header-title" style="font-size:var(--font-ui-medium)"> Jetty</span></div>');
+    const head=`<div class="inline-title">Notes</div><div class="metadata-container" data-property-count="1">
+      <div class="metadata-properties-heading"><div class="metadata-properties-title">Properties</div></div>
+      <div class="metadata-content" style="display:block"><div class="metadata-properties"><div class="metadata-property">
+        <div class="metadata-property-key"><span class="metadata-property-icon"></span><input class="metadata-property-key-input" value="title"></div>
+        <div class="metadata-property-value"><div class="metadata-input-longtext">One</div></div></div></div>
+        <div class="metadata-add-button" tabindex="0"><span>Add property</span></div>
+      </div></div>`;
     q('.markdown-preview-sizer').insertAdjacentHTML('afterbegin','<div class="markdown-preview-pusher" style="margin-bottom:-32px"></div><div class="mod-header">'+head+'</div>');
     q('.cm-sizer').insertAdjacentHTML('afterbegin',head);
     q('.cm-content').innerHTML='<div contenteditable="false"></div><div class="cm-line HyperMD-header">First heading</div><div class="cm-line HyperMD-frontmatter"><span class="cm-atom cm-hmd-frontmatter">title</span></div>';
     q('.cm-gutterElement').textContent='12345';
-    document.head.insertAdjacentHTML('beforeend','<style>.cm-line.HyperMD-header{padding-top:var(--p-spacing)}.inline-title{font-size:var(--inline-title-size)}.metadata-content{padding:12px;background:red}.markdown-preview-pusher{height:0.01px}.cm-line{position:relative}</style>');
+    document.head.insertAdjacentHTML('beforeend','<style>.cm-line.HyperMD-header{padding-top:var(--p-spacing)}.inline-title{font-size:var(--inline-title-size)}.metadata-container{transform:translateX(-4px)}.metadata-content{padding:12px;background:red;transform:translateX(-12px)}.metadata-property{min-height:44px}.markdown-preview-pusher{height:0.01px}.cm-line{position:relative}</style>');
   });
-  for(const rail of ['leading','trailing'])for(const scale of [1,1.5])for(const size of [null,14,16,20]){
+  for(const rail of ['leading','trailing'])for(const scale of [1,1.5,2])for(const size of [null,14,16,20]){
     const m=await page.evaluate(async ({classes,rail,scale,size})=>{
       const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect(),s=n=>getComputedStyle(q(n));
       document.body.className=classes+' theme-dark has-'+rail+'-rail';
-      document.body.style.cssText='--native-header-top:24px;--safe-area-inset-top:'+(scale===1?0:36)+'px;--preferred-text-scale:'+scale+';';
+      document.body.style.cssText='--view-header-height:44px;--native-header-top:24px;--safe-area-inset-top:'+(scale===1?0:36)+'px;--preferred-text-scale:'+scale+';';
       if(size)document.body.style.setProperty('--font-text-size',size+'px');
       await document.fonts.ready;
+      const leaf=q('[data-type="markdown"]');
+      const withTitle=on=>{
+        leaf.classList.toggle('show-inline-title',on);
+        leaf.querySelector('.view-header').style.display=on?'none':'flex';
+        for(const item of leaf.querySelectorAll('.inline-title,.metadata-container'))item.style.display=on?'':'none';
+      };
+      withTitle(false);
+      const end=Math.max(r('.view-header-title-parent').bottom,r('.view-header-title').bottom);
+      const gapRead=r('#reading').y-end;
+      const gapEdit=r('.HyperMD-header').y-r('.cm-scroller').y+r('.markdown-preview-view').y-end;
+      withTitle(true);
       const a=r('.markdown-preview-view'),b=r('.cm-scroller'),numbers=r('.cm-gutterElement'),text=r('.cm-content');
-      return {start:text.x,word:r('#reading').x,read:r('.inline-title').y-a.y,write:r('.cm-sizer .inline-title').y-b.y,
+      const form=r('.metadata-container'),field=r('.metadata-property-key-input');
+      const editor=q('.markdown-source-view');
+      editor.classList.remove('is-live-preview');
+      const sourceX=r('.cm-content').x;
+      editor.classList.add('is-live-preview');
+      return {sourceX,formX:form.x,fieldX:field.x,fieldY:field.y-form.y,formH:form.height,line:r('.HyperMD-frontmatter').height,
+        gapRead,gapEdit,start:text.x,word:r('#reading').x,read:r('.inline-title').y-a.y,write:r('.cm-sizer .inline-title').y-b.y,
         readX:r('.inline-title').x,writeX:r('.cm-sizer .inline-title').x,
         gap:rail==='leading'?text.x-numbers.right:numbers.left-text.right,head:parseFloat(s('.HyperMD-header').paddingTop),
         raw:parseFloat(s('.cm-hmd-frontmatter').fontSize),key:parseFloat(s('.metadata-property-key-input').fontSize),
@@ -34,8 +60,15 @@ export async function documentLayout(page,classes) {
     near(m.start,rail==='leading'?124:18,'numbered start');
     near(m.word,m.start,'reading x');
     near(m.readX,m.start,'title x');
+    near(m.sourceX,m.start,'source gutter');
+    near(m.formX,m.start,'opening delimiter');
+    near(m.fieldX,m.start,'property key');
+    near(m.fieldY,m.line,'property row');
+    near(m.formH,3*m.line,'one property plus two delimiters');
     near(m.writeX,m.start,'editor title x');
-    near(m.read,scale===1?24:48,'title inset');
+    assert.ok(m.gapRead>=6,'heading must clear the folder path');
+    near(m.gapEdit,m.gapRead,'path clearance in editor');
+    near(m.read,scale===1?24:48,'compact inline title inset');
     near(m.write,m.read,'editor title inset');
     assert.ok(m.gap>=3,'gutter gap '+m.gap);
     assert.equal(m.head,0);
@@ -129,6 +162,7 @@ export async function navigation(page,classes){
       near(h,phone?34:30,'row height');
       const start=Array.from({length:40},(_,i)=>i).find(i=>delta(pixel(img,i,mid),bg)>6);
       assert.ok(start>0&&start<icon,'clipped active edge '+start);
+      assert.deepEqual(pixel(img,start,mid),pixel(img,start+3,mid),'active file uses a single shade');
       left.push(start);
     }
     assert.equal(new Set(left).size,1,'moving left edge');
@@ -141,4 +175,224 @@ export async function navigation(page,classes){
       assert.ok(gap>=88,'insufficient end travel');
     }
   }
+}
+
+export async function inlineSpacing(page,classes) {
+  const samples=await page.evaluate(async classes=>{
+    const output=[];
+    for(const mobile of [false,true])for(const size of [14,16,20])for(const dark of [true,false]) {
+      document.body.className=(mobile?classes+' ':'')+(dark?'theme-dark':'theme-light');
+      document.body.style.cssText='--font-text-size:'+size+'px;--preferred-text-scale:1';
+      const words='tide coast shelf harbour dawn island rocks sea light ocean survey'.split(' ');
+      const line=words.concat(words);
+      const read=line.map(w=>'<a class="tag">#'+w+'</a>').join(' ');
+      const edit=line.map(w=>'<span class="cm-hashtag cm-hashtag-begin">#</span><span class="cm-hashtag cm-hashtag-end">'+w+'</span>').join(' ');
+      const marks='<mark data-highlight="green" style="--highlight-background:#266340">stones were gone</mark><span class="period">.</span>';
+      document.body.innerHTML='<style>.tag,.cm-hashtag{padding:var(--tag-padding-y) var(--tag-padding-x);background:var(--tag-background);font-size:var(--tag-size)}.cm-hashtag-begin{padding-right:0}.cm-hashtag-end{padding-left:0}.run{width:25ch;line-height:var(--line-height-normal)}</style>'+
+        '<div class="markdown-reading-view"><div class="markdown-rendered"><p class="run">'+read+'</p>'+marks+'</div></div>'+
+        '<div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-line run">'+edit+'</div></div>';
+      await document.fonts.ready;
+      const get=(parent,s)=>[...parent.querySelectorAll(s)].map(e=>e.getBoundingClientRect());
+      for(const row of document.querySelectorAll('.run')) {
+        const starts=get(row,'.tag,.cm-hashtag-begin'),ends=get(row,'.tag,.cm-hashtag-end');
+        const across=[],down=[];
+        for(let i=1;i<starts.length;i++){
+          const a=ends[i-1],b=starts[i];
+          if(Math.abs(a.y-b.y)<1)across.push(b.left-a.right);
+          else down.push(b.top-a.bottom);
+        }
+        output.push([Math.min(...across),Math.min(...down),down.length,row.scrollWidth-row.clientWidth]);
+      }
+      const mark=document.querySelector('mark'),dot=document.querySelector('.period');
+      const before=dot.getBoundingClientRect().x,shadow=getComputedStyle(mark).boxShadow;
+      mark.style.boxShadow='none';
+      if(!shadow.includes('38, 99, 64')||before!==dot.getBoundingClientRect().x)throw Error('Highlight changed ink or advance');
+    }
+    return output;
+  },classes);
+  for(const [across,down,wraps,extra] of samples){
+    assert.ok(wraps>=2&&extra<=1,'tag wrapping '+[across,down,wraps,extra]);
+    assert.ok(across>=1&&down>=1,'tag collision '+[across,down]);
+    near(across,down,'tag gaps',1.5);
+  }
+}
+
+export async function graphAndDrawers(page,classes) {
+  await page.setViewportSize({width:466,height:678});
+  await page.evaluate(()=>{
+    document.head.insertAdjacentHTML('beforeend',`<style>
+      .workspace-drawer-inner {padding-top:36px}
+      .nav-header.mod-no-buttons {padding-block:12px}
+      .view-header {padding-inline:calc(12px + var(--safe-area-inset-left)) calc(12px + var(--safe-area-inset-right))}
+      .view-header-left {min-width:44px}
+      .view-actions {min-width:152px;margin-left:auto}
+      .view-header-title-container {display:flex}
+    </style>`);
+    document.body.innerHTML=`<div class="workspace"><div class="workspace-split mod-root" style="padding:0">
+      <div class="workspace-tab-header" data-type="graph"><span class="workspace-tab-header-inner-title">Graph view</span></div>
+      <div class="workspace-leaf-content" data-type="graph">
+        <div class="view-header"><div class="view-header-left"></div>
+          <div class="view-header-title-container"><span class="view-header-title">Graph view</span></div>
+          <div class="view-actions"></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="workspace-drawer mod-left"><div class="workspace-drawer-inner">
+      <div class="workspace-leaf-content" data-type="file-explorer"><div class="nav-header mod-no-buttons"></div></div>
+    </div></div>
+    <div class="workspace-drawer mod-right"><div class="workspace-drawer-inner">
+      <div class="workspace-leaf-content" data-type="backlink"><div class="nav-header mod-no-buttons"></div></div>
+    </div></div>`;
+  });
+  for(const rail of ['leading','trailing','desktop']){
+    const data=await page.evaluate(({rail,classes})=>{
+      const mobile=rail!=='desktop',q=s=>document.querySelector(s);
+      document.body.className='theme-dark'+(mobile?' '+classes+' has-'+rail+'-rail':'');
+      const title=q('.view-header-title').getBoundingClientRect();
+      const transforms=['.view-header-title','.workspace-tab-header-inner-title'].map(s=>getComputedStyle(q(s)).textTransform);
+      const insets=()=>Array.from(document.querySelectorAll('.workspace-drawer-inner'),n=>parseFloat(getComputedStyle(n).paddingTop));
+      const pinned=insets();
+      document.body.classList.add('is-sidebar-web-view');
+      document.body.style.setProperty('--safe-area-inset-top','6px');
+      document.body.style.setProperty('--view-header-height','44px');
+      return {center:title.x+title.width/2,transforms,pinned,sidebar:insets(),
+        toolbar:Array.from(document.querySelectorAll('.nav-header'),e=>e.offsetHeight)};
+    },{rail,classes});
+    near(data.center,233+(rail==='leading'?42:rail==='trailing'?-42:0),rail+' graph center');
+    assert.deepEqual(data.transforms,['capitalize','capitalize']);
+    assert.deepEqual(data.pinned,[36,36]);
+    assert.deepEqual(data.sidebar,rail==='desktop'?[36,36]:[70,26]);
+    assert.deepEqual(data.toolbar,rail==='desktop'?[24,24]:[0,0]);
+  }
+  await navigationEdges(page,classes);
+}
+
+async function navigationEdges(page,classes) {
+  await page.evaluate(()=>{
+    document.body.removeAttribute('style');
+    document.querySelector('.mod-left .workspace-leaf-content').insertAdjacentHTML('beforeend',`
+      <div class="view-content"><div class="nav-files-container">
+        <div class="nav-folder is-collapsed"><div class="tree-item-self nav-folder-title"><div class="nav-folder-title-content">Archive</div></div></div>
+        <div class="nav-file"><div class="tree-item-self nav-file-title is-active"><div class="nav-file-title-content">Index</div></div></div>
+      </div></div>`);
+  });
+  // The vault switcher is native. Its measured text edge is one pixel
+  // inside the folder mask. Moving the mask must not move the selection.
+  for(const [width,height,rail,axis,insets] of [
+    [393,852,'',28,[36,36]],
+    [852,393,'',38,[60,20]],
+    [466,678,'has-trailing-rail',20,[64,20]],
+    [469,669,'has-leading-rail',20,[64,20]],
+    [678,477,'has-trailing-rail',20,[64,20]]
+  ]){
+    await page.setViewportSize({width,height});
+    const result=await page.evaluate(({rail,classes})=>{
+      document.body.className='theme-dark is-sidebar-web-view '+classes+' '+rail;
+      const q=s=>document.querySelector(s);
+      const box=q('.nav-files-container').getBoundingClientRect(),row=q('.nav-file-title');
+      const fill=getComputedStyle(row,'::after');
+      const right=row.getBoundingClientRect().right-parseFloat(getComputedStyle(row).borderRightWidth)-parseFloat(fill.right);
+      return {
+        axis:q('.nav-folder-title-content').getBoundingClientRect().left-box.left,
+        edges:[right-parseFloat(fill.width)-box.left,box.right-right],
+        insets:Array.from(document.querySelectorAll('.workspace-drawer-inner'),n=>parseFloat(getComputedStyle(n).paddingTop))
+      };
+    },{rail,classes});
+    const label=width+' '+rail;
+    near(result.axis,axis,label+' folder axis');
+    for(const edge of result.edges)near(edge,16,label+' root selection');
+    assert.deepEqual(result.insets,insets,label+' drawer clearance');
+  }
+}
+
+export async function quoteAccents(page,classes){
+  await page.evaluate(()=>{
+    document.body.removeAttribute('style');
+    document.querySelector('.view-content').innerHTML=`
+      <div class="markdown-reading-view markdown-rendered">
+        <blockquote>Channel<blockquote>Shallows</blockquote></blockquote>
+        <div class="callout" style="--callout-color:24,140,172">Field note</div>
+      </div>
+      <div class="markdown-source-view mod-cm6 is-live-preview">
+        <div class="cm-line HyperMD-quote">Channel</div>
+        <div class="cm-line HyperMD-quote"><span class="cm-blockquote-border"></span>Shallows</div>
+      </div>
+      <div class="markdown-source-view mod-cm6"><span class="cm-blockquote-border"></span></div>
+      <span id="accent" style="color:var(--sk-accent-ink)"></span>`;
+  });
+  const layouts=[
+    [1440,960,''],[393,852,'phone'],[852,393,'phone'],[466,678,'trailing'],
+    [951,669,'trailing'],[469,669,'leading'],[469,669,'trailing']
+  ];
+  const accents=['#8a5cf5','#047857','#fefa0d','#ff00ff'];
+  for(const [width,height,layout] of layouts){
+    await page.setViewportSize({width,height});
+    for(const mode of ['dark','light']){
+      const label=[width,height,layout,mode].join(' ');
+      const samples=await page.evaluate(({layout,mode,classes,accents})=>{
+        const phone=classes.replace('has-native-bar','');
+        const device=layout==='phone'?phone:layout?classes+' has-'+layout+'-rail':'';
+        document.body.className='theme-'+mode+' '+device;
+        const edge=(el,pseudo)=>getComputedStyle(el,pseudo).borderInlineStart;
+        return accents.map(accent=>{
+          document.body.style.setProperty('--color-accent',accent);
+          const ink=getComputedStyle(document.querySelector('#accent')).color;
+          const quotes=[...document.querySelectorAll('blockquote,.HyperMD-quote,.cm-blockquote-border')];
+          return {ink,lines:quotes.map(el=>edge(el,el.matches('blockquote')?null:'::before')),
+            callout:edge(document.querySelector('.callout'))};
+        });
+      },{layout,mode,classes,accents});
+      assert.equal(new Set(samples.map(s=>s.ink)).size,accents.length,label+' accent changes');
+      for(const {ink,lines,callout} of samples){
+        assert.deepEqual(lines,Array(6).fill('1px solid '+ink),label+' quote rules');
+        assert.equal(callout,'2px solid rgb(24, 140, 172)',label+' independent callout');
+      }
+    }
+  }
+  return layouts.length*2*accents.length;
+}
+
+export async function desktopControls(page){
+  await page.setViewportSize({width:1152,height:800});
+  const controls=await page.evaluate(()=>{
+    document.body.removeAttribute('style');
+    document.body.className='theme-dark mod-macos';
+    const icon='<svg class="svg-icon"></svg>';
+    document.body.innerHTML=`<div class="workspace">
+      <div class="workspace-ribbon mod-left">
+        <div class="clickable-icon side-dock-ribbon-action">${icon}</div>
+      </div>
+      <div class="workspace-split mod-left-split" style="width:300px">
+        <div class="workspace-tab-header-container">
+          <div class="workspace-tab-header-container-inner"><div class="workspace-tab-header">${icon}</div></div>
+          <div class="sidebar-toggle-button mod-left"><div class="clickable-icon">${icon}</div></div>
+        </div>
+        <div class="nav-header"><div class="nav-buttons-container">
+          <div class="nav-action-button clickable-icon">${icon}</div>
+        </div></div>
+      </div>
+    </div>`;
+    document.querySelector('.workspace').insertAdjacentHTML('beforeend',`
+      <div class="workspace-split mod-root"><div class="workspace-tabs">
+        <div class="workspace-tab-header-container"><div class="workspace-tab-header-container-inner">
+          <div class="workspace-tab-header is-active">Jetty</div>
+        </div></div>
+      </div></div>`);
+    const q=s=>document.querySelector(s),rect=s=>q(s).getBoundingClientRect();
+    const tab=q('.mod-root .workspace-tab-header');
+    const ribbon=q('.workspace-ribbon');
+    return {icons:Array.from(document.querySelectorAll('svg'),el=>[el.clientWidth,el.clientHeight]),
+      joined:[getComputedStyle(tab).borderBottomLeftRadius,getComputedStyle(tab).borderBottomRightRadius,
+        rect('.mod-root .workspace-tab-header-container').bottom-tab.getBoundingClientRect().bottom],
+      rail:[rect('.workspace-ribbon').width,getComputedStyle(ribbon).borderRightWidth],
+      order:rect('.sidebar-toggle-button').left<rect('.workspace-tab-header').left,
+      rows:[rect('.workspace-tab-header-container').height,rect('.nav-header').height],
+      first:rect('.nav-action-button svg').left+9-rect('.mod-left-split').left};
+  });
+  assert.deepEqual(controls.icons,[[18,18],[20,20],[20,20],[18,18]]);
+  assert.deepEqual(controls.joined,['0px','0px',0],'document tab joins the page');
+  assert.deepEqual(controls.rail,[46,'0px']);
+  assert.ok(controls.order,'sidebar toggle precedes the Files tab');
+  assert.deepEqual(controls.rows,[40,40]);
+  near(controls.first,24,'first Files action');
 }

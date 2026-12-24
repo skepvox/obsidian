@@ -30,7 +30,7 @@ for (const name of readdirSync(resolve(root,'licenses')).sort()) {
   out.push('/* '+name+'\n'+text+'\n*/');
 }
 out.push(icons());
-for (const name of ['palette','shell','tree','notes','mobile','access']) out.push(read('src/'+name+'.css'));
+for (const name of ['palette','shell','desktop','tree','notes','mobile','access']) out.push(read('src/'+name+'.css'));
 const built = out.join('\n\n')+'\n';
 if (process.argv.includes('--check')) {
   if (bytes('theme.css').toString() !== built) throw Error('Rebuild theme.css before release');

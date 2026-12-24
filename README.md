@@ -7,8 +7,8 @@ skepvox is a reading theme for [Obsidian](https://obsidian.md/) on desktop and m
 [Get skepvox](https://community.obsidian.md/themes/skepvox) · [Full gallery](./docs/SCREENSHOTS.md) · [Release notes](./CHANGELOG.md)
 
 - [Installation](#installation) · [Settings](#settings) · [Screenshots](#screenshots)
-- [iPhone Duo](#iphone-duo) · [Reading and writing](#reading-and-writing)
-- [Folders and file icons](#folders-and-file-icons) · [Properties](#properties) · [Lists and tasks](#lists-and-tasks)
+- [iPhone Duo](#iphone-duo) · [Reading and writing](#reading-and-writing) · [Graph View](#graph-view)
+- [Folders and file icons](#folders-and-file-icons) · [Properties](#properties) · [Tags and highlights](#tags-and-highlights) · [Lists and tasks](#lists-and-tasks)
 - [Troubleshooting](#troubleshooting) · [Development](#development) · [Credits and license](#credits-and-license)
 
 ## Installation
@@ -37,7 +37,7 @@ Keep a reference open beside your draft. With Obsidian [on the left](./docs/imag
 
 ![The complete Split View display. Safari shows a sunset on the left. Obsidian shows Jetty with line numbers along the outside edge on the right.](./docs/images/duo/right-numbered-dark.png)
 
-In the [device test](./docs/TESTING.md#physical-iphone-duo), the writing column measured **327 CSS pixels** on both sides of an equal split. Compare the same layout without numbers on the [left](./docs/images/duo/left-plain-dark.png) and [right](./docs/images/duo/right-plain-dark.png).
+In the [device test](./docs/TESTING.md#device-coverage), the writing column measured **327 CSS pixels** on both sides of an equal split. Compare the same layout without numbers on the [left](./docs/images/duo/left-plain-dark.png) and [right](./docs/images/duo/right-plain-dark.png).
 
 ## Reading and writing
 
@@ -49,11 +49,11 @@ Find *a seam of silver* in the [dark reading view](./docs/images/reading-dark.pn
 
 [Reading view and Live Preview](https://obsidian.md/help/edit-and-read) share a text column. On desktop, turn on **Readable line length** to limit the column to roughly 78 monospaced characters. Wide tables and code blocks scroll horizontally within the note.
 
-[JetBrains Mono](https://www.jetbrains.com/lp/mono/) is bundled in four weights. Headings use color and weight to mark sections. Links are underlined, unresolved links have a dashed underline, and quotations have a fine vertical rule.
+[JetBrains Mono](https://www.jetbrains.com/lp/mono/) is bundled in four weights. Headings use color and weight to mark sections. Links to existing notes use a softened version of your accent. A dotted gray underline marks a note that does not exist yet. External links stay underlined. The fine line beside a quotation follows the same softened accent as links to existing notes. Callouts keep their own colors.
 
 ## Folders and file icons
 
-Under **Walks → Lantern Point**, three files are named *Jetty*. Look for the Markdown **M**, the red PDF symbol and the purple image icon. A subtle highlight marks the selected note. On desktop a short line also marks its leading edge.
+Under **Walks → Lantern Point**, three files are named *Jetty*. Look for the Markdown **M**, the red PDF symbol and the purple image icon. The selected note uses the same soft background as inline tags. A separate focus outline appears during keyboard navigation.
 
 ![Detail from the Files drawer. The open Sources folder contains Markdown, Excel, CSV and JSON files. Three Jetty entries line up under Lantern Point.](./docs/images/files-detail.png)
 
@@ -67,7 +67,23 @@ In the [file explorer](https://obsidian.md/help/plugins/file-explorer), skepvox 
 
 ## Properties
 
-Open **Settings → Editor → Properties in document** to choose how to see note metadata. Compare [editable Properties](./docs/images/properties.png) with [YAML in the editor](./docs/images/frontmatter.png). The green keys, blue values and rose delimiters use the same type scale. Dates and lists keep their native controls in the form.
+Choose **Settings → Editor → Properties in document → Source** to see YAML while editing. Compare [Jetty in Reading view](./docs/images/properties.png) with [the same note in Live Preview](./docs/images/frontmatter.png). The title, five lines of metadata and first heading line up. Reading uses your local date format and shows the link label. The editor shows the stored date and link syntax.
+
+Choose **Visible** for editable fields in both views. The top divider folds the fields, and the bottom divider gives access to **Add property**. **Hidden** leaves the metadata out of the way. You can use any of these settings with **Show inline title** on or off.
+
+## Tags and highlights
+
+The tags below wrap with a similar gap between neighbors and between rows. A little space at each end of a highlight keeps the color away from adjacent punctuation. The green highlight ends before the period.
+
+![Five rows of tags below two highlights. North Steps links to an existing note. West Reef has a dotted underline because it is missing.](./docs/images/tags.png)
+
+## Graph View
+
+Follow the links out from *Coast survey hub* in the [graph](https://obsidian.md/help/plugins/graph). A colored node leads to a note you can open. A gray node marks a note you have linked to but have yet to write. Turn off **Existing files only** under **Filters** to see both.
+
+![A network of survey notes in dark mode. Violet nodes represent existing notes and gray nodes mark missing ones.](./docs/images/graph-dark.png)
+
+Compare the [light graph with a teal accent](./docs/images/graph-teal.png). The missing notes stay gray.
 
 ## Lists and tasks
 
@@ -82,8 +98,9 @@ Compare the checklist in [dark](./docs/images/lists.png) and [light](./docs/imag
 Use [Obsidian's settings](https://obsidian.md/help/settings) to adjust skepvox in each vault.
 
 - **Appearance → Base color scheme** selects Light, Dark or Adapt to system.
-- **Appearance → Accent color** changes folder tints across the tree.
+- **Appearance → Accent color** tints folders, tags, quote lines, links and graph nodes. Active rows use the tag background. Matching links in Backlinks get a slightly stronger tint and heavier text.
 - **Appearance → Font size** scales prose and tasks together. For the compact layout shown here, try **14 px** on desktop or **15 px** on a phone with a side rail. Obsidian can supply its own starting value. Your chosen size takes precedence. You can also set the interface, text and monospace fonts separately.
+- **Zoom out** in the desktop command palette makes the whole interface smaller, including the file tree and toolbar. For a compact view with 16 px text, try two steps down from the default zoom on macOS. The theme leaves your zoom setting alone.
 - **Editor → Readable line length** limits the width of long lines.
 - **Editor → Show line numbers** toggles the numbers in the editor.
 - **Editor → Show indentation guides** toggles the vertical lines in nested lists.
@@ -99,6 +116,7 @@ Open any image at full size. **Editing** shows Live Preview with line numbers of
 - **Dark** · [Reading](./docs/images/reading-dark.png) · [Editing](./docs/images/editing-plain-dark.png) · [Numbered](./docs/images/editing-dark.png) · [Lists](./docs/images/lists.png)
 - **Light** · [Reading](./docs/images/reading-light.png) · [Editing](./docs/images/editing-plain-light.png) · [Numbered](./docs/images/editing-light.png) · [Lists](./docs/images/lists-light.png)
 - [Teal accent](./docs/images/reading-teal.png) · [Folder states](./docs/images/folder-states.png) · [Theme thumbnail](./screenshot.png)
+- [Graph in dark mode](./docs/images/graph-dark.png) · [Graph in light mode](./docs/images/graph-teal.png)
 
 ### Duo front screen
 
@@ -146,7 +164,7 @@ npx --no-install playwright-core install chromium webkit
 npm run check
 ```
 
-Edit the [palette](./src/palette.css), [file tree](./src/tree.css), [note styles](./src/notes.css) or [mobile layout](./src/mobile.css) and run `npm run build` to regenerate `theme.css`. Set `SKEPVOX_CHROMIUM` and `SKEPVOX_WEBKIT` to use existing browser executables. Run `npm run package` to prepare the two release files.
+Edit the [palette](./src/palette.css), [file tree](./src/tree.css), [note styles](./src/notes.css), [desktop controls](./src/desktop.css) or [mobile layout](./src/mobile.css) and run `npm run build` to regenerate `theme.css`. Set `SKEPVOX_CHROMIUM` and `SKEPVOX_WEBKIT` to use existing browser executables. Run `npm run package` to prepare the two release files.
 
 [Desktop and device tests](./docs/TESTING.md) · [Release procedure](./docs/RELEASE.md) · [Open issues](https://github.com/skepvox/obsidian/issues)
 

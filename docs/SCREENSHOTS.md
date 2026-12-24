@@ -1,19 +1,20 @@
 # Screenshot gallery
 
-The examples use fictional notes from Tide Atlas. The desktop note views show 1.0.1. The original list comparisons and phone captures show 1.0.0. Choose a link to open a full-size PNG. In Live Preview you can compare the same screen with line numbers on and off. Reading shows the rendered note.
+The examples use fictional notes from Tide Atlas. The desktop note and graph views show 1.0.1. The original list comparisons and phone captures show 1.0.0. Choose a link to open a full-size PNG. In Live Preview you can compare the same screen with line numbers on and off. Reading shows the rendered note.
 
 ## Desktop
 
-The desktop views are 2880 × 1920 pixels. The sidebar shows a Markdown note, PDF and image with the same name. Compare the [violet folders](./images/reading-light.png) with the [teal folders](./images/reading-teal.png).
+The full desktop notes measure 2880 × 1920 pixels. Graph View measures 2400 × 1600 pixels. The sidebar shows a Markdown note, PDF and image with the same name. Compare the [violet folders](./images/reading-light.png) with the [teal folders](./images/reading-teal.png).
 
 | Desktop view | Dark | Light |
 | --- | --- | --- |
 | Reading | [Dark](./images/reading-dark.png) | [Light](./images/reading-light.png) |
 | Live Preview with numbers | [Dark](./images/editing-dark.png) | [Light](./images/editing-light.png) |
 | Live Preview without numbers | [Dark](./images/editing-plain-dark.png) | [Light](./images/editing-plain-light.png) |
+| Graph View | [Violet](./images/graph-dark.png) | [Teal](./images/graph-teal.png) |
 | List guides in both views | [Dark](./images/lists.png) | [Light](./images/lists-light.png) |
 
-Look at **Workshop** in the desktop sidebar. The back of the **002 Empty** folder shows through when it is open. Compare the same metadata as [Properties](./images/properties.png) and [YAML](./images/frontmatter.png).
+In the [Files detail](./images/folder-states.png), compare **Workshop** with **002 Empty**. You can see through the back of the empty folder. Compare [Properties in Reading](./images/properties.png) with [YAML in Live Preview](./images/frontmatter.png), then check the [wrapped tags, highlights and note links](./images/tags.png).
 
 ## iPhone Duo
 

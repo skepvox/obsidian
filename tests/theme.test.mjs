@@ -29,6 +29,11 @@ test('Build is current and portable',()=>{
   assert.deepEqual(css.match(/:has\([^)]+\)/g)?.sort(),[
     ':has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)',
     ':has(+ .mod-header)',
+    ':has(> .view-content > .markdown-source-view.is-readable-line-width)',
+    ':has(+ a.tag)',
+    ':has(+ .cm-hashtag-begin)',
+    ':has(> a.tag + a.tag)',
+    ':has(> .cm-hashtag-end + .cm-hashtag-begin)',
     ':has(> .nav-folder-children > *)',
     ':has(> .nav-folder-children)'
   ].sort());
