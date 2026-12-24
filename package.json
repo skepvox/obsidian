@@ -1,0 +1,26 @@
+{
+  "name": "skepvox-obsidian",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "An offline reading theme for Obsidian.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "stylelint theme.css",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "check": "npm run build && npm run lint && npm test && npm run test:browser",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1",
+    "pngjs": "7.0.0",
+    "postcss": "8.5.35",
+    "stylelint": "17.16.0",
+    "stylelint-config-obsidianmd": "0.1.0"
+  }
+}

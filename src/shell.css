@@ -1,0 +1,119 @@
+body:is(.theme-dark, .theme-light) {
+  --font-interface-theme: "skepvox Mono", ui-monospace, monospace;
+  --font-text-theme: "skepvox Mono", ui-monospace, monospace;
+  --font-monospace-theme: "skepvox Mono", ui-monospace, monospace;
+  --file-line-width: 78ch;
+  --line-height-normal: 1.62;
+  --line-height-tight: 1.36;
+  --file-margins: 28px clamp(16px, 3.5vw, 48px);
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --input-radius: 5px;
+  --input-shadow: 0 0 0 1px var(--sk-rule);
+  --input-shadow-hover: 0 0 0 1px var(--sk-guide);
+  --divider-width: 1px;
+  --divider-color: var(--sk-rule);
+  --divider-color-hover: var(--sk-blue);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--sk-title);
+  --tab-outline-color: var(--sk-rule);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --titlebar-text-color: var(--text-muted);
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --ribbon-width: 42px;
+  --status-bar-background: var(--background-primary);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--text-muted);
+  --vault-profile-color: var(--text-normal);
+  --vault-profile-color-hover: var(--sk-title);
+  --vault-profile-font-weight: 600;
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-color-highlighted: var(--sk-blue);
+  --nav-item-background-hover: var(--sk-hover);
+  --nav-item-background-active: var(--sk-selected);
+  --nav-item-background-selected: var(--sk-selected);
+  --nav-item-radius: 5px;
+  --nav-item-weight: 400;
+  --nav-item-weight-active: 600;
+  --nav-collapse-icon-color: var(--text-muted);
+  --nav-indentation-guide-color: var(--sk-guide);
+  --icon-opacity: 0.9;
+  --graph-line: var(--sk-guide);
+  --graph-node: var(--sk-blue);
+  --graph-node-tag: var(--sk-mint);
+  --graph-node-attachment: var(--sk-sand);
+  --graph-node-focused: var(--sk-iris);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-text: var(--text-normal);
+  --canvas-background: var(--background-primary);
+  --canvas-dot-pattern: var(--sk-guide);
+  --bases-table-header-background: var(--background-secondary);
+  --bases-table-header-color: var(--text-muted);
+  --bases-table-row-background-hover: var(--sk-hover);
+  --bases-table-border-color: var(--sk-rule);
+}
+
+body:not(.is-mobile) {
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 14px;
+}
+
+.workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+.workspace .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--sk-action);
+}
+
+.workspace .view-header-title {
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.workspace .view-header-breadcrumb {
+  color: var(--text-muted);
+}
+
+.workspace .nav-header {
+  padding-block: 10px;
+}
+
+.workspace .workspace-drawer-tab-options,
+.workspace .nav-header,
+.workspace .workspace-sidedock-vault-profile {
+  background-color: var(--background-secondary);
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+  border-block-start: 1px solid var(--sk-rule);
+}
+
+body:not(.is-mobile) .workspace-ribbon {
+  border-inline-end: 1px solid var(--sk-rule);
+}
+
+.workspace .search-result-file-title {
+  color: var(--sk-blue);
+  font-weight: 500;
+}
+
+.workspace .search-result-file-match {
+  border-radius: var(--radius-s);
+  line-height: 1.55;
+}
+
+body .suggestion-item.is-selected,
+body .menu-item.selected {
+  color: var(--text-normal);
+  background: var(--sk-selected);
+}

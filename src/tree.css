@@ -1,0 +1,156 @@
+/* The title's outer hit area can grow independently of the icon axis. */
+.nav-files-container {
+  --sk-tree-step: max(24px, 1.6em);
+  --sk-row-height: 30px;
+  --nav-item-children-margin-start: var(--sk-tree-step);
+  --nav-item-children-padding-start: 0;
+  --nav-item-padding: 5px 8px;
+  --nav-item-parent-padding: 5px 8px;
+  --nav-indentation-guide-width: 0;
+}
+
+.nav-files-container :is(.nav-folder, .nav-file) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
+  margin-inline-start: var(--sk-tree-step);
+  padding-inline-start: 0;
+  border-inline-start: none;
+  position: relative;
+}
+
+.nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 3px;
+  inset-inline-start: calc(17px - var(--sk-tree-step));
+  inline-size: 1px;
+  background: var(--sk-guide);
+  pointer-events: none;
+}
+
+.nav-files-container > div > div:not(.tree-item),
+.nav-files-container .nav-folder-children > div:not(.tree-item) {
+  max-inline-size: 100%;
+}
+
+.nav-files-container :is(.nav-file-title, .nav-folder-title) {
+  position: relative;
+  justify-self: end;
+  inline-size: calc(100% - 18px);
+  min-inline-size: 0;
+  min-block-size: calc(var(--sk-row-height) - 12px);
+  box-sizing: content-box;
+  padding-inline-end: 8px;
+  border: 1px solid transparent;
+  align-items: center;
+}
+
+.nav-files-container .nav-folder-title {
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.nav-files-container .nav-file-title.is-active,
+.nav-files-container .tree-item-self.is-selected {
+  background: var(--sk-selected);
+  color: var(--text-normal);
+  border-inline-start-color: var(--text-normal);
+  box-shadow: inset 2px 0 var(--text-normal);
+}
+
+.nav-files-container .tree-item-self:is(.is-selected, .is-active):dir(rtl) {
+  box-shadow: inset -2px 0 var(--text-normal);
+}
+
+.nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
+  min-inline-size: 0;
+  flex-shrink: 1;
+}
+
+.nav-files-container .nav-file-tag {
+  color: var(--text-muted);
+  background: var(--background-primary);
+  font-size: 0.8em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  padding-inline: 4px;
+  border-radius: var(--radius-s);
+}
+
+.nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
+  --sk-file: var(--sk-icon-book);
+  --sk-file-color: var(--sk-title);
+}
+
+/* Keep the native disclosure target. Align the two mask layers on the same box. */
+@supports (mask-image: linear-gradient(#000, #000)) {
+  .nav-files-container .nav-folder-title > .collapse-icon {
+    position: absolute;
+    inset-inline: auto 5px;
+    color: var(--text-muted);
+    opacity: 0;
+    margin: 0;
+  }
+
+  .nav-files-container .nav-folder-title:is(:hover, :focus-within) > .collapse-icon {
+    opacity: 1;
+  }
+
+  .nav-files-container .nav-folder-title-content {
+    max-inline-size: calc(100% - 21px);
+  }
+
+  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"]) {
+    position: relative;
+    padding-inline-start: 23px;
+  }
+
+  .nav-files-container .nav-folder-title {
+    --sk-shape: var(--sk-icon-open);
+    --sk-interior: var(--sk-icon-openfill);
+  }
+
+  .nav-files-container .is-collapsed > .nav-folder-title {
+    --sk-shape: var(--sk-icon-closed);
+    --sk-interior: var(--sk-icon-closedfill);
+  }
+
+  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"])::before,
+  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.5lh - 8px);
+    width: 16px;
+    height: 16px;
+    background-color: var(--text-normal);
+    mask: var(--sk-shape, var(--sk-icon-closed)) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
+    mask-image: var(--sk-file, var(--sk-icon-blank));
+    background-color: var(--sk-file-color, var(--text-muted));
+  }
+
+
+
+  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
+    mask-image: var(--sk-interior);
+    background-color: var(--sk-accent);
+  }
+}
+
+/* Only generic bookmark placeholders may be replaced. */
+@supports (mask-image: linear-gradient(#000, #000)) {
+  @media (forced-colors: none) {
+    .workspace-leaf-content[data-type="bookmarks"] .tree-item[data-path*="."] > .bookmark > .tree-item-icon > svg.lucide-file {
+      background-color: var(--sk-file-color, transparent);
+      mask: var(--sk-file, none) center / contain no-repeat;
+    }
+  }
+}

@@ -1,0 +1,198 @@
+body.is-mobile {
+  --line-height-normal: 1.58;
+  --line-height-tight: 1.32;
+  --file-line-width: 100%;
+  --file-margins-x: 18px;
+  --file-margins-y: 12px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+  --sk-line: calc(var(--font-preferred-size, var(--font-text-size)) * 1.58);
+  --sk-step: max(24px, var(--font-preferred-size, var(--font-text-size)) * 1.5);
+  --font-ui-small: calc(14px * var(--preferred-text-scale, 1));
+  --font-ui-medium: calc(15px * var(--preferred-text-scale, 1));
+  --metadata-label-font-size: calc(var(--font-preferred-size, var(--font-text-size)) * 0.95);
+  --metadata-input-font-size: var(--metadata-label-font-size);
+}
+
+body.is-mobile .nav-files-container {
+  --sk-row-height: 34px;
+}
+
+body.is-mobile .nav-folder-title > .collapse-icon {
+  opacity: 1;
+}
+
+body.is-mobile:not(.has-native-chrome) :is(.mobile-navbar, .mobile-toolbar) {
+  background: var(--background-secondary);
+  border-color: var(--sk-rule);
+}
+
+body.is-ios.is-mobile.is-tablet {
+  --file-line-width: 76ch;
+  --file-margins-x: clamp(22px, 3.5vw, 44px);
+}
+
+@media (width <= 380px) {
+  body.is-mobile.is-phone {
+    --file-margins-x: 14px;
+  }
+}
+
+@media (width >= 600px) and (height >= 600px) {
+  body.is-phone.is-mobile {
+    --file-line-width: 76ch;
+    --mobile-sidebar-width: clamp(350px, 46vw, 420px);
+  }
+}
+
+/* A marked pane already has a safe area. After a swap the only pane
+   sometimes loses its marker. Repair only that case. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
+  > .workspace-tabs:not(.mod-beside-rail):nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split)) {
+  & .workspace-leaf-content:not([data-type="markdown"]) {
+    padding-inline-end: var(--safe-area-inset-right, 0);
+  }
+
+  & .workspace-leaf-content[data-type="markdown"] > .view-content
+    > :is(.markdown-reading-view, .markdown-source-view, .markdown-seamless-view)
+    :is(.markdown-preview-view, .cm-scroller, .seamless-scroller):not(.markdown-embed *) {
+    padding-inline-end: calc(var(--file-margins-x) + var(--safe-area-inset-right, 0px));
+  }
+}
+
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail):dir(ltr) .mod-root {
+  --sk-gutter: max(22px, 40px - var(--file-margins-x));
+
+  & .workspace-leaf-content[data-type="markdown"] > .view-content {
+    & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
+    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+      box-sizing: border-box;
+      padding-inline-end: var(--sk-gutter);
+    }
+
+    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+      order: 1;
+      flex: 0 0 27px;
+      min-width: min-content;
+      margin-inline: 6px -33px;
+    }
+  }
+
+  & .workspace-leaf-content[data-type="empty"] {
+    & > .view-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      padding-inline: 16px;
+    }
+
+    & .view-header-title-container {
+      justify-content: center;
+      text-align: center;
+    }
+
+    & .view-actions {
+      justify-self: end;
+    }
+
+    & .empty-state-action-list {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      gap: 2px;
+    }
+
+    & .empty-state-action {
+      box-sizing: border-box;
+      min-height: max(44px, var(--touch-size-m, 44px));
+      padding: 5px 16px;
+      border: 5px solid transparent;
+      border-radius: 999px;
+      background: var(--sk-selected) padding-box;
+      color: var(--text-normal);
+      box-shadow: none;
+    }
+
+    & .empty-state-action:is(.mobile-tap, :active):not(.mod-warning, .is-disabled, [aria-disabled="true"]) {
+      background-color: var(--sk-action);
+      color: var(--background-primary);
+    }
+  }
+}
+
+body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) .mod-root {
+  & .workspace-leaf-content[data-type="markdown"] > .view-content {
+    & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
+    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+      padding-inline: 0 calc(var(--sk-gutter) + var(--file-margins-x) - 12px);
+    }
+
+    & > .markdown-reading-view > .markdown-preview-view,
+    & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller {
+      padding-inline-start: 12px;
+    }
+
+    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
+      order: -1;
+      margin-inline: 0 1px;
+    }
+
+    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters + .cm-content {
+      margin-inline-end: -28px;
+    }
+  }
+}
+
+body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .mod-root
+  > :is(.workspace-tabs.mod-beside-rail, .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split)))
+  .workspace-leaf-content[data-type="empty"] {
+  & > .view-header {
+    padding-inline-end: calc(16px + var(--safe-area-inset-right, 0px));
+  }
+
+  & > .view-content > .empty-state {
+    width: auto;
+    inset-inline: 0 var(--safe-area-inset-right, 0);
+  }
+}
+
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) .cm-gutters > [class~="cm-lineNumbers"] {
+  min-width: 20px;
+}
+
+body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-lineNumbers"] > [class~="cm-gutterElement"] {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+/* The pinned right drawer owns the rail, so do not charge it to the note too. */
+@media (width >= 800px) {
+  body.is-ios.is-phone.is-fold-open.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace {
+    & > .workspace-drawer.is-pinned:not(.is-resizing) {
+      flex-basis: 50%;
+    }
+
+    &.is-right-sidedock-pinned:not(.is-left-sidedock-open) > .workspace-split.mod-root
+      > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
+      .workspace-leaf-content {
+      &[data-type="markdown"] > .view-content {
+        & > .markdown-reading-view > .markdown-preview-view,
+        & > .markdown-source-view > .cm-editor > .cm-scroller,
+        & > .markdown-seamless-view > .seamless-scroller {
+          padding-inline-end: calc(var(--file-margins-x) + max(0px, 100% + var(--safe-area-inset-right, 0px) - 100vw));
+        }
+      }
+
+      &[data-type="empty"] {
+        padding-inline-end: 0;
+
+        & > .view-header {
+          padding-inline-end: 16px;
+        }
+
+        & > .view-content > .empty-state {
+          inset-inline-end: 0;
+        }
+      }
+    }
+  }
+}

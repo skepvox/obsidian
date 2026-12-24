@@ -1,0 +1,374 @@
+body:is(.theme-dark, .theme-light) {
+  --sk-line: calc(var(--line-height-normal) * var(--font-text-size));
+  --sk-step: max(24px, var(--font-text-size) * 1.5);
+  --list-indent: var(--sk-step);
+  --list-indent-editing: var(--sk-step);
+  --list-bullet-size: 0.36em;
+  --list-marker-color: var(--sk-blue);
+  --list-marker-color-hover: var(--text-normal);
+  --list-marker-color-collapsed: var(--sk-mint);
+  --list-spacing: 0.075em;
+  --indentation-guide-color: var(--sk-guide);
+  --indentation-guide-color-active: var(--sk-blue);
+  --inline-title-size: 1.32em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.4;
+  --inline-title-color: var(--sk-title);
+  --inline-title-margin-bottom: 1em;
+  --heading-spacing: 1.65em;
+  --h1-size: 1.12em;
+  --h2-size: 1.12em;
+  --h3-size: 1.12em;
+  --h4-size: 1.12em;
+  --h5-size: 1.12em;
+  --h6-size: 1.12em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --h1-line-height: var(--sk-line);
+  --h2-line-height: var(--sk-line);
+  --h3-line-height: var(--sk-line);
+  --h4-line-height: var(--sk-line);
+  --h5-line-height: var(--sk-line);
+  --h6-line-height: var(--sk-line);
+  --p-spacing: var(--sk-line);
+  --p-spacing-empty: var(--sk-line);
+  --blockquote-border-thickness: 1px;
+  --blockquote-border-color: var(--sk-mint);
+  --blockquote-color: var(--text-muted);
+  --blockquote-background-color: transparent;
+  --checkbox-size: max(16px, var(--font-text-size));
+  --checkbox-radius: 4px;
+  --sk-axis: calc(var(--checkbox-size) * 0.5);
+  --sk-guide-x: calc(var(--sk-axis) - 0.5px);
+  --sk-link-start: calc((var(--sk-line) + var(--checkbox-size)) * 0.5 + 4px);
+  --checklist-done-color: var(--text-muted);
+  --checklist-done-decoration: line-through;
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--text-normal);
+  --metadata-label-font-size: calc(var(--font-text-size) * 0.95);
+  --metadata-input-font-size: var(--metadata-label-font-size);
+  --metadata-property-radius: 4px;
+  --metadata-border-width: 0;
+  --metadata-gap: 2px;
+  --metadata-divider-width: 0;
+  --code-size: 0.91em;
+  --code-radius: 4px;
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-unresolved-decoration-style: dashed;
+  --tag-background: var(--sk-selected);
+  --tag-background-hover: var(--sk-hover);
+  --tag-color: var(--sk-iris);
+  --tag-border-width: 0;
+  --tag-radius: 4px;
+  --tag-size: 0.9em;
+  --table-border-color: var(--sk-rule);
+  --table-header-background: var(--background-secondary);
+  --table-header-color: var(--sk-title);
+  --table-header-weight: 600;
+  --table-row-background-hover: var(--sk-hover);
+  --table-cell-padding: 7px 12px;
+  --table-text-size: 0.92em;
+  --table-line-height: 1.48;
+  --hr-color: var(--sk-rule);
+  --hr-thickness: 1px;
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 {
+  --tag-size: 1em;
+  --code-size: 1em;
+  --table-text-size: 1em;
+
+  font-variant-ligatures: none;
+  text-underline-offset: 0.17em;
+  caret-color: var(--sk-mint);
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view .cm-header {
+  letter-spacing: -0.015em;
+}
+
+.markdown-rendered blockquote {
+  padding-inline: 1.1em 0;
+}
+
+.markdown-rendered :is(pre, .table-wrapper) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.markdown-rendered pre {
+  padding: 1em 1.2em;
+  border: 1px solid var(--sk-rule);
+}
+
+.markdown-rendered .callout {
+  border-radius: var(--radius-m);
+  border-inline-start: 2px solid rgb(var(--callout-color));
+}
+
+.markdown-rendered .callout-title {
+  font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 [class~="cm-gutterElement"] {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-source-view.mod-cm6 [class~="cm-activeLineGutter"] {
+  color: var(--sk-mint);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview [class~="cm-contentContainer"] {
+  margin-inline: 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
+  --sk-margin: clamp(6px, 4%, 22px);
+
+  & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
+  & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
+    box-sizing: border-box;
+    padding-inline: var(--sk-margin);
+  }
+
+  & .markdown-source-view.is-live-preview .cm-gutters {
+    margin-inline: -3.5em 0.65em;
+    flex: 0 0 2.85em;
+    min-width: 0;
+  }
+}
+
+/* Inherit the effective paragraph size, including mobile text scaling. */
+.markdown-rendered li.task-list-item,
+.markdown-source-view.is-live-preview .cm-content > [class~="HyperMD-task-line"] {
+  font-size: inherit;
+}
+
+.markdown-rendered li.task-list-item > :is(ol, ul) {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.markdown-reading-view .task-list-item input.task-list-item-checkbox,
+.markdown-source-view.is-live-preview .task-list-label input.task-list-item-checkbox {
+  position: relative;
+  vertical-align: middle;
+  top: -1px;
+}
+
+.markdown-rendered .metadata-container,
+.markdown-source-view .metadata-container {
+  color: var(--text-muted);
+  margin-block-end: var(--p-spacing);
+}
+
+.metadata-container .metadata-property {
+  gap: 1ch;
+  align-items: baseline;
+}
+
+.metadata-container .metadata-property-value {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.metadata-container .multi-select-pill {
+  font-size: inherit;
+  color: var(--text-normal);
+  background-color: var(--sk-hover);
+}
+
+.markdown-source-view .cm-hmd-frontmatter {
+  font-size: calc(var(--font-text-size) * 0.95);
+}
+
+/* Isolate nested lists from the parent's text decoration. */
+.markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol) {
+  & :is(ol, ul) {
+    padding-inline-start: var(--sk-step);
+  }
+
+  & li {
+    margin-inline-start: 0;
+  }
+
+  & li.task-list-item:is(.is-checked, [data-task="x" i]):not(.is-collapsed) > :is(ul, ol):not([hidden], .is-collapsed) {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: top;
+  }
+
+  & li.task-list-item > .task-list-item-checkbox,
+  & li.task-list-item > p:first-of-type > .task-list-item-checkbox {
+    margin-inline: calc(0px - var(--sk-step)) calc(var(--sk-step) - var(--checkbox-size));
+  }
+
+  /* Anchor a nested guide to the parent row, including its wrapped lines.
+     The host decides whether this pseudo-element has content. */
+  & li > :is(ol, ul) {
+    position: static;
+
+    &::before {
+      position: absolute;
+      inset-block: var(--sk-link-start) 0;
+      inset-inline: calc(var(--sk-guide-x) - var(--sk-step)) auto;
+      block-size: auto;
+      inline-size: 1px;
+      background-color: var(--indentation-guide-color);
+      border: 0;
+      pointer-events: none;
+    }
+  }
+
+  & ol:not([type]) > li:not(.task-list-item) {
+    &::marker {
+      content: "";
+    }
+
+    &::before {
+      --sk-digit: calc(0.5 * var(--checkbox-size) - 0.5ch);
+
+      content: counter(list-item) ".";
+      display: inline-block;
+      box-sizing: border-box;
+      min-inline-size: calc(var(--sk-step) - var(--sk-digit));
+      margin-inline-start: calc(var(--sk-digit) - var(--sk-step));
+      letter-spacing: -0.06em;
+      padding-inline-end: 0.26ch;
+      color: var(--list-marker-color);
+    }
+  }
+
+  & li:not(.task-list-item) > .list-bullet {
+    margin-inline: 0;
+    inset-inline-start: calc(0.5 * var(--checkbox-size) - var(--sk-step));
+  }
+}
+
+/* In 1.16 the editor writes both offsets inline with a tab-size-dependent
+   value. Only override this pair for rendered list markers in Live Preview. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > [class~="HyperMD-list-line"]:not([class~="HyperMD-quote"], [class~="HyperMD-list-line-nobullet"]):is(
+    [class~="HyperMD-list-line-1"], [class~="HyperMD-list-line-2"], [class~="HyperMD-list-line-3"], [class~="HyperMD-list-line-4"],
+    [class~="HyperMD-list-line-5"], [class~="HyperMD-list-line-6"], [class~="HyperMD-list-line-7"], [class~="HyperMD-list-line-8"]
+  ) {
+  --sk-indent: calc(var(--sk-depth, 0) * var(--sk-step));
+
+  max-width: none;
+  width: auto;
+  text-indent: calc(0px - var(--sk-indent) - var(--sk-step)) !important;
+  padding-inline-start: calc(var(--sk-indent) + var(--sk-step)) !important;
+
+  &[class~="HyperMD-list-line-2"] { --sk-depth: 1; }
+  &[class~="HyperMD-list-line-3"] { --sk-depth: 2; }
+  &[class~="HyperMD-list-line-4"] { --sk-depth: 3; }
+  &[class~="HyperMD-list-line-5"] { --sk-depth: 4; }
+  &[class~="HyperMD-list-line-6"] { --sk-depth: 5; }
+  &[class~="HyperMD-list-line-7"] { --sk-depth: 6; }
+  &[class~="HyperMD-list-line-8"] { --sk-depth: 7; }
+
+  & > .cm-hmd-list-indent {
+    position: static;
+    inline-size: var(--sk-indent);
+
+    /* A single native decoration paints all ancestor guides across the
+       entire row. The host removes it when indentation guides are off. */
+    & > .cm-indent {
+      position: static;
+
+      &::before {
+        display: none;
+      }
+
+      &:first-child::before {
+        position: absolute;
+        display: block;
+        inset: 0 auto 0 var(--sk-guide-x);
+        width: var(--sk-indent);
+        height: auto;
+        margin: 0;
+        border: 0;
+        pointer-events: none;
+        background: linear-gradient(to right, var(--indentation-guide-color) 1px, transparent 1px) 0 0 / var(--sk-step) 100%;
+      }
+
+      &:dir(rtl):first-child::before {
+        inset-inline: var(--sk-guide-x) auto;
+        background-image: linear-gradient(to left, var(--indentation-guide-color) 1px, transparent 1px);
+        background-position: right top;
+      }
+    }
+  }
+
+  /* Only a folded-list control followed by a real indented line can
+     extend the guide through the parent's continuation lines. */
+  &:has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)
+    > .cm-fold-indicator ~ :is(.cm-formatting-list, .task-list-label)::after {
+    content: "";
+    position: absolute;
+    inset-block: var(--sk-link-start) 0;
+    inset-inline-start: calc(var(--sk-indent) + var(--sk-guide-x));
+    width: 1px;
+    background-color: var(--indentation-guide-color);
+    pointer-events: none;
+  }
+
+  & > .cm-fold-indicator {
+    inset-inline-start: -4px;
+  }
+
+  & > .task-list-label {
+    margin-inline: 0 calc(var(--sk-step) - var(--checkbox-size));
+  }
+
+  & > .task-list-label > .task-list-item-checkbox {
+    margin-inline: 0;
+  }
+
+  & > :is(.cm-formatting-list-ul, .cm-formatting-list-ol) {
+    padding-inline-start: 0;
+  }
+
+  & > .cm-formatting-list-ol .list-number {
+    position: relative;
+    inset-inline-start: calc(0.5 * var(--checkbox-size) - 0.5ch);
+    letter-spacing: -0.06em;
+  }
+
+  & > .cm-formatting-list-ul {
+    inset-inline-start: 0;
+    margin-inline-end: calc(var(--sk-step) - 2ch);
+  }
+
+  & > .cm-formatting-list-ul .list-bullet {
+    inset-inline-start: calc(0.5 * var(--checkbox-size) - 0.5ch);
+  }
+
+  & > .cm-formatting-list-ol {
+    margin-inline-end: calc(var(--sk-step) - 2.7ch);
+  }
+}
+
+
+/* Preserve editable blank lines while removing the second gap. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  & > [class~="HyperMD-header"]:first-child,
+  & > [class~="HyperMD-empty-line"] + [class~="HyperMD-header"] {
+    padding-block-start: 0;
+  }
+}
+
+/* At narrow widths the line-number margin must stay inside the scroller. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
+  > :is(.markdown-source-view.is-live-preview, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
+  padding-inline-start: max(42px, clamp(16px, 3.5vw, 48px));
+}

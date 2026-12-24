@@ -1,0 +1,155 @@
+body.theme-dark {
+  color-scheme: dark;
+
+  --highlight-mix-blend-mode: lighten;
+  --color-base-00: #0e0c13;
+  --color-base-05: #131019;
+  --color-base-10: #17131f;
+  --color-base-20: #1c1825;
+  --color-base-25: #231e31;
+  --color-base-30: #30293e;
+  --color-base-35: #413955;
+  --color-base-40: #615872;
+  --color-base-50: #8f849e;
+  --color-base-60: #a4b1c4;
+  --color-base-70: #bac6d8;
+  --color-base-100: #d8e1ee;
+  --background-primary: #0e0c13;
+  --background-primary-alt: #17131f;
+  --background-secondary: #131019;
+  --background-secondary-alt: #100d16;
+  --sk-selected: #2a2141;
+  --sk-hover: #211b2e;
+  --sk-raised: #1c1825;
+  --sk-rule: #2a2536;
+  --sk-guide: #484055;
+  --text-normal: #d8e1ee;
+  --text-muted: #a4b1c4;
+  --text-faint: #a29bb2;
+  --sk-title: #eef0fc;
+  --sk-blue: #91b8ee;
+  --sk-mint: #82d3c3;
+  --sk-sand: #e2ba8e;
+  --sk-iris: #c3aafb;
+  --sk-rose: #eca9bf;
+  --sk-red: #f18b90;
+  --sk-gold: #e3c787;
+  --sk-green: #9ccaa0;
+  --text-error: #ff979a;
+  --text-highlight-bg: #504125;
+  --sk-code: #191623;
+  --sk-shadow: #070609;
+}
+
+body.theme-light {
+  color-scheme: light;
+
+  --highlight-mix-blend-mode: multiply;
+  --color-base-00: #fbfafd;
+  --color-base-05: #f8f7fb;
+  --color-base-10: #f3f1f8;
+  --color-base-20: #eeecf4;
+  --color-base-25: #e8e5f0;
+  --color-base-30: #dad6e4;
+  --color-base-35: #cfcbdc;
+  --color-base-40: #aaa4bc;
+  --color-base-50: #777084;
+  --color-base-60: #546174;
+  --color-base-70: #45546a;
+  --color-base-100: #24303f;
+  --background-primary: #fbfafd;
+  --background-primary-alt: #f6f4fb;
+  --background-secondary: #f3f1f8;
+  --background-secondary-alt: #ece9f3;
+  --sk-selected: #e5e2ed;
+  --sk-hover: #edebf3;
+  --sk-raised: #fff;
+  --sk-rule: #ddd9e6;
+  --sk-guide: #bbb6cb;
+  --text-normal: #24303f;
+  --text-muted: #45546a;
+  --text-faint: #625b73;
+  --sk-title: #191e32;
+  --sk-blue: #315c9b;
+  --sk-mint: #12655d;
+  --sk-sand: #854f17;
+  --sk-iris: #6844a4;
+  --sk-rose: #953958;
+  --sk-red: #ae2f40;
+  --sk-gold: #73540e;
+  --sk-green: #29642f;
+  --text-error: #a61d38;
+  --text-highlight-bg: #f6e4ac;
+  --sk-code: #efedf6;
+  --sk-shadow: #d5d1df;
+}
+
+body:is(.theme-dark, .theme-light) {
+  --sk-accent: var(--color-accent, hsl(258deg 88% 66%));
+  --sk-action: var(--text-normal);
+  --sk-action-hover: var(--sk-title);
+  --interactive-accent: var(--sk-action);
+  --interactive-accent-hover: var(--sk-action-hover);
+  --text-on-accent: var(--background-primary);
+  --text-on-accent-inverted: var(--background-primary);
+  --text-accent: var(--sk-action);
+  --text-accent-hover: var(--sk-action-hover);
+  --text-selection: var(--sk-selected);
+  --text-success: var(--sk-green);
+  --text-warning: var(--sk-sand);
+  --link-color: var(--sk-blue);
+  --link-color-hover: var(--sk-mint);
+  --link-external-color: var(--sk-blue);
+  --link-external-color-hover: var(--sk-mint);
+  --link-unresolved-color: var(--sk-rose);
+  --link-unresolved-opacity: 1;
+  --background-modifier-hover: var(--sk-hover);
+  --background-modifier-active-hover: var(--sk-selected);
+  --background-modifier-border: var(--sk-rule);
+  --background-modifier-border-hover: var(--sk-guide);
+  --background-modifier-border-focus: var(--sk-action);
+  --background-modifier-form-field: var(--background-primary);
+  --interactive-normal: var(--sk-raised);
+  --interactive-hover: var(--sk-selected);
+  --modal-background: var(--sk-raised);
+  --menu-background: var(--sk-raised);
+  --prompt-background: var(--sk-raised);
+  --popover-background: var(--sk-raised);
+  --code-background: var(--sk-code);
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-function: var(--sk-blue);
+  --code-important: var(--sk-rose);
+  --code-keyword: var(--sk-iris);
+  --code-operator: var(--sk-mint);
+  --code-property: var(--sk-blue);
+  --code-punctuation: var(--text-muted);
+  --code-string: var(--sk-green);
+  --code-tag: var(--sk-rose);
+  --code-value: var(--sk-sand);
+  --bold-color: var(--sk-title);
+  --italic-color: var(--text-normal);
+  --checkbox-color: var(--sk-action);
+  --checkbox-color-hover: var(--sk-action-hover);
+  --checkbox-marker-color: var(--background-primary);
+  --checkbox-border-color: var(--text-faint);
+  --checkbox-border-color-hover: var(--sk-blue);
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--sk-action);
+  --icon-color-focused: var(--sk-title);
+  --h1-color: var(--sk-blue);
+  --h2-color: var(--sk-mint);
+  --h3-color: var(--sk-sand);
+  --h4-color: var(--sk-iris);
+  --h5-color: var(--sk-rose);
+  --h6-color: var(--sk-green);
+}
+
+@supports (color: color-mix(in srgb, #111, #fff)) {
+  body:is(.theme-dark, .theme-light) {
+    --sk-action: color-mix(in srgb, var(--sk-accent) 20%, var(--text-normal));
+    --sk-action-hover: color-mix(in srgb, var(--sk-accent) 12%, var(--sk-title));
+    --text-selection: color-mix(in srgb, var(--sk-iris) 30%, transparent);
+  }
+}

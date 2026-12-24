@@ -1,0 +1,40 @@
+# Testing skepvox 1.0.0
+
+The [screenshot gallery](./SCREENSHOTS.md) shows skepvox 1.0.0 in the installed desktop app and on a physical iPhone Duo. The browser fixtures below cover additional cases.
+
+## Physical iPhone Duo
+
+Tested Obsidian 1.16.2 build 436 on iOS 27.4 with the native interface, no enabled snippets and no community plugins. An isolated local vault held the same note and release files as the desktop test. Both theme files matched the release before and after testing.
+
+- **Color and layout.** Switched Dark → Light → Dark in Reading and Live Preview on the folded screen, the unfolded screen and each side of Split View. In all eight sequences the paper and ink changed. Text bounds, task positions, scroll offset and editor cursor were stable within each sequence. The notes had no horizontal overflow.
+- **Rail and line numbers.** Each split pane was 469 × 669 CSS pixels with an 84 px rail. The writing column stayed 327 px wide on the left, on the right and back on the left. When editing on the left, the first character moved from x = 96 to x = 124 with numbers enabled. On the right the text stayed at x = 18 and the numbers appeared after the text. The folded screen was 466 × 678 with a 324 px column. The unfolded screen was 951 × 669 with a 646.8 px column for this font setting. The native ellipsis remained visible on both sides. No extra reading or editing button was added.
+- **Tasks and lists.** The phone applied its own text scale. A 16 px base setting produced 14.67 CSS px for paragraphs, tags, checked and unchecked tasks, nested tasks, bullets and numbered items. At base sizes 14 and 20 on the front screen, both views scaled the paragraph and task text together to 12.83 and 18.33 px. Across 16 list comparisons, the largest distance from a guide axis to the measured center of the first bullet, digit or checkbox was below 0.01 CSS px. These are layout measurements before pixel rounding.
+- **Drawers.** Both drawers opened on each side of the split. With Files pinned on the unfolded display the text column was 333.5 px wide. With Backlinks pinned it was 417.5 px. Nine folder fills changed together from violet to the selected teal. The three Jetty labels kept their alignment and distinct symbols. A long tree can scroll behind the floating Files control. Closing one unrelated branch kept the selected row in view for the photographs.
+- **Images.** Whole-screen captures from the wired phone include the native rail and, for Split View, both apps and the divider. The supplied frames are 1398 × 2034 on the front and 2034 × 1432 unfolded. Those are the dimensions delivered by the capture stream. The gallery preserves them without upscaling. Separate measurements inside Obsidian supplied the CSS dimensions above.
+
+## Installed desktop app
+
+Tested on macOS with Obsidian 1.16.2 and installer 1.16.2 in a separate vault with no community plugins or snippets. The installed manifest and stylesheet matched the local build byte for byte.
+
+- **Scheme switching.** Through Obsidian's own base-scheme setting, run Dark → Light → Dark with teal and again with blue. Repeat in Reading and Live Preview. All 12 recorded frames showed the expected paper color. The selected accent, open file, text bounds, task markers, scroll position, extension symbols and editor caret remained stable within each sequence. The app may round an accent to whole HSL components. Folders follow that resolved value.
+- **Widths.** Checked desktop viewports of 680, 1152, 1440 and 1920 CSS pixels with 240 or 300 px sidebars. Tested text sizes of 14, 16 and 20 px with line numbers on and off. Across ten matched pairs the measured reading and editing widths differed by at most 0.1 px. These comparisons use the sample note and its installed fonts.
+- **Text size.** For two notes, compared Reading and Live Preview in both palettes at 14, 16 and 20 px. Across 24 cases, the computed sizes of ordinary text, checked and unchecked tasks and nested tasks matched the body setting. The examples also cover bullets, numbered lists, tags, code and table cells. Headings and interface controls retain their own sizes.
+- **Nested lists.** Compared markers and guide positions in both views at 14, 16 and 20 px with indentation settings of 2, 4 and 8. The first bullet, digit and checkbox use a common center. At 16 px it sits 8 px from the text column's leading edge and the first word starts at 24 px. At 20 px these distances become 10 and 30 px. Turning off indentation guides removed the lines. Check a wrapped parent and an unchecked child in [Dark](./images/lists.png) or [Light](./images/lists-light.png). Reading is on the left. The right side shows Live Preview with line numbers.
+- **Surfaces.** Opened a note, PDF, PNG, Canvas and Base in both modes. Checked scheme changes with Files, Search, Bookmarks and Backlinks visible. These are visual smoke tests. They do not establish feature or plugin compatibility.
+- **Captures.** The desktop PNGs are 2× renders of the running app's content at a 1440 × 960 CSS viewport, captured through the app's developer protocol. The thumbnail uses a separate 1024 × 576 viewport. No operating system window frame is included. The list comparisons join two crops at original resolution.
+
+## Repeatable checks
+
+Run `npm run check` after installing the dependencies and browser engines described in the [README](../README.md). The tests verify the installation metadata, deterministic build, embedded fonts, icon outlines, included notices, contrast of selected color pairs, separation of palettes from geometry, and print colors.
+
+The layout tests use a small HTML fixture with the desktop and mobile structures relevant to the selectors. Per engine, 42 layout frames include narrow phones, a folded viewport, unfolded layouts, a pinned drawer, and swaps between 469 × 669 panes. With a simulated 84 px side rail, 16 px text and 18 px margins, the text column stays 327 px wide on either side even when a lone trailing pane loses its rail marker. The fixture also checks a split with two groups. The CSS reads Obsidian's safe-area variables and never hard-codes the rail width.
+
+Each engine compares 12 text samples with a reference paragraph in 24 combinations of color scheme, font size and desktop or phone layout. The phone fixture includes 150% and 200% scaling. Each engine also checks the guide pixels on six wrapped list layouts and 12 tree renders with different accents. The tree test exercises numbered folders, mixed-case suffixes, cached row padding, README exceptions and a file named `Jetty.PDF.md`. The browser test blocks and records network attempts. No requests are expected.
+
+The Obsidian Stylelint configuration reports three advisory warnings. The editor sets `text-indent` and `padding-inline-start` inline. In the sample the native offsets were 35 and 66 px for two rows that needed 24 and 48 px. Two scoped `!important` declarations keep the continuation lines aligned. One adjacent-sibling `:has()` check joins a wrapped parent to a child only when Obsidian provides an indentation guide. Removing that check would leave a gap or draw lines with guides disabled. The rules apply to list rows in Live Preview, leaving raw Source mode alone.
+
+## Limits and follow-up
+
+The automated checks switch editor modes through Obsidian. They do not verify touch gestures, typing, undo, keyboard dismissal, New Tab, folding a list or reaching the final rows of long drawers. Native controls disabled, expanded Live Activities and third-party keyboards remain outside this run.
+
+Other operating systems, assistive technology, older installers, theme interactions with plugins and the system-wide automatic scheme transition have not been certified. Automated contrast checks are limited to the tested pairs. No broad accessibility or comparative reading-speed claim is made.

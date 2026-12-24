@@ -1,0 +1,22 @@
+skepvox file and folder artwork
+
+The following outlines were extracted from Symbols Nerd Font Mono 3.4.0 (Copyright (c) 2016 Ryan McIntyre) and converted to SVG masks for this theme. The masks scale and invert the font coordinate system, use theme colors, and add a separate outline to folders. Original sources, glyph mapping and license audit
+https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0
+https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/glyphnames.json
+https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/license-audit.md
+
+U+F48A, Markdown. Octicons, GitHub Inc. (MIT).
+https://github.com/primer/octicons
+U+F00BA, U+F0219, U+F021B, U+F0227, U+F022C. Book, document, Excel, PowerPoint, Word. Material Design Icons by Pictogrammers (Apache License 2.0).
+https://github.com/Templarian/MaterialDesign
+U+E606, U+E60B, U+E60D, U+E64A. Python, JSON, image, CSV. Seti UI, Jesse Weed (MIT).
+https://github.com/jesseweed/seti-ui
+U+E6B8, U+E5FF, U+E5FE. CSS, folder, open folder. Nerd Fonts custom symbols (MIT).
+https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0/src/glyphs
+U+EAEB. File PDF, Microsoft Codicons by Microsoft Corporation (CC BY 4.0).
+https://github.com/microsoft/vscode-codicons
+U+F001, U+F0F6. Music and file text outline, Font Awesome by Fonticons, Inc. (CC BY 4.0).
+https://fontawesome.com/
+https://creativecommons.org/licenses/by/4.0/
+
+No endorsement is implied. Additional code, Base, Canvas and video masks by skepvox (MIT).

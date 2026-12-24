@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<title>Layout tests</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; --font-text-size:16px; --preferred-text-scale:1;
+    --font-preferred-size:calc(var(--font-text-size) * var(--preferred-text-scale));
+    --safe-area-inset-left:0px; --safe-area-inset-right:0px;
+    --color-accent: #8a5cf5; color:var(--text-normal); background:var(--background-primary);
+    font:var(--font-preferred-size)/var(--line-height-normal) var(--font-text-override,var(--font-text-theme)) }
+  body.has-leading-rail { --safe-area-inset-left:84px }
+  body.has-trailing-rail { --safe-area-inset-right:84px }
+  .workspace {display:flex}
+  .workspace-drawer {flex:0 0 40%}
+  .mod-root {padding-left:var(--safe-area-inset-left);flex:1;min-width:0}
+  .workspace-tabs, .workspace-leaf-content {position:relative}
+  .markdown-preview-view, .cm-scroller, .seamless-scroller {padding:var(--file-margins)}
+  .markdown-preview-sizer, .cm-sizer {max-width:var(--file-line-width);margin:auto}
+  .cm-contentContainer, .cm-gutters {display:flex}
+  .cm-content {flex:1 1 auto;min-width:0}
+  .cm-lineNumbers {font-size:11px}
+  .has-trailing-rail .mod-root .workspace-tabs.mod-beside-rail :is(.markdown-preview-view,.cm-scroller,.seamless-scroller) {
+    padding-right:calc(var(--file-margins-x) + var(--safe-area-inset-right))
+  }
+  .has-trailing-rail .mod-root .workspace-tabs.mod-beside-rail .workspace-leaf-content:not([data-type=markdown]) {padding-right:var(--safe-area-inset-right)}
+  .empty-state {position:absolute;top:44px;left:0;width:100%;display:flex;justify-content:center}
+  .empty-state-action-list {display:flex; flex-direction:column}
+  .empty-state-action {display:flex;align-items:center;font:14px/1.35 var(--font-interface-theme)}
+  .view-header {position:absolute;top:0;left:0;width:100%;align-items:center;display:flex}
+  .view-header-left {width:32px}
+  .view-actions {width:56px}
+  .nav-files-container {font:13px/1.35 var(--font-interface-theme);height:100vh;overflow:auto;background:var(--background-secondary)}
+  .tree-item-self {display:flex;padding:var(--nav-item-padding);min-width:0}
+  .nav-file-title-content,.nav-folder-title-content {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .nav-file-tag {margin-inline-start:auto}
+</style>
+<body class="theme-dark">
+<div class="workspace">
+  <div class="workspace-split mod-root">
+    <div class="workspace-tabs">
+      <div class="workspace-leaf mod-active">
+        <div class="workspace-leaf-content" data-type="markdown">
+          <div class="view-content">
+            <div class="markdown-reading-view">
+              <div class="markdown-preview-view"><div class="markdown-preview-sizer"><div class="el-p"><div id="reading"></div></div></div></div>
+            </div>
+            <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-editor"><div class="cm-scroller"><div class="cm-sizer">
+              <div class="cm-contentContainer"><div class="cm-gutters"><div class="cm-lineNumbers"><span class="cm-gutterElement">1234</span></div></div><div class="cm-content"><div class="cm-line" id="editing"></div></div></div>
+            </div></div></div></div>
+            <div class="markdown-seamless-view"><div class="seamless-scroller"><div id="source"></div></div></div>
+          </div>
+        </div>
+        <div class="workspace-leaf-content" data-type="empty">
+          <div class="view-header"><div class="view-header-left"></div><div class="view-header-title-container"><span>New tab</span></div><div class="view-actions"></div></div>
+          <div class="view-content"><div class="empty-state"><div class="empty-state-action-list">
+            <button class="empty-state-action">New note</button><button class="empty-state-action">Open file</button>
+            <button class="empty-state-action">Find in vault</button><button class="empty-state-action">New canvas</button>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+    <span></span>
+  </div>
+</div>
+</body></html>
