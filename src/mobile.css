@@ -5,16 +5,59 @@ body.is-mobile {
   --file-margins-x: 18px;
   --file-margins-y: 12px;
   --file-margins: var(--file-margins-y) var(--file-margins-x);
-  --sk-line: calc(var(--font-preferred-size, var(--font-text-size)) * 1.58);
-  --sk-step: max(24px, var(--font-preferred-size, var(--font-text-size)) * 1.5);
-  --font-ui-small: calc(14px * var(--preferred-text-scale, 1));
-  --font-ui-medium: calc(15px * var(--preferred-text-scale, 1));
-  --metadata-label-font-size: calc(var(--font-preferred-size, var(--font-text-size)) * 0.95);
-  --metadata-input-font-size: var(--metadata-label-font-size);
+  --sk-tracking: -0.004em;
+  --sk-table-edge: max(0px, 24px - var(--file-margins-x));
+  --sk-handles: 24px;
+  --font-ui-smaller: calc(11px * var(--preferred-text-scale, 1));
+  --font-ui-small: calc(12px * var(--preferred-text-scale, 1));
+  --font-ui-medium: calc(14px * var(--preferred-text-scale, 1));
+  --font-ui-large: calc(16px * var(--preferred-text-scale, 1));
+  --inline-title-size: var(--sk-heading);
+  --inline-title-line-height: 1.25;
+  --inline-title-margin-bottom: 0.48em;
+  --nav-item-radius: 6px;
+}
+
+body.is-mobile .workspace-leaf-content[data-type="markdown"] .inline-title {
+  letter-spacing: -0.03em;
+  padding-block-start: 0.25em;
+}
+
+body.is-mobile .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
+  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
+  .metadata-container:not(.mod-error, .markdown-embed *) {
+  --metadata-input-height: max(var(--sk-line), 44px);
+
+  & :is(.metadata-add-button, .metadata-properties-heading, .metadata-property) {
+    min-block-size: var(--metadata-input-height);
+  }
 }
 
 body.is-mobile .nav-files-container {
+  --sk-tree-font: calc(13px * var(--preferred-text-scale, 1));
   --sk-row-height: 34px;
+  --sk-row-pad: 4px;
+  --sk-row-mark: none;
+  --sk-end-space: calc(20px + var(--safe-area-inset-bottom, 0px));
+
+  padding: 6px 14px var(--sk-end-space);
+  scroll-padding-block-end: var(--sk-end-space);
+}
+
+body.is-mobile .nav-files-container .nav-folder-title {
+  font-weight: 500;
+}
+
+body.is-mobile .workspace-drawer :is(.outline-container, .tag-container, .backlink-pane, [data-type="bookmarks"]) .tree-item-self {
+  font-size: calc(13px * var(--preferred-text-scale, 1));
+  min-block-size: 34px;
+  padding-block: 4px;
+  line-height: 1.35;
+}
+
+/* Add real end travel in both the main and separate Files web views. */
+body.is-mobile.is-phone.is-floating-nav .nav-files-container {
+  --sk-end-space: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
 }
 
 body.is-mobile .nav-folder-title > .collapse-icon {
@@ -71,9 +114,10 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 
     & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
       order: 1;
-      flex: 0 0 27px;
-      min-width: min-content;
-      margin-inline: 6px -33px;
+      flex: 0 0 36px;
+      min-width: 0;
+      justify-content: flex-start;
+      margin-inline: 4px -40px;
     }
   }
 
@@ -123,7 +167,8 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
     & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
-      padding-inline: 0 calc(var(--sk-gutter) + var(--file-margins-x) - 12px);
+      /* The same reserve holds numbers, or stays empty in Reading. */
+      padding-inline: 28px 0;
     }
 
     & > .markdown-reading-view > .markdown-preview-view,
@@ -133,11 +178,8 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) 
 
     & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
       order: -1;
-      margin-inline: 0 1px;
-    }
-
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters + .cm-content {
-      margin-inline-end: -28px;
+      justify-content: flex-end;
+      margin-inline: -40px 4px;
     }
   }
 }
@@ -194,5 +236,46 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-
         }
       }
     }
+  }
+}
+
+/* Compact rail layout. Inline reader sizing remains authoritative. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
+  --font-text-size: 15px;
+  --p-spacing: var(--sk-size);
+  --p-spacing-empty: var(--sk-size);
+  --heading-spacing: var(--sk-size);
+
+  & .mod-root .markdown-source-view.is-live-preview .cm-content > .cm-line[class~="HyperMD-empty-line"] {
+    line-height: var(--sk-size);
+  }
+
+  &:not([style*="--font-text-size:"]) {
+    --sk-heading: calc(1.12em * 14 / 15);
+  }
+
+  & .mod-root .markdown-reading-view .markdown-preview-sizer > :is(.el-p, .el-ul, .el-ol) :is(p, li, a) {
+    text-wrap: wrap;
+    hanging-punctuation: none;
+  }
+}
+
+/* One root pane and one native rail. Leave the other header layouts alone. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
+  .workspace-split.mod-root
+  > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
+  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] > .view-content {
+  --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
+
+  & > .markdown-reading-view > .markdown-preview-view,
+  & > .markdown-source-view > .cm-editor > .cm-scroller {
+    padding-block-start: var(--sk-header-space);
+    scroll-padding-block-start: var(--sk-header-space);
+  }
+
+  /* The host writes a negative inline margin for its taller header. */
+  & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
+    > .markdown-preview-pusher:has(+ .mod-header) {
+    margin-block-end: 0 !important;
   }
 }

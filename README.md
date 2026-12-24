@@ -8,7 +8,7 @@ skepvox is a reading theme for [Obsidian](https://obsidian.md/) on desktop and m
 
 - [Installation](#installation) · [Settings](#settings) · [Screenshots](#screenshots)
 - [iPhone Duo](#iphone-duo) · [Reading and writing](#reading-and-writing)
-- [Folders and file icons](#folders-and-file-icons) · [Lists and tasks](#lists-and-tasks)
+- [Folders and file icons](#folders-and-file-icons) · [Properties](#properties) · [Lists and tasks](#lists-and-tasks)
 - [Troubleshooting](#troubleshooting) · [Development](#development) · [Credits and license](#credits-and-license)
 
 ## Installation
@@ -53,13 +53,21 @@ Find *a seam of silver* in the [dark reading view](./docs/images/reading-dark.pn
 
 ## Folders and file icons
 
-Under **Walks → Lantern Point**, three files are named *Jetty*. Look for the Markdown **M**, the red PDF symbol and the purple image icon. The selected note has a shaded row and a line at its leading edge.
+Under **Walks → Lantern Point**, three files are named *Jetty*. Look for the Markdown **M**, the red PDF symbol and the purple image icon. A subtle highlight marks the selected note. On desktop a short line also marks its leading edge.
 
 ![Detail from the Files drawer. The open Sources folder contains Markdown, Excel, CSV and JSON files. Three Jetty entries line up under Lantern Point.](./docs/images/files-detail.png)
 
-Choose an accent and every folder follows it, including numbered folders. Open and closed folders have different outlines. Compare [violet folders](./docs/images/duo/wide-tree-light.png) with [teal folders](./docs/images/duo/wide-tree-teal-light.png). The green Excel **X** beside *Crossings* keeps its color.
+Folders use a muted shade of your chosen accent. Compare [violet](./docs/images/reading-light.png) with [teal](./docs/images/reading-teal.png). The green Excel **X** beside *Crossings* keeps its color.
+
+Expand a folder to see its contents. A filled back means it contains items. An outlined back with the page showing through means it is empty. Under **Workshop**, compare the closed **001 Samples** folder with the expanded **002 Empty** folder. At the bottom of the tree, the highlight around **Index** stays inside the pane.
+
+![A desktop Files pane with a filled open Workshop folder, a closed folder and an expanded empty folder. The selected root note has two rounded ends.](./docs/images/folder-states.png)
 
 In the [file explorer](https://obsidian.md/help/plugins/file-explorer), skepvox assigns icons to [72 file extensions](./src/icons.mjs) across 16 groups. These include Markdown, PDF, Excel, CSV, Word, images, audio, video, code, Canvas and Bases. A file named `README.md` gets a book icon. The final extension decides the icon regardless of capitalization, so `Jetty.PDF.md` is a note.
+
+## Properties
+
+Open **Settings → Editor → Properties in document** to choose how to see note metadata. Compare [editable Properties](./docs/images/properties.png) with [YAML in the editor](./docs/images/frontmatter.png). The green keys, blue values and rose delimiters use the same type scale. Dates and lists keep their native controls in the form.
 
 ## Lists and tasks
 
@@ -74,8 +82,8 @@ Compare the checklist in [dark](./docs/images/lists.png) and [light](./docs/imag
 Use [Obsidian's settings](https://obsidian.md/help/settings) to adjust skepvox in each vault.
 
 - **Appearance → Base color scheme** selects Light, Dark or Adapt to system.
-- **Appearance → Accent color** changes folder fills across the tree.
-- **Appearance → Font size** scales prose and tasks together. Set the interface, text and monospace fonts separately if you prefer another typeface.
+- **Appearance → Accent color** changes folder tints across the tree.
+- **Appearance → Font size** scales prose and tasks together. For the compact layout shown here, try **14 px** on desktop or **15 px** on a phone with a side rail. Obsidian can supply its own starting value. Your chosen size takes precedence. You can also set the interface, text and monospace fonts separately.
 - **Editor → Readable line length** limits the width of long lines.
 - **Editor → Show line numbers** toggles the numbers in the editor.
 - **Editor → Show indentation guides** toggles the vertical lines in nested lists.
@@ -84,13 +92,13 @@ The theme also responds to system preferences for more contrast and reduced moti
 
 ## Screenshots
 
-Open any image at full size. **Editing** shows Live Preview with line numbers off. **Numbered** shows the same view with them on. The [comparison gallery](./docs/SCREENSHOTS.md) groups matching pairs by screen and mode.
+Open any image at full size. **Editing** shows Live Preview with line numbers off. **Numbered** shows the same view with them on. The [comparison gallery](./docs/SCREENSHOTS.md) groups matching pairs by screen and mode. Desktop note captures show 1.0.1. The original Duo, Files detail and list comparisons show 1.0.0, before the changes to folder colors, spacing and selection.
 
 ### Desktop
 
 - **Dark** · [Reading](./docs/images/reading-dark.png) · [Editing](./docs/images/editing-plain-dark.png) · [Numbered](./docs/images/editing-dark.png) · [Lists](./docs/images/lists.png)
 - **Light** · [Reading](./docs/images/reading-light.png) · [Editing](./docs/images/editing-plain-light.png) · [Numbered](./docs/images/editing-light.png) · [Lists](./docs/images/lists-light.png)
-- [Teal accent](./docs/images/reading-teal.png) · [Theme thumbnail](./screenshot.png)
+- [Teal accent](./docs/images/reading-teal.png) · [Folder states](./docs/images/folder-states.png) · [Theme thumbnail](./screenshot.png)
 
 ### Duo front screen
 
@@ -122,9 +130,9 @@ Open any image at full size. **Editing** shows Live Preview with line numbers of
 
 **Why is a spreadsheet missing from Files?** Enable **Settings → Files and links → Show all file types**. Obsidian can then list and link to the file. You still need a compatible app to open it.
 
-**How do I see a file behind the floating Files button?** On iPhone Duo, a long tree can scroll beneath the button. Scroll the row into view or collapse another branch to make space.
+**How do I see a file behind the floating Files button?** On iPhone Duo, a long tree can scroll beneath the button. Scroll to the end of the list. The floating layout reserves extra space below the last row.
 
-**Why does my note look different?** The examples use the bundled fonts, a 16 px base size and a violet or teal accent. Check your font overrides and try the same note with CSS snippets disabled. To see the list alignment shown here, choose Reading view or Live Preview.
+**Why does my note look different?** The desktop note captures use the bundled fonts at 14 px with violet or teal accents. The original phone captures use a 16 px base before system scaling. Check your font overrides and try the same note with CSS snippets disabled. To see the list alignment shown here, choose Reading view or Live Preview.
 
 [Report a problem](https://github.com/skepvox/obsidian/issues/new) with your Obsidian and installer versions, platform, color scheme, text size and view. For a foldable, include the screen position, rail side and open drawers. Use a fictional example and remove private details from screenshots.
 

@@ -1,4 +1,5 @@
-body .workspace .nav-files-container .tree-item-self:focus-visible,
+body .workspace .nav-files-container .tree-item-self:focus-visible::after,
+body .workspace .nav-files-container .tree-item.is-focused > .tree-item-self::after,
 body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visible {
   outline: 2px solid var(--text-normal);
   outline-offset: -2px;
@@ -18,6 +19,8 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-guide: var(--text-normal);
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
+    --sk-folder: var(--text-normal);
+    --sk-marker: var(--text-normal);
   }
 }
 
@@ -31,7 +34,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     opacity: 1;
   }
 
-  .nav-files-container .tree-item-self.is-active {
+  .nav-files-container .tree-item-self.is-active::after {
     outline: 2px solid currentcolor;
   }
 }

@@ -18,7 +18,7 @@ const colors = {
 const masks = {};
 for (const [key,{path}] of Object.entries(symbols)) {
   const folder = key === 'open' || key === 'closed';
-  const svg = stroke => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(folder ? '-144 -144 2336 2336' : '-24 -24 2096 2096')+'"><path transform="translate(0 1638) scale(1 -1)" '+stroke+' d="'+path+'"/></svg>';
+  const svg = stroke => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(folder || key === 'empty' ? '-144 -144 2336 2336' : '-24 -24 2096 2096')+'"><path transform="translate(0 1638) scale(1 -1)" '+stroke+' d="'+path+'"/></svg>';
   masks[key] = svg(folder ? 'stroke="black" stroke-width="265" stroke-linejoin="round"' : '');
   if (folder) masks[key+'fill'] = svg('');
 }

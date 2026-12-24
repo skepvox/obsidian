@@ -1,33 +1,36 @@
 body:is(.theme-dark, .theme-light) {
-  --sk-line: calc(var(--line-height-normal) * var(--font-text-size));
-  --sk-step: max(24px, var(--font-text-size) * 1.5);
+  --sk-size: var(--font-preferred-size, var(--font-text-size));
+  --sk-line: calc(var(--line-height-normal) * var(--sk-size));
+  --sk-tracking: -0.006em;
+  --sk-heading: 1.12em;
+  --sk-step: max(24px, var(--sk-size) * 1.5);
   --list-indent: var(--sk-step);
   --list-indent-editing: var(--sk-step);
   --list-bullet-size: 0.36em;
-  --list-marker-color: var(--sk-blue);
+  --list-marker-color: var(--sk-marker);
   --list-marker-color-hover: var(--text-normal);
   --list-marker-color-collapsed: var(--sk-mint);
-  --list-spacing: 0.075em;
-  --indentation-guide-color: var(--sk-guide);
+  --list-spacing: 0px;
+  --indentation-guide-color: color-mix(in srgb, var(--text-muted) 22%, var(--background-primary));
   --indentation-guide-color-active: var(--sk-blue);
-  --inline-title-size: 1.32em;
+  --inline-title-size: 1.72em;
   --inline-title-weight: 700;
-  --inline-title-line-height: 1.4;
-  --inline-title-color: var(--sk-title);
-  --inline-title-margin-bottom: 1em;
-  --heading-spacing: 1.65em;
-  --h1-size: 1.12em;
-  --h2-size: 1.12em;
-  --h3-size: 1.12em;
-  --h4-size: 1.12em;
-  --h5-size: 1.12em;
-  --h6-size: 1.12em;
+  --inline-title-line-height: 1.18;
+  --inline-title-color: color-mix(in srgb, var(--text-accent) 76%, var(--text-normal));
+  --inline-title-margin-bottom: 0.55em;
+  --heading-spacing: var(--sk-line);
+  --h1-size: var(--sk-heading);
+  --h2-size: var(--sk-heading);
+  --h3-size: var(--sk-heading);
+  --h4-size: var(--sk-heading);
+  --h5-size: var(--sk-heading);
+  --h6-size: var(--sk-heading);
   --h1-weight: 700;
   --h2-weight: 700;
   --h3-weight: 600;
   --h4-weight: 600;
-  --h5-weight: 500;
-  --h6-weight: 500;
+  --h5-weight: 600;
+  --h6-weight: 600;
   --h1-line-height: var(--sk-line);
   --h2-line-height: var(--sk-line);
   --h3-line-height: var(--sk-line);
@@ -40,7 +43,7 @@ body:is(.theme-dark, .theme-light) {
   --blockquote-border-color: var(--sk-mint);
   --blockquote-color: var(--text-muted);
   --blockquote-background-color: transparent;
-  --checkbox-size: max(16px, var(--font-text-size));
+  --checkbox-size: max(16px, var(--sk-size));
   --checkbox-radius: 4px;
   --sk-axis: calc(var(--checkbox-size) * 0.5);
   --sk-guide-x: calc(var(--sk-axis) - 0.5px);
@@ -49,7 +52,7 @@ body:is(.theme-dark, .theme-light) {
   --checklist-done-decoration: line-through;
   --metadata-label-text-color: var(--text-muted);
   --metadata-input-text-color: var(--text-normal);
-  --metadata-label-font-size: calc(var(--font-text-size) * 0.95);
+  --metadata-label-font-size: calc(var(--sk-size) * 0.95);
   --metadata-input-font-size: var(--metadata-label-font-size);
   --metadata-property-radius: 4px;
   --metadata-border-width: 0;
@@ -60,9 +63,9 @@ body:is(.theme-dark, .theme-light) {
   --link-decoration: underline;
   --link-external-decoration: underline;
   --link-unresolved-decoration-style: dashed;
-  --tag-background: var(--sk-selected);
+  --tag-background: color-mix(in srgb, var(--sk-link) 9%, var(--background-primary));
   --tag-background-hover: var(--sk-hover);
-  --tag-color: var(--sk-iris);
+  --tag-color: var(--sk-link);
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -71,7 +74,7 @@ body:is(.theme-dark, .theme-light) {
   --table-header-color: var(--sk-title);
   --table-header-weight: 600;
   --table-row-background-hover: var(--sk-hover);
-  --table-cell-padding: 7px 12px;
+  --table-cell-padding: 4px 8px;
   --table-text-size: 0.92em;
   --table-line-height: 1.48;
   --hr-color: var(--sk-rule);
@@ -89,13 +92,32 @@ body:is(.theme-dark, .theme-light) {
   caret-color: var(--sk-mint);
 }
 
+.markdown-reading-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  letter-spacing: var(--sk-tracking);
+}
+
+.workspace-leaf-content[data-type="markdown"] .inline-title {
+  letter-spacing: -0.035em;
+}
+
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-.markdown-source-view .cm-header {
-  letter-spacing: -0.015em;
+.markdown-source-view .cm-header,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
+  letter-spacing: -0.025em;
+}
+
+/* An inline image otherwise adds the font descender under the whole row. */
+.markdown-reading-view .markdown-preview-sizer > .el-p > p > .image-embed:only-child img {
+  vertical-align: bottom;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-active:not([class~="HyperMD-codeblock"]) {
+  background-color: color-mix(in srgb, var(--sk-link) 4%, transparent);
 }
 
 .markdown-rendered blockquote {
-  padding-inline: 1.1em 0;
+  padding-inline: calc(2ch - var(--blockquote-border-thickness)) 0;
 }
 
 .markdown-rendered :is(pre, .table-wrapper) {
@@ -104,8 +126,19 @@ body:is(.theme-dark, .theme-light) {
 }
 
 .markdown-rendered pre {
-  padding: 1em 1.2em;
+  padding: calc(var(--sk-line) - 1px) calc(1em - 1px);
   border: 1px solid var(--sk-rule);
+}
+
+.markdown-reading-view .markdown-preview-sizer > .el-pre pre {
+  margin-block: var(--p-spacing);
+  line-height: var(--sk-line);
+}
+
+/* Give code the same breathing room beside punctuation in both views. */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-inline-code {
+  padding-inline: 0.4em;
 }
 
 .markdown-rendered .callout {
@@ -164,30 +197,149 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   top: -1px;
 }
 
-.markdown-rendered .metadata-container,
-.markdown-source-view .metadata-container {
+/* These tokens occur in the document header. Leave YAML code fences alone. */
+.markdown-source-view.mod-cm6 .cm-content {
+  & > [class~="HyperMD-frontmatter"],
+  & > .cm-line:where(:not([class~="HyperMD-codeblock"])) .cm-hmd-frontmatter {
+    font-size: var(--metadata-label-font-size);
+    font-weight: 400;
+    line-height: var(--sk-line);
+    color: var(--sk-link);
+  }
+
+  & .cm-hmd-frontmatter:is(.cm-meta, .cm-atom) {
+    color: var(--text-muted);
+  }
+
+  & .cm-hmd-frontmatter:is(.cm-hr, .cm-def) {
+    color: var(--sk-rose);
+  }
+
+  & .cm-hmd-frontmatter:is([class~="cm-propertyName"], .cm-atom:first-of-type) {
+    color: var(--sk-leaf);
+  }
+}
+
+/* Keep the host's heading, disclosure, Add action and editable field controls.
+   A card in an embedded note, a sidebar or the error editor is independent. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
+  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
+  .metadata-container:not(.mod-error, .markdown-embed *) {
+  --metadata-background: transparent;
+  --metadata-border-width: 0;
+  --metadata-padding: 0;
+  --metadata-property-padding: 0;
+  --metadata-property-background: transparent;
+  --metadata-label-text-color: var(--sk-leaf);
+  --metadata-input-text-color: var(--sk-link);
+  --metadata-input-height: max(var(--sk-line), 24px);
+  --metadata-gap: 0;
+
+  font-size: var(--metadata-label-font-size);
+  font-weight: 400;
   color: var(--text-muted);
-  margin-block-end: var(--p-spacing);
-}
+  line-height: var(--sk-line);
+  padding: 0;
+  margin: 0 0 0.5em;
+  transform: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 
-.metadata-container .metadata-property {
-  gap: 1ch;
-  align-items: baseline;
-}
+  & :is(.metadata-content, .metadata-properties) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 
-.metadata-container .metadata-property-value {
-  min-width: 0;
-  flex-wrap: wrap;
-}
+  & .metadata-properties-heading {
+    margin-block: 0;
+    padding-inline: 0;
+    color: var(--text-muted);
+    font-size: inherit;
+  }
 
-.metadata-container .multi-select-pill {
-  font-size: inherit;
-  color: var(--text-normal);
-  background-color: var(--sk-hover);
-}
+  & .metadata-property {
+    padding-block: 0;
+    align-items: center;
+    gap: 1ch;
+    min-inline-size: 0;
+  }
 
-.markdown-source-view .cm-hmd-frontmatter {
-  font-size: calc(var(--font-text-size) * 0.95);
+  & .metadata-property-key {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 43%;
+    min-width: 0;
+    align-self: center;
+    color: var(--sk-leaf);
+  }
+
+  & .metadata-property-icon {
+    margin-inline-end: 0.5ch;
+  }
+
+  & .metadata-property-key-input {
+    field-sizing: content;
+    flex: 0 1 auto;
+    min-width: 2ch;
+    width: auto;
+    font: inherit;
+    color: var(--sk-leaf);
+    padding-inline: 0;
+  }
+
+  & .metadata-property-key::after {
+    content: ":" / "";
+    color: var(--text-muted);
+  }
+
+  & .metadata-property-value {
+    min-width: 0;
+    padding-inline: 0;
+    margin-inline: 0;
+    flex-wrap: wrap;
+    color: var(--sk-link);
+    overflow-wrap: anywhere;
+  }
+
+  & .metadata-property-value > :is(.metadata-input-longtext, .metadata-link, .multi-select-container, .metadata-input) {
+    padding: 0;
+    font: inherit;
+  }
+
+  & .metadata-property-value > .date-input {
+    padding-inline: 0 16px;
+  }
+
+  & :is(.metadata-property-key, .metadata-property-value, .metadata-input, .multi-select-container, .multi-select-pill, .date-input) {
+    font-size: var(--metadata-label-font-size);
+    line-height: inherit;
+  }
+
+  & .multi-select-pill {
+    color: var(--sk-link);
+    background: var(--tag-background);
+  }
+
+  & .metadata-add-button {
+    margin-block: 0;
+    padding-inline-start: 0;
+    color: var(--text-muted);
+    padding-block: 0;
+    min-height: var(--metadata-input-height);
+  }
+
+  /* The accessible name stays on the original control. */
+  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-properties-title::before,
+  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-add-button::before {
+    content: "---" / "";
+    font: inherit;
+    color: var(--sk-rose);
+    margin-inline-end: 1ch;
+  }
 }
 
 /* Isolate nested lists from the parent's text decoration. */
@@ -243,7 +395,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
       min-inline-size: calc(var(--sk-step) - var(--sk-digit));
       margin-inline-start: calc(var(--sk-digit) - var(--sk-step));
       letter-spacing: -0.06em;
-      padding-inline-end: 0.26ch;
+      padding-inline-end: max(0px, var(--sk-step) - var(--sk-digit) - 1.8ch);
       color: var(--list-marker-color);
     }
   }
@@ -330,6 +482,16 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     margin-inline: 0 calc(var(--sk-step) - var(--checkbox-size));
   }
 
+  /* The formatted task token is followed by one literal source space.
+     Keep the checkbox and all continuation lines on their original axes. */
+  &[class~="HyperMD-task-line"] > .task-list-label {
+    margin-inline-end: calc(var(--sk-step) - var(--checkbox-size) - 1ch - var(--sk-tracking));
+  }
+
+  & > :is(.cm-list-1, .cm-list-2, .cm-list-3):not(.cm-formatting, .cm-hmd-list-indent, .cm-inline-code, [contenteditable="false"]) {
+    white-space: pre-wrap;
+  }
+
   & > .task-list-label > .task-list-item-checkbox {
     margin-inline: 0;
   }
@@ -359,10 +521,17 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 }
 
 
+/* Hang the separator at a wrap as the rendered paragraph does. Preserve
+   indentation and source whitespace in code, lists and raw Markdown. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content[class~="cm-lineWrapping"]
+  > .cm-line:is(:not([class*="HyperMD-"]), [class~="HyperMD-quote"]) {
+  white-space: pre-wrap;
+}
+
 /* Preserve editable blank lines while removing the second gap. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content {
-  & > [class~="HyperMD-header"]:first-child,
-  & > [class~="HyperMD-empty-line"] + [class~="HyperMD-header"] {
+  & > :is([class~="HyperMD-empty-line"], [class~="HyperMD-frontmatter"]) + [class~="HyperMD-header"],
+  & > [class~="HyperMD-header"]:nth-child(1 of .cm-line) {
     padding-block-start: 0;
   }
 }
@@ -371,4 +540,39 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
   > :is(.markdown-source-view.is-live-preview, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
   padding-inline-start: max(42px, clamp(16px, 3.5vw, 48px));
+}
+
+/* A heading followed immediately by a list has no editable blank line. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"]:not([class~="HyperMD-quote"])
+  + [class~="HyperMD-list-line-1"]:not([class~="HyperMD-quote"]) {
+  padding-block-start: calc(var(--p-spacing) + var(--list-spacing));
+}
+
+@media screen {
+  .markdown-reading-view .markdown-preview-sizer > .el-table {
+    overflow-x: auto;
+    margin-inline: var(--sk-table-edge, 0);
+
+    & > table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: var(--sk-handles, 16px);
+
+      & :is(td, th) {
+        min-width: 3.6em;
+        padding: 4px 8px;
+        word-break: normal;
+        white-space: break-spaces;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  .markdown-source-view.is-live-preview .cm-content > .cm-table-widget > .table-wrapper {
+    min-inline-size: 100%;
+
+    & > table.table-editor {
+      min-inline-size: 100%;
+    }
+  }
 }

@@ -2,10 +2,11 @@ body:is(.theme-dark, .theme-light) {
   --font-interface-theme: "skepvox Mono", ui-monospace, monospace;
   --font-text-theme: "skepvox Mono", ui-monospace, monospace;
   --font-monospace-theme: "skepvox Mono", ui-monospace, monospace;
+  --font-text-size: 14px;
   --file-line-width: 78ch;
   --line-height-normal: 1.62;
   --line-height-tight: 1.36;
-  --file-margins: 28px clamp(16px, 3.5vw, 48px);
+  --file-margins: 24px clamp(16px, 3.5vw, 48px);
   --radius-s: 4px;
   --radius-m: 6px;
   --radius-l: 8px;
@@ -65,6 +66,7 @@ body:not(.is-mobile) {
   --font-ui-smaller: 12px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
+  --font-ui-large: 16px;
 }
 
 .workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
@@ -116,4 +118,20 @@ body .suggestion-item.is-selected,
 body .menu-item.selected {
   color: var(--text-normal);
   background: var(--sk-selected);
+}
+
+.workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace .workspace-leaf.mod-active .view-header-title,
+.workspace .search-result-file-title .tree-item-inner,
+.modal.mod-settings .modal-title {
+  color: var(--inline-title-color);
+}
+
+.modal.mod-settings :is(.setting-group-heading, .vertical-tab-header-group-title, .setting-item-heading .setting-item-name) {
+  color: var(--sk-wheat);
+}
+
+.workspace :is(.outline-container, .backlink-pane, .tag-container, .search-result-container) .tree-item-inner {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }

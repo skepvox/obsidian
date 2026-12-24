@@ -1,6 +1,34 @@
-# Testing skepvox 1.0.0
+# Testing skepvox
 
-The [screenshot gallery](./SCREENSHOTS.md) shows skepvox 1.0.0 in the installed desktop app and on a physical iPhone Duo. The browser fixtures below cover additional cases.
+## 1.0.1
+
+### Desktop
+
+On macOS, Obsidian 1.16.2 loaded the packaged stylesheet in an isolated local vault with no snippets or community plugins. The [desktop examples](./SCREENSHOTS.md#desktop) use the same fictional notes as these checks.
+
+- Compared Reading with Live Preview on three notes. Jetty covered 10 pairs at widths of 680, 1152, 1440 and 1920 CSS pixels, with line numbers on and off. The set included both color schemes, 14, 16 and 20 px text, and both visible and hidden Properties. Lists and Measure each added three pairs at 14, 16 and 20 px.
+- Matched the first character of repeated and unique words within the same note, in order, when both views had the same number of occurrences. Across 1,296 matched positions, the largest observed differences were 0.24 CSS pixels horizontally and 0.10 vertically. These are settled positions at the top of the test notes. They do not measure intermediate frames, active Markdown syntax, every visible word or scroll restoration.
+- Compared the first digit, bullet and checkbox to their guides in the nested list note. The largest measured offset was under 0.06 CSS pixels. Checked a list crossing from 99 to 100 and an unfinished child below a checked parent. The table in Measure matched between Reading and Live Preview in width to within 0.02 CSS pixels.
+- Opened a [root note at the end of Files](./images/folder-states.png). Both rounded ends of its highlight were visible. The expanded empty folder used a different shape from both its closed neighbor and its expanded parent.
+- Checked [editable fields](./images/properties.png) and [YAML](./images/frontmatter.png) with the inline title visible. The title, date, list of aliases and property controls are examples. The form can take a different amount of space from its YAML source.
+
+### Automated checks
+
+Run `npm run check` with the [development setup](../README.md#development). The build verifies metadata, original icon paths, all 23 masks, embedded fonts, attribution and color contrast. The Chromium and WebKit fixtures block network requests.
+
+Each engine checks 42 layout frames, six guide layouts, 24 text sizing cases and 12 tree renders. The fixtures also test the first word of a task, a heading after an invisible node, compact sizing with and without explicit font sizes, five-digit numbers, header insets, and raw and rendered field sizes. A 469 px split pane with a simulated 84 px leading rail places Reading and Live Preview at x = 124 with a 327 px column, with and without line numbers. The trailing pane keeps x = 18.
+
+A separate tree test checks the open, closed and empty shapes, adding and removing a child, missing children containers, five combinations of cached padding and margin, and scrolling until the last item clears a simulated floating control. The test reads rendered pixels in both schemes.
+
+The stylesheet has eight advisory warnings from the Obsidian Stylelint configuration. Three scoped `!important` rules counter inline offsets for two list indents and the Reading spacer. Four local `:has()` checks cover direct folder contents, the next indented list item and the adjacent header. The remaining advisory concerns `hanging-punctuation`. WebKit can disable hanging punctuation, and engines without the property ignore it.
+
+### Device coverage
+
+The phone results below describe 1.0.0. Simulated panes cannot establish how the native toolbar, keyboard, picker or gestures behave on a physical phone.
+
+## 1.0.0
+
+The [phone gallery](./SCREENSHOTS.md#iphone-duo) and original list comparisons show version 1.0.0. The following measurements describe that build.
 
 ## Physical iPhone Duo
 
@@ -23,9 +51,9 @@ Tested on macOS with Obsidian 1.16.2 and installer 1.16.2 in a separate vault wi
 - **Surfaces.** Opened a note, PDF, PNG, Canvas and Base in both modes. Checked scheme changes with Files, Search, Bookmarks and Backlinks visible. These are visual smoke tests. They do not establish feature or plugin compatibility.
 - **Captures.** The desktop PNGs are 2× renders of the running app's content at a 1440 × 960 CSS viewport, captured through the app's developer protocol. The thumbnail uses a separate 1024 × 576 viewport. No operating system window frame is included. The list comparisons join two crops at original resolution.
 
-## Repeatable checks
+## Original browser checks
 
-Run `npm run check` after installing the dependencies and browser engines described in the [README](../README.md). The tests verify the installation metadata, deterministic build, embedded fonts, icon outlines, included notices, contrast of selected color pairs, separation of palettes from geometry, and print colors.
+The tests for 1.0.0 verified the installation metadata, deterministic build, embedded fonts, icon outlines, included notices, contrast of selected color pairs, separation of palettes from geometry, and print colors.
 
 The layout tests use a small HTML fixture with the desktop and mobile structures relevant to the selectors. Per engine, 42 layout frames include narrow phones, a folded viewport, unfolded layouts, a pinned drawer, and swaps between 469 × 669 panes. With a simulated 84 px side rail, 16 px text and 18 px margins, the text column stays 327 px wide on either side even when a lone trailing pane loses its rail marker. The fixture also checks a split with two groups. The CSS reads Obsidian's safe-area variables and never hard-codes the rail width.
 

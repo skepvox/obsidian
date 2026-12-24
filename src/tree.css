@@ -1,12 +1,28 @@
+.nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
+  --sk-file: var(--sk-icon-book);
+  --sk-file-color: var(--sk-title);
+}
+
 /* The title's outer hit area can grow independently of the icon axis. */
 .nav-files-container {
+  --sk-tree-font: 13px;
+  --nav-item-size: var(--sk-tree-font);
   --sk-tree-step: max(24px, 1.6em);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+  --sk-row-pad: 5px;
+  --sk-row-mark: inset 2px 0 var(--sk-link);
   --sk-row-height: 30px;
   --nav-item-children-margin-start: var(--sk-tree-step);
   --nav-item-children-padding-start: 0;
   --nav-item-padding: 5px 8px;
   --nav-item-parent-padding: 5px 8px;
   --nav-indentation-guide-width: 0;
+
+  font-size: var(--sk-tree-font);
+  padding: 7px 6px 18px;
+  padding-inline-start: 9px;
 }
 
 .nav-files-container :is(.nav-folder, .nav-file) {
@@ -42,28 +58,70 @@
   justify-self: end;
   inline-size: calc(100% - 18px);
   min-inline-size: 0;
-  min-block-size: calc(var(--sk-row-height) - 12px);
+  min-block-size: calc(var(--sk-row-height) - 2 * var(--sk-row-pad) - 2px);
+  padding-block: var(--sk-row-pad);
+  margin-block: 0;
+  font-size: var(--sk-tree-font);
+  line-height: 1.35;
+  container-type: inline-size;
+  isolation: isolate;
   box-sizing: content-box;
   padding-inline-end: 8px;
   border: 1px solid transparent;
   align-items: center;
 }
 
+.nav-files-container :is(.nav-folder-title-content, .nav-file-title-content, input) {
+  font-size: var(--sk-tree-font);
+}
+
 .nav-files-container .nav-folder-title {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Obsidian extends the hit box into the gutter using cached inline
+   offsets. Paint relative to the fixed content width of this row.
+   14px restores both 8px insets and borders, leaving 2px at each end. */
+.nav-files-container :is(.nav-file-title, .nav-folder-title)::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-end: 1px;
+  inline-size: calc(100cqi + 14px);
+  border-radius: var(--nav-item-radius);
+  background-color: var(--sk-row-fill, transparent);
+  box-shadow: var(--sk-row-edge, none);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .nav-files-container :is(.nav-folder-title, .nav-file-title):hover {
+    --sk-row-fill: var(--sk-tree-hover);
+  }
+}
+
+.nav-files-container .tree-item-self:is(.is-selected, .is-active),
+.nav-files-container :is(.nav-file, .nav-folder):is(.is-selected, .is-active) > .tree-item-self {
+  --sk-row-fill: var(--sk-tree-selected);
+
+  background: transparent;
   color: var(--text-normal);
   font-weight: 500;
+  box-shadow: none;
 }
 
-.nav-files-container .nav-file-title.is-active,
-.nav-files-container .tree-item-self.is-selected {
-  background: var(--sk-selected);
-  color: var(--text-normal);
-  border-inline-start-color: var(--text-normal);
-  box-shadow: inset 2px 0 var(--text-normal);
+.nav-files-container .nav-file.is-active > .nav-file-title,
+.nav-files-container .nav-file-title.is-active {
+  --sk-row-fill: var(--sk-tree-current);
+  --sk-row-edge: var(--sk-row-mark);
+
+  font-weight: 600;
 }
 
-.nav-files-container .tree-item-self:is(.is-selected, .is-active):dir(rtl) {
-  box-shadow: inset -2px 0 var(--text-normal);
+.nav-files-container:dir(rtl) {
+  --sk-row-mark: inset -2px 0 var(--sk-link);
 }
 
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
@@ -81,12 +139,7 @@
   border-radius: var(--radius-s);
 }
 
-.nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
-  --sk-file: var(--sk-icon-book);
-  --sk-file-color: var(--sk-title);
-}
-
-/* Keep the native disclosure target. Align the two mask layers on the same box. */
+/* Keep the native disclosure target. All three shapes share a single box. */
 @supports (mask-image: linear-gradient(#000, #000)) {
   .nav-files-container .nav-folder-title > .collapse-icon {
     position: absolute;
@@ -110,38 +163,34 @@
   }
 
   .nav-files-container .nav-folder-title {
-    --sk-shape: var(--sk-icon-open);
-    --sk-interior: var(--sk-icon-openfill);
+    --sk-shape: var(--sk-icon-openfill);
   }
 
   .nav-files-container .is-collapsed > .nav-folder-title {
-    --sk-shape: var(--sk-icon-closed);
-    --sk-interior: var(--sk-icon-closedfill);
+    --sk-shape: var(--sk-icon-closedfill);
   }
 
-  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"])::before,
-  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
+  /* A missing container gives no information. Check direct children so
+     that adding the first item also invalidates the mask in WebKit. */
+  .nav-files-container .nav-folder:not(.is-collapsed):has(> .nav-folder-children):not(:has(> .nav-folder-children > *)) > .nav-folder-title {
+    --sk-shape: var(--sk-icon-empty);
+  }
+
+  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"])::before {
     content: "";
     position: absolute;
     inset-inline-start: 0;
     top: calc(0.5lh - 8px);
     width: 16px;
     height: 16px;
-    background-color: var(--text-normal);
-    mask: var(--sk-shape, var(--sk-icon-closed)) center / contain no-repeat;
+    background-color: var(--sk-folder);
+    mask: var(--sk-shape, var(--sk-icon-closedfill)) center / contain no-repeat;
     pointer-events: none;
   }
 
   .nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
     mask-image: var(--sk-file, var(--sk-icon-blank));
     background-color: var(--sk-file-color, var(--text-muted));
-  }
-
-
-
-  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
-    mask-image: var(--sk-interior);
-    background-color: var(--sk-accent);
   }
 }
 

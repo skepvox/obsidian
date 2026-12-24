@@ -20,7 +20,7 @@ Copyright 2020 The JetBrains Mono Project Authors. The four unmodified [upstream
 
 [Symbols Nerd Font Mono 3.4.0](https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0/patched-fonts/NerdFontsSymbolsOnly) supplied the outlines. The [symbol map](https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/glyphnames.json) identifies the original collections. The [license audit](https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/license-audit.md) explains their separate terms. See the [credits](./licenses/CREDITS.txt) and the [Nerd Fonts license](./licenses/Nerd-Fonts-MIT.txt).
 
-The conversion preserves the glyph outlines in a 2,048-unit coordinate system. FontTools exported the paths. The build inverts the vertical axis for SVG, scales the drawings, supplies color through the stylesheet and adds a separate outer stroke for folder contrast. The following SHA-256 values cover each UTF-8 path string in [symbols.json](./src/symbols.json). The names describe the theme's use of the symbols. No endorsement is implied.
+The conversion preserves the glyph outlines in a 2,048-unit coordinate system. FontTools exported the paths. The build inverts the vertical axis for SVG, scales the drawings, supplies color through the stylesheet and retains the original folder masks. The tree paints each folder in one color. The open, empty symbol lets the row show through its back. The following SHA-256 values cover each UTF-8 path string in [symbols.json](./src/symbols.json). The names describe the theme's use of the symbols. No endorsement is implied.
 
 ### [GitHub Octicons](https://github.com/primer/octicons) · [MIT](./licenses/Octicons-MIT.txt)
 
@@ -41,6 +41,7 @@ The conversion preserves the glyph outlines in a 2,048-unit coordinate system. F
 ### [Font Awesome by Fonticons, Inc.](https://fontawesome.com/license/free) · [Font Awesome Free](./licenses/Font-Awesome.txt) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 - audio · U+F001 · `5a4cecbc0b6980dfc0aed6898d424db7abd0e834593ebfdf2e7d28636b7265ef`
+- empty · U+F115 · `9f27be89247edbb27ec02f6f0dd73a9cdb298bb70c83e3d730afd47521bb46a8`
 - blank · U+F0F6 · `b62e96b057fdb5d1180c8333ab25ce1203c700f588abef0da90c472f290dd476`
 
 ### [Seti UI by Jesse Weed](https://github.com/jesseweed/seti-ui) · [MIT](./licenses/Seti-MIT.txt)

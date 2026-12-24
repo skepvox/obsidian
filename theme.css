@@ -1,4 +1,4 @@
-/* skepvox 1.0.0 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.1 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -757,7 +757,7 @@ Creative Commons may be contacted at creativecommons.org.
 /* CREDITS.txt
 skepvox file and folder artwork
 
-The following outlines were extracted from Symbols Nerd Font Mono 3.4.0 (Copyright (c) 2016 Ryan McIntyre) and converted to SVG masks for this theme. The masks scale and invert the font coordinate system, use theme colors, and add a separate outline to folders. Original sources, glyph mapping and license audit
+The following outlines were extracted from Symbols Nerd Font Mono 3.4.0 (Copyright (c) 2016 Ryan McIntyre) and converted to SVG masks for this theme. The masks scale and invert the font coordinate system and use theme colors. Folder icons use the original silhouettes. Original sources, glyph mapping and license audit
 https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0
 https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/glyphnames.json
 https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/license-audit.md
@@ -772,7 +772,7 @@ U+E6B8, U+E5FF, U+E5FE. CSS, folder, open folder. Nerd Fonts custom symbols (MIT
 https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0/src/glyphs
 U+EAEB. File PDF, Microsoft Codicons by Microsoft Corporation (CC BY 4.0).
 https://github.com/microsoft/vscode-codicons
-U+F001, U+F0F6. Music and file text outline, Font Awesome by Fonticons, Inc. (CC BY 4.0).
+U+F001, U+F0F6, U+F115. Music, file text outline and open folder, Font Awesome by Fonticons, Inc. (CC BY 4.0).
 https://fontawesome.com/
 https://creativecommons.org/licenses/by/4.0/
 
@@ -1060,6 +1060,7 @@ body {
   --sk-icon-open: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDQgLTE0NCAyMzM2IDIzMzYiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTYzOCkgc2NhbGUoMSAtMSkiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMjY1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNMTY2NiAtMjE5SDBMMzg2IDgwNUgyMDQ4Wk0yNTggOTM1IDAgLTIxOVYxNDQ3SDU3OEw4MzQgMTE5MUgxNjY2VjkzNVoiLz48L3N2Zz4=");
   --sk-icon-openfill: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDQgLTE0NCAyMzM2IDIzMzYiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTYzOCkgc2NhbGUoMSAtMSkiICBkPSJNMTY2NiAtMjE5SDBMMzg2IDgwNUgyMDQ4Wk0yNTggOTM1IDAgLTIxOVYxNDQ3SDU3OEw4MzQgMTE5MUgxNjY2VjkzNVoiLz48L3N2Zz4=");
   --sk-icon-book: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yNCAtMjQgMjA5NiAyMDk2Ij48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE2MzgpIHNjYWxlKDEgLTEpIiAgZD0iTTE2MzkgLTQxMFExNzI2IC00MTAgMTc4Ni4wIC0zNTAuMFExODQ2IC0yOTAgMTg0NiAtMjA4VjE0MzZRMTg0NiAxNTE4IDE3ODYuMCAxNTc4LjBRMTcyNiAxNjM4IDE2MzkgMTYzOEgxMDI0VjkyMkw3NjkgMTA3Nkw1MTAgOTIyVjE2MzhINDA5UTMyMyAxNjM4IDI2MyAxNTc4UTIwMiAxNTE3IDIwMiAxNDM2Vi0yMDhRMjAyIC0yODkgMjYzIC0zNTBRMzIzIC00MTAgNDA5IC00MTBaIi8+PC9zdmc+");
+  --sk-icon-empty: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDQgLTE0NCAyMzM2IDIzMzYiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTYzOCkgc2NhbGUoMSAtMSkiICBkPSJNMTM2NiAtMTgySDMxMkgyMjhRMTM0IC0xODIgNjcuMCAtMTE1LjBRMCAtNDggMCA0NlYxMTg0UTAgMTI3NyA2Ny4wIDEzNDMuNVExMzQgMTQxMCAyMjggMTQxMEg2NDZRNzQwIDE0MTAgODA2IDEzNDRMOTAwIDEyNTBROTY2IDExODQgMTA2MiAxMTg0SDE0NzhRMTU3MiAxMTg0IDE2MzkuMCAxMTE3LjBRMTcwNiAxMDUwIDE3MDYgOTU2Vjg0MkgxNTM2Vjk1NlExNTM2IDk4MCAxNTE5LjAgOTk2LjBRMTUwMiAxMDEyIDE0NzggMTAxMkgxMDYyUTk4MiAxMDEyIDkwOS41IDEwNDIuNVE4MzcgMTA3MyA3ODAgMTEzMEw2ODYgMTIyNFE2NjggMTI0MCA2NDYgMTI0MEgyMjhRMjA0IDEyNDAgMTg3LjAgMTIyMy41UTE3MCAxMjA3IDE3MCAxMTg0VjI1NEw0MTQgNjcyUTQyOSA2OTggNDU1LjUgNzEzLjBRNDgyIDcyOCA1MTIgNzI4SDE5MzRRMTk2NSA3MjggMTk5MS41IDcxMi41UTIwMTggNjk3IDIwMzIgNjcwUTIwNDggNjQ0IDIwNDguMCA2MTQuMFEyMDQ4IDU4NCAyMDMyIDU1OEwxNjM0IC0xMjZRMTYxOSAtMTUyIDE1OTIuNSAtMTY3LjBRMTU2NiAtMTgyIDE1MzYgLTE4MloiLz48L3N2Zz4=");
   --sk-icon-video: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNLjUgMkgxNS41VjE0SC41Wk0yIDMuNUg0VjVIMlpNNiAzLjVIOFY1SDZaTTEwIDMuNUgxMlY1SDEwWk02IDZMMTAuNSA4LjVMNiAxMVoiLz48L3N2Zz4=");
   --sk-icon-canvas: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMSAxSDhWN0gxWk05IDlIMTVWMTVIOVpNOSAzSDEzVjhIMTEuNVY0LjVIOVpNMyA4SDQuNVYxMS41SDhWMTNIM1oiLz48L3N2Zz4=");
   --sk-icon-base: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMSAzTDggLjVMMTUgM1Y1TDggNy41TDEgNVpNMSA2LjVMOCA5TDE1IDYuNVY5TDggMTEuNUwxIDlaTTEgMTAuNUw4IDEzTDE1IDEwLjVWMTNMOCAxNS41TDEgMTNaIi8+PC9zdmc+");
@@ -1295,6 +1296,18 @@ body.theme-dark {
   --background-secondary: #131019;
   --background-secondary-alt: #100d16;
   --sk-selected: #2a2141;
+  --sk-tree-hover: #181723;
+  --sk-tree-current: #1d1f2e;
+  --sk-tree-selected: #202335;
+  --sk-section: #c7d6ff;
+  --sk-link: #82b2ff;
+  --sk-cyan: #76d5d0;
+  --sk-leaf: #8fd19e;
+  --sk-wheat: #e6b86a;
+  --sk-lilac: #b9a2ea;
+  --sk-marker: #7896be;
+  --sk-folder-min: 0.60;
+  --sk-folder-max: 0.72;
   --sk-hover: #211b2e;
   --sk-raised: #1c1825;
   --sk-rule: #2a2536;
@@ -1338,6 +1351,18 @@ body.theme-light {
   --background-secondary: #f3f1f8;
   --background-secondary-alt: #ece9f3;
   --sk-selected: #e5e2ed;
+  --sk-tree-hover: #eaeaf4;
+  --sk-tree-current: #e2e4f0;
+  --sk-tree-selected: #dcdfed;
+  --sk-section: #191e32;
+  --sk-link: #315c9b;
+  --sk-cyan: #12655d;
+  --sk-leaf: #29642f;
+  --sk-wheat: #73540e;
+  --sk-lilac: #6844a4;
+  --sk-marker: #515f79;
+  --sk-folder-min: 0.40;
+  --sk-folder-max: 0.53;
   --sk-hover: #edebf3;
   --sk-raised: #fff;
   --sk-rule: #ddd9e6;
@@ -1373,9 +1398,9 @@ body:is(.theme-dark, .theme-light) {
   --text-selection: var(--sk-selected);
   --text-success: var(--sk-green);
   --text-warning: var(--sk-sand);
-  --link-color: var(--sk-blue);
+  --link-color: var(--sk-link);
   --link-color-hover: var(--sk-mint);
-  --link-external-color: var(--sk-blue);
+  --link-external-color: var(--sk-cyan);
   --link-external-color-hover: var(--sk-mint);
   --link-unresolved-color: var(--sk-rose);
   --link-unresolved-opacity: 1;
@@ -1404,7 +1429,7 @@ body:is(.theme-dark, .theme-light) {
   --code-tag: var(--sk-rose);
   --code-value: var(--sk-sand);
   --bold-color: var(--sk-title);
-  --italic-color: var(--text-normal);
+  --italic-color: var(--text-muted);
   --checkbox-color: var(--sk-action);
   --checkbox-color-hover: var(--sk-action-hover);
   --checkbox-marker-color: var(--background-primary);
@@ -1414,19 +1439,28 @@ body:is(.theme-dark, .theme-light) {
   --icon-color-hover: var(--text-normal);
   --icon-color-active: var(--sk-action);
   --icon-color-focused: var(--sk-title);
-  --h1-color: var(--sk-blue);
-  --h2-color: var(--sk-mint);
-  --h3-color: var(--sk-sand);
-  --h4-color: var(--sk-iris);
-  --h5-color: var(--sk-rose);
-  --h6-color: var(--sk-green);
+  --h1-color: var(--sk-section);
+  --h2-color: var(--sk-link);
+  --h3-color: var(--sk-cyan);
+  --h4-color: var(--sk-leaf);
+  --h5-color: var(--sk-wheat);
+  --h6-color: var(--sk-lilac);
+  --sk-folder: var(--text-muted);
 }
 
 @supports (color: color-mix(in srgb, #111, #fff)) {
   body:is(.theme-dark, .theme-light) {
+    --sk-folder: color-mix(in srgb, var(--sk-accent) 20%, var(--text-muted));
     --sk-action: color-mix(in srgb, var(--sk-accent) 20%, var(--text-normal));
     --sk-action-hover: color-mix(in srgb, var(--sk-accent) 12%, var(--sk-title));
     --text-selection: color-mix(in srgb, var(--sk-iris) 30%, transparent);
+  }
+}
+
+/* Limit brightness and saturation without replacing the user's accent hue. */
+@supports (color: oklch(from red clamp(0.4, l, 0.6) min(c, 0.085) h)) {
+  body:is(.theme-dark, .theme-light) {
+    --sk-folder: oklch(from var(--sk-accent) clamp(var(--sk-folder-min), l, var(--sk-folder-max)) min(c, 0.085) h);
   }
 }
 
@@ -1434,10 +1468,11 @@ body:is(.theme-dark, .theme-light) {
   --font-interface-theme: "skepvox Mono", ui-monospace, monospace;
   --font-text-theme: "skepvox Mono", ui-monospace, monospace;
   --font-monospace-theme: "skepvox Mono", ui-monospace, monospace;
+  --font-text-size: 14px;
   --file-line-width: 78ch;
   --line-height-normal: 1.62;
   --line-height-tight: 1.36;
-  --file-margins: 28px clamp(16px, 3.5vw, 48px);
+  --file-margins: 24px clamp(16px, 3.5vw, 48px);
   --radius-s: 4px;
   --radius-m: 6px;
   --radius-l: 8px;
@@ -1497,6 +1532,7 @@ body:not(.is-mobile) {
   --font-ui-smaller: 12px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
+  --font-ui-large: 16px;
 }
 
 .workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
@@ -1550,15 +1586,47 @@ body .menu-item.selected {
   background: var(--sk-selected);
 }
 
+.workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace .workspace-leaf.mod-active .view-header-title,
+.workspace .search-result-file-title .tree-item-inner,
+.modal.mod-settings .modal-title {
+  color: var(--inline-title-color);
+}
+
+.modal.mod-settings :is(.setting-group-heading, .vertical-tab-header-group-title, .setting-item-heading .setting-item-name) {
+  color: var(--sk-wheat);
+}
+
+.workspace :is(.outline-container, .backlink-pane, .tag-container, .search-result-container) .tree-item-inner {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
+  --sk-file: var(--sk-icon-book);
+  --sk-file-color: var(--sk-title);
+}
+
 /* The title's outer hit area can grow independently of the icon axis. */
 .nav-files-container {
+  --sk-tree-font: 13px;
+  --nav-item-size: var(--sk-tree-font);
   --sk-tree-step: max(24px, 1.6em);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+  --sk-row-pad: 5px;
+  --sk-row-mark: inset 2px 0 var(--sk-link);
   --sk-row-height: 30px;
   --nav-item-children-margin-start: var(--sk-tree-step);
   --nav-item-children-padding-start: 0;
   --nav-item-padding: 5px 8px;
   --nav-item-parent-padding: 5px 8px;
   --nav-indentation-guide-width: 0;
+
+  font-size: var(--sk-tree-font);
+  padding: 7px 6px 18px;
+  padding-inline-start: 9px;
 }
 
 .nav-files-container :is(.nav-folder, .nav-file) {
@@ -1594,28 +1662,70 @@ body .menu-item.selected {
   justify-self: end;
   inline-size: calc(100% - 18px);
   min-inline-size: 0;
-  min-block-size: calc(var(--sk-row-height) - 12px);
+  min-block-size: calc(var(--sk-row-height) - 2 * var(--sk-row-pad) - 2px);
+  padding-block: var(--sk-row-pad);
+  margin-block: 0;
+  font-size: var(--sk-tree-font);
+  line-height: 1.35;
+  container-type: inline-size;
+  isolation: isolate;
   box-sizing: content-box;
   padding-inline-end: 8px;
   border: 1px solid transparent;
   align-items: center;
 }
 
+.nav-files-container :is(.nav-folder-title-content, .nav-file-title-content, input) {
+  font-size: var(--sk-tree-font);
+}
+
 .nav-files-container .nav-folder-title {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Obsidian extends the hit box into the gutter using cached inline
+   offsets. Paint relative to the fixed content width of this row.
+   14px restores both 8px insets and borders, leaving 2px at each end. */
+.nav-files-container :is(.nav-file-title, .nav-folder-title)::after {
+  content: "";
+  position: absolute;
+  inset-block: -1px;
+  inset-inline-end: 1px;
+  inline-size: calc(100cqi + 14px);
+  border-radius: var(--nav-item-radius);
+  background-color: var(--sk-row-fill, transparent);
+  box-shadow: var(--sk-row-edge, none);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .nav-files-container :is(.nav-folder-title, .nav-file-title):hover {
+    --sk-row-fill: var(--sk-tree-hover);
+  }
+}
+
+.nav-files-container .tree-item-self:is(.is-selected, .is-active),
+.nav-files-container :is(.nav-file, .nav-folder):is(.is-selected, .is-active) > .tree-item-self {
+  --sk-row-fill: var(--sk-tree-selected);
+
+  background: transparent;
   color: var(--text-normal);
   font-weight: 500;
+  box-shadow: none;
 }
 
-.nav-files-container .nav-file-title.is-active,
-.nav-files-container .tree-item-self.is-selected {
-  background: var(--sk-selected);
-  color: var(--text-normal);
-  border-inline-start-color: var(--text-normal);
-  box-shadow: inset 2px 0 var(--text-normal);
+.nav-files-container .nav-file.is-active > .nav-file-title,
+.nav-files-container .nav-file-title.is-active {
+  --sk-row-fill: var(--sk-tree-current);
+  --sk-row-edge: var(--sk-row-mark);
+
+  font-weight: 600;
 }
 
-.nav-files-container .tree-item-self:is(.is-selected, .is-active):dir(rtl) {
-  box-shadow: inset -2px 0 var(--text-normal);
+.nav-files-container:dir(rtl) {
+  --sk-row-mark: inset -2px 0 var(--sk-link);
 }
 
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
@@ -1633,12 +1743,7 @@ body .menu-item.selected {
   border-radius: var(--radius-s);
 }
 
-.nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
-  --sk-file: var(--sk-icon-book);
-  --sk-file-color: var(--sk-title);
-}
-
-/* Keep the native disclosure target. Align the two mask layers on the same box. */
+/* Keep the native disclosure target. All three shapes share a single box. */
 @supports (mask-image: linear-gradient(#000, #000)) {
   .nav-files-container .nav-folder-title > .collapse-icon {
     position: absolute;
@@ -1662,38 +1767,34 @@ body .menu-item.selected {
   }
 
   .nav-files-container .nav-folder-title {
-    --sk-shape: var(--sk-icon-open);
-    --sk-interior: var(--sk-icon-openfill);
+    --sk-shape: var(--sk-icon-openfill);
   }
 
   .nav-files-container .is-collapsed > .nav-folder-title {
-    --sk-shape: var(--sk-icon-closed);
-    --sk-interior: var(--sk-icon-closedfill);
+    --sk-shape: var(--sk-icon-closedfill);
   }
 
-  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"])::before,
-  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
+  /* A missing container gives no information. Check direct children so
+     that adding the first item also invalidates the mask in WebKit. */
+  .nav-files-container .nav-folder:not(.is-collapsed):has(> .nav-folder-children):not(:has(> .nav-folder-children > *)) > .nav-folder-title {
+    --sk-shape: var(--sk-icon-empty);
+  }
+
+  .nav-files-container :is(.nav-folder-title-content, .nav-file-title-content):not([contenteditable="true"])::before {
     content: "";
     position: absolute;
     inset-inline-start: 0;
     top: calc(0.5lh - 8px);
     width: 16px;
     height: 16px;
-    background-color: var(--text-normal);
-    mask: var(--sk-shape, var(--sk-icon-closed)) center / contain no-repeat;
+    background-color: var(--sk-folder);
+    mask: var(--sk-shape, var(--sk-icon-closedfill)) center / contain no-repeat;
     pointer-events: none;
   }
 
   .nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
     mask-image: var(--sk-file, var(--sk-icon-blank));
     background-color: var(--sk-file-color, var(--text-muted));
-  }
-
-
-
-  .nav-files-container .nav-folder-title-content:not([contenteditable="true"])::after {
-    mask-image: var(--sk-interior);
-    background-color: var(--sk-accent);
   }
 }
 
@@ -1708,35 +1809,38 @@ body .menu-item.selected {
 }
 
 body:is(.theme-dark, .theme-light) {
-  --sk-line: calc(var(--line-height-normal) * var(--font-text-size));
-  --sk-step: max(24px, var(--font-text-size) * 1.5);
+  --sk-size: var(--font-preferred-size, var(--font-text-size));
+  --sk-line: calc(var(--line-height-normal) * var(--sk-size));
+  --sk-tracking: -0.006em;
+  --sk-heading: 1.12em;
+  --sk-step: max(24px, var(--sk-size) * 1.5);
   --list-indent: var(--sk-step);
   --list-indent-editing: var(--sk-step);
   --list-bullet-size: 0.36em;
-  --list-marker-color: var(--sk-blue);
+  --list-marker-color: var(--sk-marker);
   --list-marker-color-hover: var(--text-normal);
   --list-marker-color-collapsed: var(--sk-mint);
-  --list-spacing: 0.075em;
-  --indentation-guide-color: var(--sk-guide);
+  --list-spacing: 0px;
+  --indentation-guide-color: color-mix(in srgb, var(--text-muted) 22%, var(--background-primary));
   --indentation-guide-color-active: var(--sk-blue);
-  --inline-title-size: 1.32em;
+  --inline-title-size: 1.72em;
   --inline-title-weight: 700;
-  --inline-title-line-height: 1.4;
-  --inline-title-color: var(--sk-title);
-  --inline-title-margin-bottom: 1em;
-  --heading-spacing: 1.65em;
-  --h1-size: 1.12em;
-  --h2-size: 1.12em;
-  --h3-size: 1.12em;
-  --h4-size: 1.12em;
-  --h5-size: 1.12em;
-  --h6-size: 1.12em;
+  --inline-title-line-height: 1.18;
+  --inline-title-color: color-mix(in srgb, var(--text-accent) 76%, var(--text-normal));
+  --inline-title-margin-bottom: 0.55em;
+  --heading-spacing: var(--sk-line);
+  --h1-size: var(--sk-heading);
+  --h2-size: var(--sk-heading);
+  --h3-size: var(--sk-heading);
+  --h4-size: var(--sk-heading);
+  --h5-size: var(--sk-heading);
+  --h6-size: var(--sk-heading);
   --h1-weight: 700;
   --h2-weight: 700;
   --h3-weight: 600;
   --h4-weight: 600;
-  --h5-weight: 500;
-  --h6-weight: 500;
+  --h5-weight: 600;
+  --h6-weight: 600;
   --h1-line-height: var(--sk-line);
   --h2-line-height: var(--sk-line);
   --h3-line-height: var(--sk-line);
@@ -1749,7 +1853,7 @@ body:is(.theme-dark, .theme-light) {
   --blockquote-border-color: var(--sk-mint);
   --blockquote-color: var(--text-muted);
   --blockquote-background-color: transparent;
-  --checkbox-size: max(16px, var(--font-text-size));
+  --checkbox-size: max(16px, var(--sk-size));
   --checkbox-radius: 4px;
   --sk-axis: calc(var(--checkbox-size) * 0.5);
   --sk-guide-x: calc(var(--sk-axis) - 0.5px);
@@ -1758,7 +1862,7 @@ body:is(.theme-dark, .theme-light) {
   --checklist-done-decoration: line-through;
   --metadata-label-text-color: var(--text-muted);
   --metadata-input-text-color: var(--text-normal);
-  --metadata-label-font-size: calc(var(--font-text-size) * 0.95);
+  --metadata-label-font-size: calc(var(--sk-size) * 0.95);
   --metadata-input-font-size: var(--metadata-label-font-size);
   --metadata-property-radius: 4px;
   --metadata-border-width: 0;
@@ -1769,9 +1873,9 @@ body:is(.theme-dark, .theme-light) {
   --link-decoration: underline;
   --link-external-decoration: underline;
   --link-unresolved-decoration-style: dashed;
-  --tag-background: var(--sk-selected);
+  --tag-background: color-mix(in srgb, var(--sk-link) 9%, var(--background-primary));
   --tag-background-hover: var(--sk-hover);
-  --tag-color: var(--sk-iris);
+  --tag-color: var(--sk-link);
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -1780,7 +1884,7 @@ body:is(.theme-dark, .theme-light) {
   --table-header-color: var(--sk-title);
   --table-header-weight: 600;
   --table-row-background-hover: var(--sk-hover);
-  --table-cell-padding: 7px 12px;
+  --table-cell-padding: 4px 8px;
   --table-text-size: 0.92em;
   --table-line-height: 1.48;
   --hr-color: var(--sk-rule);
@@ -1798,13 +1902,32 @@ body:is(.theme-dark, .theme-light) {
   caret-color: var(--sk-mint);
 }
 
+.markdown-reading-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  letter-spacing: var(--sk-tracking);
+}
+
+.workspace-leaf-content[data-type="markdown"] .inline-title {
+  letter-spacing: -0.035em;
+}
+
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-.markdown-source-view .cm-header {
-  letter-spacing: -0.015em;
+.markdown-source-view .cm-header,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
+  letter-spacing: -0.025em;
+}
+
+/* An inline image otherwise adds the font descender under the whole row. */
+.markdown-reading-view .markdown-preview-sizer > .el-p > p > .image-embed:only-child img {
+  vertical-align: bottom;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-active:not([class~="HyperMD-codeblock"]) {
+  background-color: color-mix(in srgb, var(--sk-link) 4%, transparent);
 }
 
 .markdown-rendered blockquote {
-  padding-inline: 1.1em 0;
+  padding-inline: calc(2ch - var(--blockquote-border-thickness)) 0;
 }
 
 .markdown-rendered :is(pre, .table-wrapper) {
@@ -1813,8 +1936,19 @@ body:is(.theme-dark, .theme-light) {
 }
 
 .markdown-rendered pre {
-  padding: 1em 1.2em;
+  padding: calc(var(--sk-line) - 1px) calc(1em - 1px);
   border: 1px solid var(--sk-rule);
+}
+
+.markdown-reading-view .markdown-preview-sizer > .el-pre pre {
+  margin-block: var(--p-spacing);
+  line-height: var(--sk-line);
+}
+
+/* Give code the same breathing room beside punctuation in both views. */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-inline-code {
+  padding-inline: 0.4em;
 }
 
 .markdown-rendered .callout {
@@ -1873,30 +2007,149 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   top: -1px;
 }
 
-.markdown-rendered .metadata-container,
-.markdown-source-view .metadata-container {
+/* These tokens occur in the document header. Leave YAML code fences alone. */
+.markdown-source-view.mod-cm6 .cm-content {
+  & > [class~="HyperMD-frontmatter"],
+  & > .cm-line:where(:not([class~="HyperMD-codeblock"])) .cm-hmd-frontmatter {
+    font-size: var(--metadata-label-font-size);
+    font-weight: 400;
+    line-height: var(--sk-line);
+    color: var(--sk-link);
+  }
+
+  & .cm-hmd-frontmatter:is(.cm-meta, .cm-atom) {
+    color: var(--text-muted);
+  }
+
+  & .cm-hmd-frontmatter:is(.cm-hr, .cm-def) {
+    color: var(--sk-rose);
+  }
+
+  & .cm-hmd-frontmatter:is([class~="cm-propertyName"], .cm-atom:first-of-type) {
+    color: var(--sk-leaf);
+  }
+}
+
+/* Keep the host's heading, disclosure, Add action and editable field controls.
+   A card in an embedded note, a sidebar or the error editor is independent. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
+  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
+  .metadata-container:not(.mod-error, .markdown-embed *) {
+  --metadata-background: transparent;
+  --metadata-border-width: 0;
+  --metadata-padding: 0;
+  --metadata-property-padding: 0;
+  --metadata-property-background: transparent;
+  --metadata-label-text-color: var(--sk-leaf);
+  --metadata-input-text-color: var(--sk-link);
+  --metadata-input-height: max(var(--sk-line), 24px);
+  --metadata-gap: 0;
+
+  font-size: var(--metadata-label-font-size);
+  font-weight: 400;
   color: var(--text-muted);
-  margin-block-end: var(--p-spacing);
-}
+  line-height: var(--sk-line);
+  padding: 0;
+  margin: 0 0 0.5em;
+  transform: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 
-.metadata-container .metadata-property {
-  gap: 1ch;
-  align-items: baseline;
-}
+  & :is(.metadata-content, .metadata-properties) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 
-.metadata-container .metadata-property-value {
-  min-width: 0;
-  flex-wrap: wrap;
-}
+  & .metadata-properties-heading {
+    margin-block: 0;
+    padding-inline: 0;
+    color: var(--text-muted);
+    font-size: inherit;
+  }
 
-.metadata-container .multi-select-pill {
-  font-size: inherit;
-  color: var(--text-normal);
-  background-color: var(--sk-hover);
-}
+  & .metadata-property {
+    padding-block: 0;
+    align-items: center;
+    gap: 1ch;
+    min-inline-size: 0;
+  }
 
-.markdown-source-view .cm-hmd-frontmatter {
-  font-size: calc(var(--font-text-size) * 0.95);
+  & .metadata-property-key {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 43%;
+    min-width: 0;
+    align-self: center;
+    color: var(--sk-leaf);
+  }
+
+  & .metadata-property-icon {
+    margin-inline-end: 0.5ch;
+  }
+
+  & .metadata-property-key-input {
+    field-sizing: content;
+    flex: 0 1 auto;
+    min-width: 2ch;
+    width: auto;
+    font: inherit;
+    color: var(--sk-leaf);
+    padding-inline: 0;
+  }
+
+  & .metadata-property-key::after {
+    content: ":" / "";
+    color: var(--text-muted);
+  }
+
+  & .metadata-property-value {
+    min-width: 0;
+    padding-inline: 0;
+    margin-inline: 0;
+    flex-wrap: wrap;
+    color: var(--sk-link);
+    overflow-wrap: anywhere;
+  }
+
+  & .metadata-property-value > :is(.metadata-input-longtext, .metadata-link, .multi-select-container, .metadata-input) {
+    padding: 0;
+    font: inherit;
+  }
+
+  & .metadata-property-value > .date-input {
+    padding-inline: 0 16px;
+  }
+
+  & :is(.metadata-property-key, .metadata-property-value, .metadata-input, .multi-select-container, .multi-select-pill, .date-input) {
+    font-size: var(--metadata-label-font-size);
+    line-height: inherit;
+  }
+
+  & .multi-select-pill {
+    color: var(--sk-link);
+    background: var(--tag-background);
+  }
+
+  & .metadata-add-button {
+    margin-block: 0;
+    padding-inline-start: 0;
+    color: var(--text-muted);
+    padding-block: 0;
+    min-height: var(--metadata-input-height);
+  }
+
+  /* The accessible name stays on the original control. */
+  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-properties-title::before,
+  &[data-property-count]:not([data-property-count="0"], .is-collapsed) .metadata-add-button::before {
+    content: "---" / "";
+    font: inherit;
+    color: var(--sk-rose);
+    margin-inline-end: 1ch;
+  }
 }
 
 /* Isolate nested lists from the parent's text decoration. */
@@ -1952,7 +2205,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
       min-inline-size: calc(var(--sk-step) - var(--sk-digit));
       margin-inline-start: calc(var(--sk-digit) - var(--sk-step));
       letter-spacing: -0.06em;
-      padding-inline-end: 0.26ch;
+      padding-inline-end: max(0px, var(--sk-step) - var(--sk-digit) - 1.8ch);
       color: var(--list-marker-color);
     }
   }
@@ -2039,6 +2292,16 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     margin-inline: 0 calc(var(--sk-step) - var(--checkbox-size));
   }
 
+  /* The formatted task token is followed by one literal source space.
+     Keep the checkbox and all continuation lines on their original axes. */
+  &[class~="HyperMD-task-line"] > .task-list-label {
+    margin-inline-end: calc(var(--sk-step) - var(--checkbox-size) - 1ch - var(--sk-tracking));
+  }
+
+  & > :is(.cm-list-1, .cm-list-2, .cm-list-3):not(.cm-formatting, .cm-hmd-list-indent, .cm-inline-code, [contenteditable="false"]) {
+    white-space: pre-wrap;
+  }
+
   & > .task-list-label > .task-list-item-checkbox {
     margin-inline: 0;
   }
@@ -2068,10 +2331,17 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 }
 
 
+/* Hang the separator at a wrap as the rendered paragraph does. Preserve
+   indentation and source whitespace in code, lists and raw Markdown. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content[class~="cm-lineWrapping"]
+  > .cm-line:is(:not([class*="HyperMD-"]), [class~="HyperMD-quote"]) {
+  white-space: pre-wrap;
+}
+
 /* Preserve editable blank lines while removing the second gap. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content {
-  & > [class~="HyperMD-header"]:first-child,
-  & > [class~="HyperMD-empty-line"] + [class~="HyperMD-header"] {
+  & > :is([class~="HyperMD-empty-line"], [class~="HyperMD-frontmatter"]) + [class~="HyperMD-header"],
+  & > [class~="HyperMD-header"]:nth-child(1 of .cm-line) {
     padding-block-start: 0;
   }
 }
@@ -2082,6 +2352,41 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   padding-inline-start: max(42px, clamp(16px, 3.5vw, 48px));
 }
 
+/* A heading followed immediately by a list has no editable blank line. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"]:not([class~="HyperMD-quote"])
+  + [class~="HyperMD-list-line-1"]:not([class~="HyperMD-quote"]) {
+  padding-block-start: calc(var(--p-spacing) + var(--list-spacing));
+}
+
+@media screen {
+  .markdown-reading-view .markdown-preview-sizer > .el-table {
+    overflow-x: auto;
+    margin-inline: var(--sk-table-edge, 0);
+
+    & > table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: var(--sk-handles, 16px);
+
+      & :is(td, th) {
+        min-width: 3.6em;
+        padding: 4px 8px;
+        word-break: normal;
+        white-space: break-spaces;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  .markdown-source-view.is-live-preview .cm-content > .cm-table-widget > .table-wrapper {
+    min-inline-size: 100%;
+
+    & > table.table-editor {
+      min-inline-size: 100%;
+    }
+  }
+}
+
 body.is-mobile {
   --line-height-normal: 1.58;
   --line-height-tight: 1.32;
@@ -2089,16 +2394,59 @@ body.is-mobile {
   --file-margins-x: 18px;
   --file-margins-y: 12px;
   --file-margins: var(--file-margins-y) var(--file-margins-x);
-  --sk-line: calc(var(--font-preferred-size, var(--font-text-size)) * 1.58);
-  --sk-step: max(24px, var(--font-preferred-size, var(--font-text-size)) * 1.5);
-  --font-ui-small: calc(14px * var(--preferred-text-scale, 1));
-  --font-ui-medium: calc(15px * var(--preferred-text-scale, 1));
-  --metadata-label-font-size: calc(var(--font-preferred-size, var(--font-text-size)) * 0.95);
-  --metadata-input-font-size: var(--metadata-label-font-size);
+  --sk-tracking: -0.004em;
+  --sk-table-edge: max(0px, 24px - var(--file-margins-x));
+  --sk-handles: 24px;
+  --font-ui-smaller: calc(11px * var(--preferred-text-scale, 1));
+  --font-ui-small: calc(12px * var(--preferred-text-scale, 1));
+  --font-ui-medium: calc(14px * var(--preferred-text-scale, 1));
+  --font-ui-large: calc(16px * var(--preferred-text-scale, 1));
+  --inline-title-size: var(--sk-heading);
+  --inline-title-line-height: 1.25;
+  --inline-title-margin-bottom: 0.48em;
+  --nav-item-radius: 6px;
+}
+
+body.is-mobile .workspace-leaf-content[data-type="markdown"] .inline-title {
+  letter-spacing: -0.03em;
+  padding-block-start: 0.25em;
+}
+
+body.is-mobile .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
+  :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
+  .metadata-container:not(.mod-error, .markdown-embed *) {
+  --metadata-input-height: max(var(--sk-line), 44px);
+
+  & :is(.metadata-add-button, .metadata-properties-heading, .metadata-property) {
+    min-block-size: var(--metadata-input-height);
+  }
 }
 
 body.is-mobile .nav-files-container {
+  --sk-tree-font: calc(13px * var(--preferred-text-scale, 1));
   --sk-row-height: 34px;
+  --sk-row-pad: 4px;
+  --sk-row-mark: none;
+  --sk-end-space: calc(20px + var(--safe-area-inset-bottom, 0px));
+
+  padding: 6px 14px var(--sk-end-space);
+  scroll-padding-block-end: var(--sk-end-space);
+}
+
+body.is-mobile .nav-files-container .nav-folder-title {
+  font-weight: 500;
+}
+
+body.is-mobile .workspace-drawer :is(.outline-container, .tag-container, .backlink-pane, [data-type="bookmarks"]) .tree-item-self {
+  font-size: calc(13px * var(--preferred-text-scale, 1));
+  min-block-size: 34px;
+  padding-block: 4px;
+  line-height: 1.35;
+}
+
+/* Add real end travel in both the main and separate Files web views. */
+body.is-mobile.is-phone.is-floating-nav .nav-files-container {
+  --sk-end-space: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
 }
 
 body.is-mobile .nav-folder-title > .collapse-icon {
@@ -2155,9 +2503,10 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 
     & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
       order: 1;
-      flex: 0 0 27px;
-      min-width: min-content;
-      margin-inline: 6px -33px;
+      flex: 0 0 36px;
+      min-width: 0;
+      justify-content: flex-start;
+      margin-inline: 4px -40px;
     }
   }
 
@@ -2207,7 +2556,8 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
     & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
     & > .markdown-source-view.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer {
-      padding-inline: 0 calc(var(--sk-gutter) + var(--file-margins-x) - 12px);
+      /* The same reserve holds numbers, or stays empty in Reading. */
+      padding-inline: 28px 0;
     }
 
     & > .markdown-reading-view > .markdown-preview-view,
@@ -2217,11 +2567,8 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-leading-rail:dir(ltr) 
 
     & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters {
       order: -1;
-      margin-inline: 0 1px;
-    }
-
-    & .markdown-source-view.is-live-preview [class~="cm-contentContainer"] > .cm-gutters + .cm-content {
-      margin-inline-end: -28px;
+      justify-content: flex-end;
+      margin-inline: -40px 4px;
     }
   }
 }
@@ -2281,7 +2628,49 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar .cm-gutters > [class~="cm-
   }
 }
 
-body .workspace .nav-files-container .tree-item-self:focus-visible,
+/* Compact rail layout. Inline reader sizing remains authoritative. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
+  --font-text-size: 15px;
+  --p-spacing: var(--sk-size);
+  --p-spacing-empty: var(--sk-size);
+  --heading-spacing: var(--sk-size);
+
+  & .mod-root .markdown-source-view.is-live-preview .cm-content > .cm-line[class~="HyperMD-empty-line"] {
+    line-height: var(--sk-size);
+  }
+
+  &:not([style*="--font-text-size:"]) {
+    --sk-heading: calc(1.12em * 14 / 15);
+  }
+
+  & .mod-root .markdown-reading-view .markdown-preview-sizer > :is(.el-p, .el-ul, .el-ol) :is(p, li, a) {
+    text-wrap: wrap;
+    hanging-punctuation: none;
+  }
+}
+
+/* One root pane and one native rail. Leave the other header layouts alone. */
+body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
+  .workspace-split.mod-root
+  > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
+  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] > .view-content {
+  --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
+
+  & > .markdown-reading-view > .markdown-preview-view,
+  & > .markdown-source-view > .cm-editor > .cm-scroller {
+    padding-block-start: var(--sk-header-space);
+    scroll-padding-block-start: var(--sk-header-space);
+  }
+
+  /* The host writes a negative inline margin for its taller header. */
+  & > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer
+    > .markdown-preview-pusher:has(+ .mod-header) {
+    margin-block-end: 0 !important;
+  }
+}
+
+body .workspace .nav-files-container .tree-item-self:focus-visible::after,
+body .workspace .nav-files-container .tree-item.is-focused > .tree-item-self::after,
 body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visible {
   outline: 2px solid var(--text-normal);
   outline-offset: -2px;
@@ -2301,6 +2690,8 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-guide: var(--text-normal);
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
+    --sk-folder: var(--text-normal);
+    --sk-marker: var(--text-normal);
   }
 }
 
@@ -2314,7 +2705,7 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     opacity: 1;
   }
 
-  .nav-files-container .tree-item-self.is-active {
+  .nav-files-container .tree-item-self.is-active::after {
     outline: 2px solid currentcolor;
   }
 }

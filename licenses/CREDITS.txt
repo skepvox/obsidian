@@ -1,6 +1,6 @@
 skepvox file and folder artwork
 
-The following outlines were extracted from Symbols Nerd Font Mono 3.4.0 (Copyright (c) 2016 Ryan McIntyre) and converted to SVG masks for this theme. The masks scale and invert the font coordinate system, use theme colors, and add a separate outline to folders. Original sources, glyph mapping and license audit
+The following outlines were extracted from Symbols Nerd Font Mono 3.4.0 (Copyright (c) 2016 Ryan McIntyre) and converted to SVG masks for this theme. The masks scale and invert the font coordinate system and use theme colors. Folder icons use the original silhouettes. Original sources, glyph mapping and license audit
 https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0
 https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/glyphnames.json
 https://github.com/ryanoasis/nerd-fonts/blob/v3.4.0/license-audit.md
@@ -15,7 +15,7 @@ U+E6B8, U+E5FF, U+E5FE. CSS, folder, open folder. Nerd Fonts custom symbols (MIT
 https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0/src/glyphs
 U+EAEB. File PDF, Microsoft Codicons by Microsoft Corporation (CC BY 4.0).
 https://github.com/microsoft/vscode-codicons
-U+F001, U+F0F6. Music and file text outline, Font Awesome by Fonticons, Inc. (CC BY 4.0).
+U+F001, U+F0F6, U+F115. Music, file text outline and open folder, Font Awesome by Fonticons, Inc. (CC BY 4.0).
 https://fontawesome.com/
 https://creativecommons.org/licenses/by/4.0/
 

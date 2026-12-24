@@ -1,6 +1,6 @@
 # Screenshot gallery
 
-All examples use Jetty, a note in the fictional Tide Atlas vault. Choose a link to open a full-size PNG. In Live Preview you can compare the same screen with line numbers on and off. Reading shows the rendered note.
+The examples use fictional notes from Tide Atlas. The desktop note views show 1.0.1. The original list comparisons and phone captures show 1.0.0. Choose a link to open a full-size PNG. In Live Preview you can compare the same screen with line numbers on and off. Reading shows the rendered note.
 
 ## Desktop
 
@@ -12,6 +12,8 @@ The desktop views are 2880 × 1920 pixels. The sidebar shows a Markdown note, PD
 | Live Preview with numbers | [Dark](./images/editing-dark.png) | [Light](./images/editing-light.png) |
 | Live Preview without numbers | [Dark](./images/editing-plain-dark.png) | [Light](./images/editing-plain-light.png) |
 | List guides in both views | [Dark](./images/lists.png) | [Light](./images/lists-light.png) |
+
+Look at **Workshop** in the desktop sidebar. The back of the **002 Empty** folder shows through when it is open. Compare the same metadata as [Properties](./images/properties.png) and [YAML](./images/frontmatter.png).
 
 ## iPhone Duo
 

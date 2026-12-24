@@ -37,7 +37,10 @@ export async function lists(page) {
         const a=getComputedStyle(q('.cm-indent'),'::before');
         const b=getComputedStyle(q('li > ul'),'::before');
         const bullet=r('.cm-line .list-bullet');
-        return {ink:getComputedStyle(document.body).getPropertyValue('--sk-guide').trim(),
+        const ctx=document.createElement('canvas').getContext('2d');
+        ctx.fillStyle=b.backgroundColor;
+        ctx.fillRect(0,0,1,1);
+        return {ink:[...ctx.getImageData(0,0,1,1).data].slice(0,3),
           axis:bullet.x+bullet.width/2,live:live.x+parseFloat(a.left)+.5,
           read:read.x+parseFloat(b.left)+.5,mark:live.x+Math.max(size,16)/2,
           start:live.bottom-2,until:child.bottom-1,readingY:read.bottom-2};
@@ -46,7 +49,7 @@ export async function lists(page) {
       const image=await page.screenshot();
       const {PNG}=await import('pngjs');
       const png=PNG.sync.read(image);
-      const expected=data.ink.slice(1).match(/../g).map(x=>parseInt(x,16));
+      const expected=data.ink;
       const painted=y=>[-1,0,1].some(dx=>{
         const i=4*(png.width*Math.floor(y)+Math.floor(data.mark)+dx);
         return expected.every((n,k)=>Math.abs(png.data[i+k]-n)<5);
@@ -89,10 +92,10 @@ export async function bodySizes(page,phoneClasses){
       <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">
         <div class="cm-line" data-check>Paragraph in Live Preview</div>
         <div class="cm-line HyperMD-list-line HyperMD-list-line-1 HyperMD-task-line" data-task="x">
-          <span class="task-list-label"><input type="checkbox" checked></span><span class="cm-list-1" data-check>Check the tide</span>
+          <span class="task-list-label"><input type="checkbox" checked></span><span class="cm-list-1" data-check> Check the tide</span>
         </div>
         <div class="cm-line HyperMD-list-line HyperMD-list-line-2 HyperMD-task-line" data-task="">
-          <span class="task-list-label"><input type="checkbox"></span><span class="cm-list-2" data-check>Check the steps</span>
+          <span class="task-list-label"><input type="checkbox"></span><span class="cm-list-2" data-check> Check the steps</span>
         </div>
       </div></div>`;
   });

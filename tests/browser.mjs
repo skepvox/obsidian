@@ -1,3 +1,4 @@
+import {navigation,documentLayout} from './regressions.mjs';
 import {lists,bodySizes} from './lists.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -72,7 +73,11 @@ async function panes(page){
         const [x,w,end,h]=data[item];
         assert.ok(x>=left&&end<=right+1&&w>120&&h>0,id+' '+item+' '+data[item]);
       }
-      if(rail!=='none')near(data.read[1],data.live[1],id+' editing width');
+      if(rail!=='none'){
+        near(data.read[1],data.live[1],id+' editing width');
+        near(data.read[0],data.live[0],id+' numbered origin');
+        if(rail==='leading')near(data.read[0],left+40,id+' rail reserve');
+      }
       near(data.read[1],data.plain[1],id+' no numbers width');
       near(data.read[0],data.plain[0],id+' start');
       near(data.read[3],rail==='none'?data.plain[3]:data.live[3],id+' wraps');
@@ -101,6 +106,10 @@ async function panes(page){
   return count;
 }
 
+const luminance=rgb=>rgb.map(v=>v/255)
+  .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+  .reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],0);
+
 async function files(page){
   await page.setViewportSize({width:440,height:690});
   const paths=['Jetty.md','Jetty.PDF','Jetty.PDF.md','readme.MD','MyREADME.md','Walk/readme.md','Sounding.xlsx','Contrast.PNG','Route.canvas','Tides.base','Week.csv','Format.css','Plot.py','Data.JSON','File.docx','Slides.pptx','Music.m4a','Footage.mp4','Notes.txt','Measure.js','Unknown.xyz'];
@@ -121,15 +130,27 @@ async function files(page){
           return {x:r.x,y:r.y+parseFloat(style.top),shape:style.maskImage.slice(-90)};
         });
         const nav=document.querySelector('.nav-files-container');
-        return {folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
+        const ctx=document.createElement('canvas').getContext('2d');
+        ctx.fillStyle=getComputedStyle(document.querySelector('.nav-folder-title-content'),'::before').backgroundColor;
+        ctx.fillRect(0,0,1,1);
+        const tint=[...ctx.getImageData(0,0,1,1).data].slice(0,3);
+        return {tint,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
           scroll:nav.scrollWidth-nav.clientWidth};
       },{mode,accent});
       const img=await screen(page);
       assert.deepEqual(px(img,420,15),colors[mode]);
       assert.equal(tree.scroll,0);
       assert.notEqual(tree.folders[0].shape,tree.folders[1].shape);
+      const surface=px(img,2,2),a=luminance(tree.tint),b=luminance(surface);
+      assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=3,'folder contrast '+mode+' '+accent);
+      if(accent==='#8a5cf5')assert.ok(tree.tint[2]>tree.tint[0]&&tree.tint[0]>tree.tint[1],'violet tint');
+      if(accent==='#047857')assert.ok(tree.tint[1]>tree.tint[2]&&tree.tint[2]>tree.tint[0],'teal tint');
       for(const f of tree.folders){
-        assert.deepEqual(px(img,f.x+7,f.y+9),accent.slice(1).match(/../g).map(n=>parseInt(n,16)),mode+' '+accent);
+        assert.deepEqual(px(img,f.x+7,f.y+9),tree.tint,mode+' '+accent);
+        for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+          const color=px(img,f.x+x,f.y+y);
+          assert.ok(color.every((c,i)=>c>=Math.min(surface[i],tree.tint[i])-2&&c<=Math.max(surface[i],tree.tint[i])+2),'second color on folder rim');
+        }
       }
       const masks=tree.files.map(f=>f.shape);
       assert.equal(masks[0],masks[2]);
@@ -163,10 +184,14 @@ for(const engine of [chromium,webkit]){
     await page.setContent(host);
     await page.addStyleTag({content:css});
     const count=await panes(page);
+    await page.setContent(host);
+    await page.addStyleTag({content:css});
+    await documentLayout(page,bodyClasses);
     await lists(page);
     const sizeChecks=await bodySizes(page,bodyClasses);
+    await navigation(page,bodyClasses);
     await files(page);
     assert.deepEqual(requests,[]);
-    console.log(engine.name(),browser.version(),count+' layout frames, 6 list checks, '+sizeChecks+' text size checks, 12 tree paints, no requests');
+    console.log(engine.name(),browser.version(),count+' layout frames, 6 list checks, '+sizeChecks+' text size checks, 12 tree paints, folder transitions, metadata, title and task positions, no requests');
   } finally {await browser.close()}
 }

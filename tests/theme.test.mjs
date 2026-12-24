@@ -26,20 +26,29 @@ test('Build is current and portable',()=>{
   execFileSync(process.execPath,['scripts/build.mjs','--check']);
   assert.ok(Buffer.byteLength(css)<700*1024);
   assert.doesNotMatch(css,/\/Users\/|\/home\/|file:\/\/|\.obsidian\/|\.env\b|@import\b|\.mod-view-mode/i);
-  assert.equal(css.match(/:has\(/g)?.length,1);
+  assert.deepEqual(css.match(/:has\([^)]+\)/g)?.sort(),[
+    ':has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)',
+    ':has(+ .mod-header)',
+    ':has(> .nav-folder-children > *)',
+    ':has(> .nav-folder-children)'
+  ].sort());
   assert.ok(css.includes(":has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)"));
   const overrides=[];
   root.walkDecls(d=>{
     if(d.important)overrides.push(d.prop);
     assert.doesNotMatch(d.prop,/^--(safe-area-inset-.+|native-header-inset|mobile-toolbar-height|accent-[hsl]|color-accent)$/);
   });
-  // Only the two offsets that the editor sets inline on a visible list line.
-  assert.deepEqual(overrides,['text-indent','padding-inline-start']);
+  // Only the two inline list offsets and the native header spacer.
+  assert.deepEqual(overrides,['text-indent','padding-inline-start','margin-block-end']);
 });
 
 test('Four offline webfonts, original paths and all third-party notices travel in the CSS',()=>{
   const sums=object('fonts/checksums.json'),symbols=object('src/symbols.json');
-  assert.equal(sha(read('src/symbols.json')),'4a63a8352430ce3be312944c1a99bbd961cd81ede29df3767d4b3c636ba2102c');
+  assert.equal(sha(read('src/symbols.json')),'0e890a55a4b3f7fdfe511a14b38aa52c31c11b151e8ef894813012bada73e3e3');
+  assert.equal(symbols.empty.code,'f115');
+  assert.equal(sha(symbols.empty.path),'9f27be89247edbb27ec02f6f0dd73a9cdb298bb70c83e3d730afd47521bb46a8');
+  const {empty, ...original}=symbols;
+  assert.equal(sha(JSON.stringify(original,null,2)+'\n'),'4a63a8352430ce3be312944c1a99bbd961cd81ede29df3767d4b3c636ba2102c');
   assert.equal(symbols.sheet.code,'f021b');
   assert.equal(symbols.note.code,'f48a');
   const fonts=[],icons={};
@@ -61,7 +70,7 @@ test('Four offline webfonts, original paths and all third-party notices travel i
   });
   assert.equal(fonts.length,4);
   assert.deepEqual(fonts.sort(),Object.entries(sums).filter(([f])=>f.endsWith('.woff2')).map(([,h])=>h).sort());
-  assert.equal(Object.keys(icons).length,22);
+  assert.equal(Object.keys(icons).length,23);
   for(const [key,g] of Object.entries(symbols))assert.ok(icons[key].includes('d="'+g.path+'"'),key);
   for(const [key,list] of Object.entries(extensions)){
     assert.ok(icons[key],key);
@@ -86,8 +95,8 @@ test('Matching role sets, inverse paper and text, neutral tree contrast',()=>{
   for(const [name,v] of Object.entries(roles)){
     assert.equal(v['color-scheme'],name);
     assert.equal(lum(v['--background-primary'])<lum(v['--text-normal']),name==='dark');
-    for(const fg of ['text-normal','text-muted','text-faint','sk-blue','sk-iris','sk-title','sk-mint','sk-green','sk-sand','sk-rose','sk-gold','sk-red']){
-      for(const bg of ['background-primary','background-secondary','sk-selected','sk-hover','sk-code','sk-raised']){
+    for(const fg of ['text-normal','text-muted','text-faint','sk-blue','sk-iris','sk-title','sk-mint','sk-green','sk-sand','sk-rose','sk-gold','sk-red','sk-section','sk-link','sk-cyan','sk-leaf','sk-wheat','sk-lilac']){
+      for(const bg of ['background-primary','background-secondary','sk-selected','sk-hover','sk-code','sk-raised','sk-tree-hover','sk-tree-current','sk-tree-selected']){
         const n=ratio(v['--'+fg],v['--'+bg]);
         assert.ok(n>=4.5,name+' '+fg+' on '+bg+' '+n.toFixed(2));
       }
