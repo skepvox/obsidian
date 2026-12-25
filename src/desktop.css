@@ -28,6 +28,16 @@ body:not(.is-mobile) {
     justify-content: center;
   }
 
+  & .workspace-tab-header-container > :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+    align-self: center;
+  }
+
+  /* Balance the tab strip's 6px top inset and bottom overlap without
+     moving the native tab outline away from the document. */
+  & .mod-root .workspace-tab-header-container-inner > .workspace-tab-header {
+    padding-block: 0 calc(6px + var(--tab-outline-width, 1px));
+  }
+
   & .workspace-tab-header-new-tab {
     margin-inline: 4px 8px;
   }
@@ -96,7 +106,7 @@ body:not(.is-mobile) {
 
   & .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header:is(.is-active, .has-active-menu) {
     background: var(--sk-wash);
-    border-color: color-mix(in srgb, var(--sk-accent-ink) 18%, transparent);
+    border-color: color-mix(in srgb, var(--sk-signal) 18%, transparent);
     box-shadow: none;
   }
 

@@ -1,5 +1,40 @@
 # Testing skepvox
 
+## 1.0.2
+
+We used isolated copies of Tide Atlas in Obsidian 1.16.2 on macOS and iOS with community plugins and snippets disabled. The test installs kept the previous version label during development. The packaged stylesheet differs from the final device build only in its version comment. Earlier results below apply to their named releases.
+
+### Reading and Live Preview
+
+- In *Heading spacing*, compare the heading on line 27 with the quote immediately below on line 28. The quote starts on the next line and its guide stays within that line. With Properties set to Visible, Source and Hidden, 85 matched positions across both views differed vertically by less than 0.1 CSS px. Headings add no automatic gap. Live Preview preserves typed blanks. Where Obsidian produces the same markup with and without a blank line, Reading cannot recover the difference from CSS.
+- With zero or one blank line after the closing YAML delimiter, both views leave one line before the body. Live Preview keeps additional source lines editable. Check the first value, the checkbox, the next row and the first heading after the fields. Dates, quoted links and multiline YAML can have different representations in a native property field. The two delimiters and field punctuation share a color distinct from the keys in Source.
+- Test bullets, numbered lists and tasks with two spaces, four spaces and tabs. Obsidian accepted the hierarchy in both views. The editor can represent a partial indent with `.cm-indent-spacing`. A desktop pixel check covered 128 branches across seven examples in both views, including loose and wrapped items and nesting seven levels deep. Every branch had a starting mark and a continuous rule. Another 38 paths stayed clear with guides disabled.
+- Compare the [quote continuations](../README.md#quotes) at one, two and three levels. A line without a repeated marker starts under the preceding text. The rounded 1.6 px mark sits at the start of the 1 px guide. The same positioning held for all 60 list marks sampled across both schemes, three list types and both views.
+- The embedded fonts and size declarations match 1.0.1. Heading weights are 700 for H1 and H2, 600 for H3 and H4, and 500 for H5 and H6. Emphasis stays upright. Body text against the primary background measures 10.28:1 in Dark and 7.49:1 in Light. Changing the app accent among three settings left the same 20 color values and the Files selection intact in each scheme.
+
+### Files and navigation
+
+- Select the note, PDF and image named Jetty. Close and reopen Files. The left edge of each nested highlight stays halfway between the nearest guide and the icon. The row keeps its rounded ends during drawer movement and after it settles. Root items keep the highlight without a mark.
+- In the three-level example, the selected row has a mark on each parent guide. Check the center against the file icon, including a folder with just one child. The marks span about 40% of the row height on desktop and mobile. On desktop the tab title, close, new tab and dropdown controls shared the same vertical center.
+- On both phones the existing 16 px preference at an iOS text scale of 11/12 produced 14.67 CSS px body text with a 23.17 px line height. The folded Duo heading stayed at 16.43 px. Both sides of Split View kept a 327 px writing column with line numbers on and off. Chromium and WebKit also check the fallback size, both rail positions and the unfolded layout across 78 layout frames per engine.
+
+### Settings and themes
+
+Compared all 19 available desktop Settings pages and the active skepvox entry in the theme browser with 1.0.1. Each scheme covered 359 rendered settings rows and 201 matching style samples. Font sizes matched across all samples. The inspected controls fit their containers and the panes had no horizontal overflow. The desktop action labels measured 13 px in 32 px buttons.
+
+Chromium and WebKit each exercise 96 phone theme browser cases across six layouts, two schemes, four text scales and two sets of actions. The fixture attaches and removes the stylesheet on the same page. It checks the return to the original layout, the thumbnail, action hierarchy, wrapping, painted color swatch, switches and font size controls.
+
+Stylelint reports 21 warnings and no errors. Sixteen concern scoped `:has()` selectors, three concern inline layout overrides and two flag browser support for text decoration and hanging punctuation.
+
+### Mobile and iPhone Duo
+
+In **Appearance → Themes → Manage**, we stopped using skepvox and uninstalled it on a portrait phone and the folded iPhone Duo. Obsidian returned to the default controls and removed the theme folder without a second prompt. **Install and use** fetched the published 1.0.1 stylesheet. We verified its checksum before loading the local build in each test vault. Both entries showed **By skepvox**.
+
+- In Dark and Light we checked 18 Settings pages and 129 rows per phone. Each scheme covered 507 control and label measurements on the portrait phone and 505 on the folded Duo. No pane overflowed horizontally, no description overlapped its control and no control extended outside its container.
+- The two installed actions previously occupied consecutive rows. They now sit together at about 168 × 44 and 99 × 44 px. The labels stayed at 11 px. The font size stepper keeps its 32 px face and both halves passed hit tests across a 47 × 44 px area on the portrait phone.
+- The native color input had 2 px of horizontal padding on each side inside a 40 px square. After removing that inset, the painted diameters matched within one physical pixel on both phones. The 390 px phone layout was exercised in the browsers only.
+- Review the [full device frames](./SCREENSHOTS.md) on the folded and unfolded Duo and on both sides of Split View. Browser checks cannot assess keyboard clearance during typing, thumb reach or tactile feedback. Recheck the directory download separately after publication.
+
 ## 1.0.1
 
 ### Desktop
@@ -43,7 +78,7 @@ The physical checks used the native interface and an isolated local vault withou
 - On the folded screen, the first row of Files moved from y = 50 to 78 to clear the native vault name. The first row on the right moved from y = 76 to 32. The graph title centered at x = 191 in the space beside the rail. Checked the note path, Properties, line numbers, links and wrapped tags.
 - These checks took place during development. The final 3 px change to the horizontal position of the folder icons on phones with a rail and the change to quote color were checked in the browser fixtures. We did not reconnect the Duo for those changes.
 
-#### iPhone 15 Pro
+#### Mobile
 
 - Used Obsidian 1.16.2 build 436 on iOS 27.3 in portrait (393 × 852) and both landscape orientations (852 × 393). In portrait the path, heading and banner started at x = 40. The banner measured 313 px across. In landscape it measured 654 px with 99 px on each side. Reading and Live Preview gave the same measurements.
 - In all three positions the folder icons lined up with the start of the vault name to within one physical pixel. In landscape the first folder row began at y = 74 below the vault switcher. The selected root note retained a 16 px inset at both ends in light and dark mode.
@@ -90,3 +125,33 @@ The Obsidian Stylelint configuration reports three advisory warnings. The editor
 The automated checks switch editor modes through Obsidian. They do not verify touch gestures, typing, undo, keyboard dismissal, New Tab, folding a list or reaching the final rows of long drawers. Native controls disabled, expanded Live Activities and third-party keyboards remain outside this run.
 
 Other operating systems, assistive technology, older installers, theme interactions with plugins and the system-wide automatic scheme transition have not been certified. Automated contrast checks are limited to the tested pairs. No broad accessibility or comparative reading-speed claim is made.
+
+## Local checks
+
+Use the Node version in [`.nvmrc`](../.nvmrc). From the repository root, install dependencies and run the checks.
+
+```sh
+npm ci --ignore-scripts
+npx --no-install playwright-core install chromium webkit
+npm run check
+```
+
+Edit the [palette](../src/palette.css), [file tree](../src/tree.css), [note styles](../src/notes.css), [Settings and theme browser](../src/settings.css), [desktop controls](../src/desktop.css) or [mobile layout](../src/mobile.css) and run `npm run build` to regenerate `theme.css`. Set `SKEPVOX_CHROMIUM` and `SKEPVOX_WEBKIT` to use existing browser executables. Run `npm run package` to prepare the two release files.
+
+The gallery tests check the order of the [README](../README.md), descriptive alternative text, local links, full device frames, missing images and PNG metadata. Each desktop comparison has a matching close view. The browser tests also open a synthetic nested Workshop tree with empty and populated folders, a long folder name and 240 readings. They check four layouts in each engine for indentation, icon alignment, horizontal overflow and access to the last row.
+
+### Tide Atlas after the move
+
+Tide Atlas contains 473 files, including 446 notes. The desktop checks opened one example from each of the 18 native sections, the Workshop index, the survey hub, a six-node Canvas, three Bases and a PDF. The table of stations showed 12 records. The survey hub resolved 77 links and kept eight deliberately missing destinations. The file tree still distinguishes a closed folder from an open empty one.
+
+In 15 comparisons of Reading view and Live Preview, the largest observed difference at selected text positions was 0.2421875 CSS px. The checks used Jetty, Lists and Measure, including 14, 16 and 20 px text and a narrow window. They measure matched words after layout settles.
+
+The desktop and both wired phone inventories matched across all 473 files and 68 folders, including empty folders. To repeat the check, collect a fresh read-only inventory from each phone over USB and keep both outside this repository. From the repository root run the following command.
+
+```sh
+npm run test:atlas -- "/path/to/Tide Atlas" mobile.json duo.json
+```
+
+Each JSON inventory includes `device` (`mobile` or `duo`), `observed` (an ISO timestamp), `directories` (an array of folder paths) and `files` (a map of paths to lowercase SHA-256 digests of the complete file bytes, including attachments). Use NFC-normalized paths relative to the vault with forward slashes. Skip hidden paths, including settings, trash and local backups.
+
+The comparison reads the current desktop content. It rejects missing or mislabeled inventories and reports missing, extra or changed paths. It does not transfer files. Repeat both phone inventories after changes. The portable tests in `npm run check` exercise this comparison with temporary examples, including a same-length edit and a new file.

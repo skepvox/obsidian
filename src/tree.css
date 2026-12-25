@@ -1,6 +1,5 @@
 .nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
   --sk-file: var(--sk-icon-book);
-  --sk-file-color: var(--sk-title);
 }
 
 /* The title's outer hit area can grow independently of the icon axis. */
@@ -8,6 +7,9 @@
   --sk-tree-font: 13px;
   --nav-item-size: var(--sk-tree-font);
   --sk-tree-step: max(24px, 1.6em);
+  --sk-tree-axis: calc(17.5px - var(--sk-tree-step));
+  --sk-path-width: 0px;
+  --sk-wash-start: calc(7px + var(--sk-tree-shift, 0px));
   --nav-item-background-hover: transparent;
   --nav-item-background-active: transparent;
   --nav-item-background-selected: transparent;
@@ -30,7 +32,19 @@
   min-inline-size: 0;
 }
 
+/* Pass one more indentation step to each child list. The vault root
+   has no visible guide and contributes no step. */
+.nav-files-container .nav-folder:not(.mod-root) {
+  --sk-child-width: calc(var(--sk-path-width) + var(--sk-tree-step));
+}
+
 .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
+  --sk-path-width: var(--sk-child-width);
+
+  /* The icon starts 9px inside the grid cell. Split the space between
+     that edge and the parent guide equally, at any indentation depth. */
+  --sk-wash-start: calc((9px - var(--sk-tree-axis)) / 2);
+
   margin-inline-start: var(--sk-tree-step);
   padding-inline-start: 0;
   border-inline-start: none;
@@ -40,11 +54,34 @@
 .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children::before {
   content: "";
   position: absolute;
-  inset-block: 0 3px;
-  inset-inline-start: calc(17px - var(--sk-tree-step));
-  inline-size: 1px;
-  background: var(--sk-guide);
+  inset-block: 1.5px;
+  inset-inline-start: calc(var(--sk-tree-axis) - var(--sk-tree-step) / 2);
+  inline-size: var(--sk-tree-step);
+  color: var(--sk-guide);
+  background: var(--sk-guide-stroke);
   pointer-events: none;
+}
+
+/* Repeat one tick per ancestor in the selected title's grid row.
+   The last tile is centered on the nearest guide. */
+:where(.nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children)
+  > :is(.nav-file, .nav-folder):where(.is-active, .is-selected, :has(> .tree-item-self.is-active, > .tree-item-self.is-selected))::before {
+  content: "";
+  grid-area: 1 / 1;
+  place-self: center start;
+  margin-inline-start: calc(var(--sk-tree-axis) + var(--sk-tree-step) / 2 - var(--sk-path-width));
+  inline-size: var(--sk-path-width);
+  block-size: min(1.05rem, var(--sk-row-height) * 0.4);
+
+  /* Each repeated mark needs its own rounded ends. */
+  color: var(--sk-signal);
+  background-image: var(--sk-tick-cap), var(--sk-tick-cap), var(--sk-tick-bar);
+  background-size: var(--sk-tree-step) var(--sk-tick-width),
+    var(--sk-tree-step) var(--sk-tick-width), var(--sk-tree-step) calc(100% - var(--sk-tick-width));
+  background-position: left top, left bottom, left center;
+  background-repeat: round no-repeat;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .nav-files-container > div > div:not(.tree-item),
@@ -53,6 +90,8 @@
 }
 
 .nav-files-container :is(.nav-file-title, .nav-folder-title) {
+  grid-area: 1 / 1;
+  color: var(--text-muted);
   position: relative;
   justify-self: end;
   inline-size: calc(100% - 18px);
@@ -62,7 +101,6 @@
   margin-block: 0;
   font-size: var(--sk-tree-font);
   line-height: var(--line-height-tight);
-  container-type: inline-size;
   isolation: isolate;
   box-sizing: content-box;
   padding-inline-end: 8px;
@@ -79,19 +117,21 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 }
 
 .nav-files-container .nav-folder-title {
-  color: var(--text-muted);
   font-weight: 600;
 }
 
-/* Obsidian extends the hit box into the gutter using cached inline
-   offsets. Paint relative to the fixed content width of this row.
-   14px restores both 8px insets and borders, leaving 2px at each end. */
+/* In the iOS drawer, container units can resolve against the entire
+   screen when Files reopens. Size the wash from the title's content
+   box instead. The negative margins cancel its flex footprint, keeping
+   the icon and Obsidian's extended tap target in their original places. */
 .nav-files-container :is(.nav-file-title, .nav-folder-title)::after {
   content: "";
-  position: absolute;
-  inset-block: -1px;
-  inset-inline-end: 1px;
-  inline-size: calc(100cqi + 14px + var(--sk-tree-shift, 0px));
+  order: -1;
+  flex: none;
+  align-self: stretch;
+  inline-size: calc(100% + var(--sk-wash-start) + 7px);
+  margin-inline: calc(-1 * var(--sk-wash-start)) calc(-100% - 7px);
+  margin-block: calc(-1px - var(--sk-row-pad));
   border-radius: var(--nav-item-radius);
   background-color: var(--sk-row-fill, transparent);
   z-index: -1;
@@ -180,14 +220,13 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
     top: calc(0.5lh - 8px);
     width: 16px;
     height: 16px;
-    background-color: var(--sk-folder);
+    background-color: currentcolor;
     mask: var(--sk-shape, var(--sk-icon-closedfill)) center / contain no-repeat;
     pointer-events: none;
   }
 
   .nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
     mask-image: var(--sk-file, var(--sk-icon-blank));
-    background-color: var(--sk-file-color, var(--text-muted));
   }
 }
 
@@ -195,7 +234,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 @supports (mask-image: linear-gradient(#000, #000)) {
   @media (forced-colors: none) {
     .workspace-leaf-content[data-type="bookmarks"] .tree-item[data-path*="."] > .bookmark > .tree-item-icon > svg.lucide-file {
-      background-color: var(--sk-file-color, transparent);
+      background-color: var(--sk-bookmark-ink, transparent);
       mask: var(--sk-file, none) center / contain no-repeat;
     }
   }

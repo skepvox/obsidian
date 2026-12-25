@@ -17,6 +17,7 @@
   .workspace-tabs, .workspace-leaf-content {position:relative}
   .markdown-preview-view, .cm-scroller, .seamless-scroller {padding:var(--file-margins)}
   .markdown-preview-sizer, .cm-sizer {max-width:var(--file-line-width);margin:auto}
+  .metadata-input-checkbox {margin:4px 8px}
   .cm-contentContainer, .cm-gutters {display:flex}
   .cm-content {flex:1 1 auto;min-width:0}
   .cm-lineNumbers {font-size:11px}
@@ -43,8 +44,11 @@
   .workspace-ribbon {width:var(--ribbon-width);border-right:1px solid gray}
   .workspace-ribbon, .workspace-tab-header-container, .workspace-tab-header-container-inner,
   .sidebar-toggle-button, .clickable-icon, .nav-buttons-container, .nav-header {display:flex}
-  .mod-root .workspace-tab-header-container-inner {padding-top:5px}
-  .mod-root .workspace-tab-header {border-radius:10px 10px 0 0}
+  .workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .workspace-tab-header, .workspace-tab-header-inner {display:flex}
+  .mod-root .workspace-tab-header-container {border-bottom:1px solid transparent}
+  .mod-root .workspace-tab-header-container-inner {margin:5px 0 -1px;padding-top:1px}
+  .mod-root .workspace-tab-header {border-radius:10px 10px 0 0;padding:1px 4px 4px}
+  .workspace-tab-header-inner {align-items:center}
   .svg-icon {width:var(--icon-size,16px);height:var(--icon-size,16px)}
 </style>
 <body class="theme-dark" style="--font-text-size:16px">

@@ -17,11 +17,15 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --text-muted: var(--text-normal);
     --text-faint: var(--text-normal);
     --sk-guide: var(--text-normal);
+    --sk-quote-rule: var(--text-normal);
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
-    --sk-folder: var(--text-normal);
-    --sk-accent-ink: var(--text-normal);
+    --sk-signal: var(--text-normal);
+    --sk-emphasis: var(--sk-title);
     --sk-marker: var(--text-normal);
+    --sk-property-key: var(--text-normal);
+    --sk-property-value: var(--text-normal);
+    --sk-property-punctuation: var(--text-normal);
   }
 }
 
@@ -38,6 +42,11 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
   .nav-files-container .tree-item-self.is-active::after {
     outline: 2px solid currentcolor;
   }
+
+  .markdown-rendered :is(em, i),
+  .markdown-source-view.mod-cm6 .cm-em {
+    text-decoration: underline;
+  }
 }
 
 @media print {
@@ -52,15 +61,18 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-title: #12121a;
     --sk-code: #f3f3f4;
     --sk-rule: #bebec8;
-    --sk-blue: #204a76;
-    --sk-iris: #513469;
-    --sk-mint: #25584a;
-    --sk-rose: #702449;
-    --sk-sand: #764515;
-    --sk-green: #154425;
     --text-highlight-bg: #f7e6aa;
     --link-color: #143458;
-    --sk-accent-ink: #12121a;
+    --sk-signal: #12121a;
+    --sk-emphasis: #503f21;
+    --sk-link: #143458;
+    --sk-quote-rule: #555;
+    --sk-marker: #222;
+    --sk-property-key: #222;
+    --sk-property-value: #222;
+    --sk-property-punctuation: #222;
+    --text-success: #154425;
+    --text-error: #702449;
     --tag-background: #eee;
     --text-faint: #444;
   }

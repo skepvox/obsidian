@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.0.2 · 25 December 2026
+
+- Use the skepvox website's Light and Dark palettes throughout the theme. Keep text, tags, controls and selections independent of the Obsidian accent.
+- Preserve the 1.0.1 fonts and sizes. Use weight to distinguish headings and upright emphasis for italics.
+- Use the same family of ink colors for file and folder icons. Keep the selection inset when reopening Files on mobile. Follow the selected row across every open parent folder with rounded 1.6 px marks centered on 1 px guides.
+- Anchor each quote and list mark at the top of its guide. Align wrapped quotes and restore guides for partially indented bullets, numbers and tasks.
+- Remove automatic gaps around headings. Keep typed blank lines in Live Preview and match Reading where Obsidian preserves the spacing. Align property values and the first line after frontmatter. Give keys and punctuation distinct colors.
+- Align the desktop tab controls. Keep Manage beside the theme picker when space allows. Distinguish Stop using this theme from Uninstall and restore the round color swatch on iOS.
+- Show 70 full-width examples in the README, starting with iPhone Duo, then Mobile and Desktop. Compare complete phone screens, the expanded file tree and matching views of the same note.
+
 ## 1.0.1 · 24 December 2026
 
 - Keep headings, paragraphs, images, tasks and tables aligned when switching between Reading and Live Preview. Give the first word of a task the same inset as its wrapped lines.

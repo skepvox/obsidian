@@ -8,9 +8,9 @@ Run `npm run package` to copy only `manifest.json` and `theme.css` to the versio
 
 ## Before publication
 
-1. Complete the device checks. Rebuild and repeat affected checks and screenshots after any CSS change. Update the coverage notes and remove candidate language only after verification.
+1. Complete the device checks, including the [Tide Atlas file comparison](./TESTING.md#tide-atlas-after-the-move). Rebuild and repeat affected checks and screenshots after any CSS change. Update the coverage notes and remove candidate language only after verification.
 2. Review the complete file list, third-party notices, root license, README links, change log and manifest. Keep test vaults, device identifiers, raw captures and private data out of the repository.
-3. Use the 512 × 288 root `screenshot.png` for the store preview. Review every exported image at its final size. Retain complete split-screen frames for the README. The [optional gallery](https://docs.obsidian.md/community-directory/manage-entry) takes up to five desktop images at 1200 × 800 and five mobile images at 900 × 1600, each up to 5 MB in PNG, JPEG or WebP. Fit the wide phone view intact and use a detail from that same capture where helpful. Avoid stretching either app.
+3. Use the 512 × 288 root `screenshot.png` for the store preview. Review every exported image at its final size. Follow the [capture order](./SCREENSHOTS.md). Embed each phone frame intact, including both halves and the divider in Split View. Add the full desktop window before the individual panes and comparisons. The [optional gallery](https://docs.obsidian.md/community-directory/manage-entry) takes up to five desktop images at 1200 × 800 and five mobile images at 900 × 1600, each up to 5 MB in PNG, JPEG or WebP. Fit each phone frame intact. Keep all detail crops on desktop. Check the README at phone width without zooming and replace provisional images before publication.
 4. Recheck the theme name and rights, including existing uses of the name. Review [developer policies](https://docs.obsidian.md/community-directory/developer-policies). Obtain the maintainer's approval for the exact public files, captures and listing copy.
 
 ## GitHub and Community

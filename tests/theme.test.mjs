@@ -20,31 +20,64 @@ test('Manifest, compatibility map and npm version agree',()=>{
   for(const v of [m.version,m.minAppVersion]) assert.match(v,/^\d+\.\d+\.\d+$/);
   assert.equal(object('versions.json')[m.version],m.minAppVersion);
   for(const file of ['package.json','package-lock.json'])assert.equal(object(file).version,m.version);
+  assert.equal(object('package-lock.json').packages[''].version,m.version);
+  assert.ok(css.startsWith('/* skepvox '+m.version+' |'));
 });
 
 test('Build is current and portable',()=>{
   execFileSync(process.execPath,['scripts/build.mjs','--check']);
   assert.ok(Buffer.byteLength(css)<700*1024);
   assert.doesNotMatch(css,/\/Users\/|\/home\/|file:\/\/|\.obsidian\/|\.env\b|@import\b|\.mod-view-mode/i);
-  assert.deepEqual(css.match(/:has\([^)]+\)/g)?.sort(),[
-    ':has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)',
+  // Include the complete selector when :has contains :is, :not or :nth-child.
+  const child='[class~="HyperMD-list-line"]:not([class~="HyperMD-list-line-nobullet"], [class~="HyperMD-quote"]) > .cm-hmd-list-indent > :is(.cm-indent, .cm-indent-spacing)';
+  const relations=css.match(/:has\((?:[^()]|\([^()]*\))*\)/g)??[];
+  assert.equal(relations.length,css.match(/:has\(/g)?.length);
+  assert.deepEqual(relations.map(s=>s.replace(/\s+/g,' ')).sort(),[
+    `:has( + ${child}, + [class~="HyperMD-empty-line"] + ${child} )`,
+    ':has(> [contenteditable="false"]:empty:first-child + .cm-line:not([class~="HyperMD-frontmatter"], [class~="HyperMD-empty-line"]))',
+    ':has(+ .cm-line:not([class~="HyperMD-frontmatter"], [class~="HyperMD-empty-line"]))',
+    ':has(+ :is(.el-ul, .el-ol) > .contains-task-list)',
+    ':has(> li > :is(ul, ol))',
+    ':has(+ [class~="cm-contentContainer"] > .cm-content > [class~="HyperMD-empty-line"]:nth-child(1 of .cm-line))',
     ':has(+ .mod-header)',
     ':has(> .view-content > .markdown-source-view.is-readable-line-width)',
     ':has(+ a.tag)',
     ':has(+ .cm-hashtag-begin)',
     ':has(> a.tag + a.tag)',
+    ':has(> li:only-child)',
     ':has(> .cm-hashtag-end + .cm-hashtag-begin)',
     ':has(> .nav-folder-children > *)',
+    ':has(> .tree-item-self.is-active, > .tree-item-self.is-selected)',
     ':has(> .nav-folder-children)'
   ].sort());
-  assert.ok(css.includes(":has(+ .cm-line > .cm-hmd-list-indent > .cm-indent)"));
   const overrides=[];
   root.walkDecls(d=>{
     if(d.important)overrides.push(d.prop);
-    assert.doesNotMatch(d.prop,/^--(safe-area-inset-.+|native-header-inset|mobile-toolbar-height|accent-[hsl]|color-accent)$/);
+    assert.doesNotMatch(d.prop,/^--(safe-area-inset-.+|native-header-inset|mobile-toolbar-height|accent-[hsl])$/);
   });
+  // Native controls use fixed aliases. Never read the user's chosen hue.
+  assert.doesNotMatch(css,/var\(--(?:color-accent|interactive-accent-hsl|accent-[hsl]|sk-accent)\b/);
+  assert.doesNotMatch(css,/--sk-file-color|font-style:\s*(italic|oblique)/);
   // Only the two inline list offsets and the native header spacer.
   assert.deepEqual(overrides,['text-indent','padding-inline-start','margin-block-end']);
+});
+
+test('The 1.0.1 type scale stays intact in notes, Files and Settings',()=>{
+  const values=prop=>{
+    const out=[];
+    root.walkDecls(prop,d=>out.push(d.value));
+    return out;
+  };
+  assert.deepEqual(values('--sk-heading'),['1.12em','calc(1.12em * 14 / 15)']);
+  for(let level=1;level<=6;level++)assert.deepEqual(values('--h'+level+'-size'),['var(--sk-heading)']);
+  assert.deepEqual(values('--inline-title-size'),['1.72em','var(--sk-heading)']);
+  assert.deepEqual(values('--font-text-size'),['14px','15px']);
+  assert.deepEqual(values('--sk-tree-font'),['13px','calc(13px * var(--preferred-text-scale, 1))']);
+  assert.deepEqual(values('--metadata-label-font-size'),['calc(var(--sk-size) * 0.95)']);
+  assert.deepEqual(values('--metadata-input-font-size'),['var(--metadata-label-font-size)']);
+  postcss.parse(read('src/settings.css')).walkDecls(d=>{
+    assert.doesNotMatch(d.prop,/^(?:font|font-size|--font-ui-.*|--.*-font-size|--h[1-6]-size)$/);
+  });
 });
 
 test('Four offline webfonts, original paths and all third-party notices travel in the CSS',()=>{
@@ -100,17 +133,24 @@ test('Matching role sets, inverse paper and text, neutral tree contrast',()=>{
   for(const [name,v] of Object.entries(roles)){
     assert.equal(v['color-scheme'],name);
     assert.equal(lum(v['--background-primary'])<lum(v['--text-normal']),name==='dark');
-    for(const fg of ['text-normal','text-muted','text-faint','sk-blue','sk-iris','sk-title','sk-mint','sk-green','sk-sand','sk-rose','sk-gold','sk-red','sk-section','sk-link','sk-cyan','sk-leaf','sk-wheat','sk-lilac']){
-      for(const bg of ['background-primary','background-secondary','sk-selected','sk-hover','sk-code','sk-raised','sk-tree-hover','sk-tree-current','sk-tree-selected']){
+    const properties=['key','punctuation','value'].map(role=>v['--sk-property-'+role]);
+    assert.equal(new Set(properties).size,3);
+    for(const c of properties)assert.ok(ratio(c,v['--background-primary'])>=4.5,name+' frontmatter');
+    for(const fg of ['text-normal','text-muted','text-faint','sk-title','sk-signal','sk-marker','sk-emphasis','sk-link','sk-link-hover','text-success','text-error','text-warning']){
+      for(const bg of ['background-primary','background-secondary','sk-selected','sk-hover','sk-code','sk-raised','sk-tree-hover','sk-tree-current','sk-tree-selected','sk-wash','sk-wash-hover']){
         const n=ratio(v['--'+fg],v['--'+bg]);
         assert.ok(n>=4.5,name+' '+fg+' on '+bg+' '+n.toFixed(2));
       }
     }
     assert.ok(ratio(v['--text-normal'],v['--text-highlight-bg'])>=4.5);
+    assert.ok(ratio(v['--sk-title'],v['--sk-match'])>=4.5);
+    assert.ok(ratio(v['--text-normal'],v['--background-primary'])>=7);
+    assert.ok(ratio(v['--sk-quote-rule'],v['--background-primary'])>=3);
+    assert.ok(ratio(v['--sk-signal'],v['--sk-guide'])>=3);
   }
 });
 test('Only color roles vary by scheme. Print has independent ink and paper',()=>{
-  for(const sheet of ['tree','shell','notes','mobile','access']){
+  for(const sheet of ['tree','shell','notes','mobile','settings','access']){
     const text=read('src/'+sheet+'.css').replaceAll(':is(.theme-dark, .theme-light)','');
     assert.doesNotMatch(text,/\.theme-(dark|light)\b/);
   }

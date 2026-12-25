@@ -1,6 +1,6 @@
 {
   "name": "skepvox-obsidian",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "license": "MIT",
   "description": "An offline reading theme for Obsidian.",
@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "lint": "stylelint theme.css",
     "test": "node --test tests/*.test.mjs",
+    "test:atlas": "node scripts/check-atlas.mjs",
     "test:browser": "node tests/browser.mjs",
     "check": "npm run build && npm run lint && npm test && npm run test:browser",
     "package": "node scripts/package.mjs"

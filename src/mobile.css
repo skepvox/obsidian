@@ -367,8 +367,6 @@ body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm
 body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
   --font-text-size: 15px;
   --p-spacing: var(--sk-size);
-  --p-spacing-empty: var(--sk-size);
-  --heading-spacing: var(--sk-size);
 
   & .mod-root .markdown-source-view.is-live-preview .cm-content > .cm-line[class~="HyperMD-empty-line"] {
     line-height: var(--sk-size);

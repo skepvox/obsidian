@@ -25,39 +25,62 @@ export async function lists(page) {
         <li>North ledge<br>and the eastern steps<ul><li>First child<br>second line<br>third line</li></ul></li>
       </ul></div></div></div>`;
   });
+  let checks=0;
   for(const size of [14,16,20]){
     for(const scheme of ['dark','light']){
-      const data=await page.evaluate(async ({scheme,size})=>{
-        document.body.className='theme-'+scheme;
-        document.body.style.setProperty('--font-text-size',size+'px');
-        await document.fonts.ready;
-        const q=s=>document.querySelector(s);
-        const r=s=>q(s).getBoundingClientRect();
-        const live=r('.cm-line'),child=r('.HyperMD-list-line-2'),read=r('.el-ul li');
-        const a=getComputedStyle(q('.cm-indent'),'::before');
-        const b=getComputedStyle(q('li > ul'),'::before');
-        const bullet=r('.cm-line .list-bullet');
-        const ctx=document.createElement('canvas').getContext('2d');
-        ctx.fillStyle=b.backgroundColor;
-        ctx.fillRect(0,0,1,1);
-        return {ink:[...ctx.getImageData(0,0,1,1).data].slice(0,3),
-          axis:bullet.x+bullet.width/2,live:live.x+parseFloat(a.left)+.5,
-          read:read.x+parseFloat(b.left)+.5,mark:live.x+Math.max(size,16)/2,
-          start:live.bottom-2,until:child.bottom-1,readingY:read.bottom-2};
-      },{size,scheme});
-      for(const k of ['axis','read','live'])assert.ok(Math.abs(data[k]-data.mark)<.51,k+' guide misses marker');
-      const image=await page.screenshot();
-      const {PNG}=await import('pngjs');
-      const png=PNG.sync.read(image);
-      const expected=data.ink;
-      const painted=y=>[-1,0,1].some(dx=>{
-        const i=4*(png.width*Math.floor(y)+Math.floor(data.mark)+dx);
-        return expected.every((n,k)=>Math.abs(png.data[i+k]-n)<5);
-      });
-      for(let y=Math.ceil(data.start);y<data.until;y++)assert.ok(painted(y),'Missing editor guide at '+y);
-      assert.ok(painted(data.readingY),'Reading guide ends early');
+      for(const indent of ['full','partial','loose','off','continuation']){
+        const data=await page.evaluate(async ({scheme,size,indent})=>{
+          document.body.className='theme-'+scheme;
+          document.body.style.setProperty('--font-text-size',size+'px');
+          const childRow=document.querySelector('.HyperMD-list-line-2');
+          childRow.classList.toggle('HyperMD-list-line-nobullet',indent==='continuation');
+          const token=childRow.querySelector('.cm-hmd-list-indent');
+          token.innerHTML=indent==='off'?'  ':indent==='full'?'<span class="cm-indent">    </span>':'<span class="cm-indent-spacing">  </span>';
+          document.querySelector('.HyperMD-empty-line')?.remove();
+          if(indent==='loose')childRow.insertAdjacentHTML('beforebegin','<div class="cm-line HyperMD-empty-line"><br></div>');
+          await document.fonts.ready;
+          const q=s=>document.querySelector(s);
+          const r=s=>q(s).getBoundingClientRect();
+          const live=r('.cm-line'),child=r('.HyperMD-list-line-2'),read=r('.el-ul li');
+          const a=token.firstElementChild&&getComputedStyle(token.firstElementChild,'::before');
+          const bridge=getComputedStyle(q('.cm-formatting-list'),'::after');
+          const b=getComputedStyle(q('li > ul'),'::before');
+          const bullet=r('.cm-line .list-bullet');
+          const ctx=document.createElement('canvas').getContext('2d');
+          const paint=role=>{
+            ctx.fillStyle=getComputedStyle(document.body).getPropertyValue(role);
+            ctx.fillRect(0,0,1,1);
+            return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
+          };
+          return {ink:paint('--indentation-guide-color'),tick:paint('--sk-marker'),readStart:read.y+parseFloat(b.top),
+            axis:bullet.x+bullet.width/2,live:live.x+parseFloat(a?.left)+parseFloat(a?.backgroundSize)/2,
+            read:read.x+parseFloat(b.left)+parseFloat(b.width)/2,mark:live.x+Math.max(size,16)/2,
+            bridge:bridge.content,start:live.y+parseFloat(b.top)+1,until:child.bottom-1,readingY:read.bottom-2};
+        },{size,scheme,indent});
+        checks++;
+        const enabled=!['off','continuation'].includes(indent);
+        assert.equal(data.bridge==='""',enabled,'Parent guide '+indent);
+        for(const k of enabled?['axis','read','live']:['axis','read'])assert.ok(Math.abs(data[k]-data.mark)<.51,k+' guide misses marker');
+        const image=await page.screenshot();
+        const {PNG}=await import('pngjs');
+        const png=PNG.sync.read(image);
+        const painted=(y,expected)=>[-1,0,1].some(dx=>{
+          const i=4*(png.width*Math.floor(y)+Math.floor(data.mark)+dx);
+          // The last tick pixel blends into the hairline at fractional sizes.
+          return data.ink.every((n,k)=>{
+            const v=png.data[i+k];
+            if(expected)return Math.abs(v-expected[k])<5;
+            return v>=Math.min(n,data.tick[k])-4 && v<=Math.max(n,data.tick[k])+4;
+          });
+        });
+        for(let y=Math.ceil(data.start);y<data.until;y++)assert.equal(painted(y),enabled,indent+' editor guide at '+y);
+        assert.equal(painted(data.start+2,data.tick),enabled,'Editor tick at branch start');
+        assert.ok(painted(data.readStart+3,data.tick),'Reading tick at branch start');
+        assert.ok(painted(data.readingY,data.ink),'Reading guide ends early');
+      }
     }
   }
+  return checks;
 }
 
 // Compare the rendered labels with a paragraph. An absolute font size on

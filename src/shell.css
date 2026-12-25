@@ -17,7 +17,7 @@ body:is(.theme-dark, .theme-light) {
   --input-shadow-hover: 0 0 0 1px var(--sk-guide);
   --divider-width: 1px;
   --divider-color: var(--sk-rule);
-  --divider-color-hover: var(--sk-blue);
+  --divider-color-hover: var(--sk-signal);
   --tab-background-active: var(--background-primary);
   --tab-text-color: var(--text-muted);
   --tab-text-color-active: var(--text-normal);
@@ -39,7 +39,7 @@ body:is(.theme-dark, .theme-light) {
   --nav-item-color-hover: var(--text-normal);
   --nav-item-color-active: var(--text-normal);
   --nav-item-color-selected: var(--text-normal);
-  --nav-item-color-highlighted: var(--sk-blue);
+  --nav-item-color-highlighted: var(--sk-signal);
   --nav-item-background-hover: var(--sk-hover);
   --nav-item-background-active: var(--sk-selected);
   --nav-item-background-selected: var(--sk-selected);
@@ -50,9 +50,9 @@ body:is(.theme-dark, .theme-light) {
   --nav-indentation-guide-color: var(--sk-guide);
   --icon-opacity: 0.9;
   --graph-line: var(--sk-guide);
-  --graph-node: var(--sk-accent-ink);
-  --graph-node-tag: var(--sk-mint);
-  --graph-node-attachment: var(--sk-sand);
+  --graph-node: var(--sk-link);
+  --graph-node-tag: var(--text-success);
+  --graph-node-attachment: var(--sk-emphasis);
   --graph-node-focused: var(--sk-action);
   --graph-node-unresolved: var(--text-muted);
   --graph-text: var(--text-normal);
@@ -188,7 +188,7 @@ body:not(.is-mobile) .workspace-ribbon::before {
   & .search-result-file-matched-text {
     color: var(--sk-title);
     font-weight: 600;
-    background-color: color-mix(in srgb, var(--sk-accent-ink) 26%, var(--background-secondary));
+    background-color: var(--sk-match);
     border-radius: var(--tag-radius);
   }
 }
@@ -213,10 +213,6 @@ body .menu-item.selected {
 .workspace .workspace-leaf.mod-active .view-header-title,
 .modal.mod-settings .modal-title {
   color: var(--inline-title-color);
-}
-
-.modal.mod-settings :is(.setting-group-heading, .vertical-tab-header-group-title, .setting-item-heading .setting-item-name) {
-  color: var(--sk-wheat);
 }
 
 .workspace :is(.outline-container, .backlink-pane, .tag-container, .search-result-container) .tree-item-inner {

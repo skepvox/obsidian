@@ -21,6 +21,7 @@ export async function documentLayout(page,classes) {
       </div></div>`;
     q('.markdown-preview-sizer').insertAdjacentHTML('afterbegin','<div class="markdown-preview-pusher" style="margin-bottom:-32px"></div><div class="mod-header">'+head+'</div>');
     q('.cm-sizer').insertAdjacentHTML('afterbegin',head);
+    for(const el of document.querySelectorAll('.markdown-preview-view,.markdown-source-view'))el.classList.add('show-properties');
     q('.cm-content').innerHTML='<div contenteditable="false"></div><div class="cm-line HyperMD-header">First heading</div><div class="cm-line HyperMD-frontmatter"><span class="cm-atom cm-hmd-frontmatter">title</span></div>';
     q('.cm-gutterElement').textContent='12345';
     document.head.insertAdjacentHTML('beforeend','<style>.cm-line.HyperMD-header{padding-top:var(--p-spacing)}.inline-title{font-size:var(--inline-title-size)}.metadata-container{transform:translateX(-4px)}.metadata-content{padding:12px;background:red;transform:translateX(-12px)}.metadata-property{min-height:44px}.markdown-preview-pusher{height:0.01px}.cm-line{position:relative}</style>');
@@ -289,18 +290,20 @@ async function navigationEdges(page,classes) {
     const result=await page.evaluate(({rail,classes})=>{
       document.body.className='theme-dark is-sidebar-web-view '+classes+' '+rail;
       const q=s=>document.querySelector(s);
-      const box=q('.nav-files-container').getBoundingClientRect(),row=q('.nav-file-title');
-      const fill=getComputedStyle(row,'::after');
-      const right=row.getBoundingClientRect().right-parseFloat(getComputedStyle(row).borderRightWidth)-parseFloat(fill.right);
+      const box=q('.nav-files-container').getBoundingClientRect(),row=q('.nav-file-title').getBoundingClientRect();
       return {
         axis:q('.nav-folder-title-content').getBoundingClientRect().left-box.left,
-        edges:[right-parseFloat(fill.width)-box.left,box.right-right],
+        left:box.left,right:box.right,mid:row.y+row.height/2,
+        wash:getComputedStyle(document.body).getPropertyValue('--sk-tree-current').trim(),
         insets:Array.from(document.querySelectorAll('.workspace-drawer-inner'),n=>parseFloat(getComputedStyle(n).paddingTop))
       };
     },{rail,classes});
     const label=width+' '+rail;
     near(result.axis,axis,label+' folder axis');
-    for(const edge of result.edges)near(edge,16,label+' root selection');
+    const img=PNG.sync.read(await page.screenshot());
+    const ink=[...Buffer.from(result.wash.slice(1),'hex')];
+    for(const x of [result.left+15,result.right-16])assert.ok(delta(pixel(img,x,result.mid),ink)>6,label+' clear root margin');
+    for(const x of [result.left+16,result.right-17])assert.ok(delta(pixel(img,x,result.mid),ink)<=1,label+' root selection');
     assert.deepEqual(result.insets,insets,label+' drawer clearance');
   }
 }
@@ -309,16 +312,16 @@ export async function quoteAccents(page,classes){
   await page.evaluate(()=>{
     document.body.removeAttribute('style');
     document.querySelector('.view-content').innerHTML=`
-      <div class="markdown-reading-view markdown-rendered">
+      <div class="markdown-reading-view"><div class="markdown-rendered">
         <blockquote>Channel<blockquote>Shallows</blockquote></blockquote>
         <div class="callout" style="--callout-color:24,140,172">Field note</div>
-      </div>
-      <div class="markdown-source-view mod-cm6 is-live-preview">
+      </div></div>
+      <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">
         <div class="cm-line HyperMD-quote">Channel</div>
         <div class="cm-line HyperMD-quote"><span class="cm-blockquote-border"></span>Shallows</div>
-      </div>
+      </div></div>
       <div class="markdown-source-view mod-cm6"><span class="cm-blockquote-border"></span></div>
-      <span id="accent" style="color:var(--sk-accent-ink)"></span>`;
+      <span id="accent" style="color:var(--sk-quote-rule)"></span>`;
   });
   const layouts=[
     [1440,960,''],[393,852,'phone'],[852,393,'phone'],[466,678,'trailing'],
@@ -337,14 +340,18 @@ export async function quoteAccents(page,classes){
         return accents.map(accent=>{
           document.body.style.setProperty('--color-accent',accent);
           const ink=getComputedStyle(document.querySelector('#accent')).color;
-          const quotes=[...document.querySelectorAll('blockquote,.HyperMD-quote,.cm-blockquote-border')];
+          const quotes=[...document.querySelectorAll('blockquote blockquote,.cm-blockquote-border')];
+          const guides=[...document.querySelectorAll('.markdown-rendered > blockquote,.HyperMD-quote')];
           return {ink,lines:quotes.map(el=>edge(el,el.matches('blockquote')?null:'::before')),
+            guides:guides.map(el=>getComputedStyle(el,'::before').backgroundImage),
             callout:edge(document.querySelector('.callout'))};
         });
       },{layout,mode,classes,accents});
-      assert.equal(new Set(samples.map(s=>s.ink)).size,accents.length,label+' accent changes');
-      for(const {ink,lines,callout} of samples){
-        assert.deepEqual(lines,Array(6).fill('1px solid '+ink),label+' quote rules');
+      assert.equal(new Set(samples.map(s=>s.ink)).size,1,label+' stable quote ink');
+      for(const {ink,lines,guides,callout} of samples){
+        assert.deepEqual(lines,Array(3).fill('1px solid '+ink),label+' nested quote rules');
+        assert.equal(guides.length,3);
+        assert.ok(guides.every(image=>image.includes(ink)),label+' outer quote rules');
         assert.equal(callout,'2px solid rgb(24, 140, 172)',label+' independent callout');
       }
     }
@@ -375,13 +382,21 @@ export async function desktopControls(page){
     document.querySelector('.workspace').insertAdjacentHTML('beforeend',`
       <div class="workspace-split mod-root"><div class="workspace-tabs">
         <div class="workspace-tab-header-container"><div class="workspace-tab-header-container-inner">
-          <div class="workspace-tab-header is-active">Jetty</div>
-        </div></div>
+          <div class="workspace-tab-header is-active"><div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">Jetty</span>${icon}</div></div>
+        </div>
+        <div class="workspace-tab-header-new-tab"><div class="clickable-icon">${icon}</div></div>
+        <div class="workspace-tab-header-tab-list"><div class="clickable-icon">${icon}</div></div>
+        <div class="sidebar-toggle-button mod-right"><div class="clickable-icon">${icon}</div></div></div>
       </div></div>`);
     const q=s=>document.querySelector(s),rect=s=>q(s).getBoundingClientRect();
     const tab=q('.mod-root .workspace-tab-header');
     const ribbon=q('.workspace-ribbon');
     return {icons:Array.from(document.querySelectorAll('svg'),el=>[el.clientWidth,el.clientHeight]),
+      centers:Array.from(document.querySelectorAll('.mod-root :is(svg,.workspace-tab-header-inner-title)'),el=>{
+        const b=el.getBoundingClientRect();
+        return b.y+b.height/2-rect('.mod-root .workspace-tab-header-container').y;
+      }),
       joined:[getComputedStyle(tab).borderBottomLeftRadius,getComputedStyle(tab).borderBottomRightRadius,
         rect('.mod-root .workspace-tab-header-container').bottom-tab.getBoundingClientRect().bottom],
       rail:[rect('.workspace-ribbon').width,getComputedStyle(ribbon).borderRightWidth],
@@ -389,10 +404,69 @@ export async function desktopControls(page){
       rows:[rect('.workspace-tab-header-container').height,rect('.nav-header').height],
       first:rect('.nav-action-button svg').left+9-rect('.mod-left-split').left};
   });
-  assert.deepEqual(controls.icons,[[18,18],[20,20],[20,20],[18,18]]);
+  assert.deepEqual(controls.icons,[[18,18],[20,20],[20,20],[18,18],[16,16],[20,20],[20,20],[20,20]]);
+  assert.equal(controls.centers.length,5);
+  for(const y of controls.centers)near(y,20,'top rail center');
   assert.deepEqual(controls.joined,['0px','0px',0],'document tab joins the page');
   assert.deepEqual(controls.rail,[46,'0px']);
   assert.ok(controls.order,'sidebar toggle precedes the Files tab');
   assert.deepEqual(controls.rows,[40,40]);
   near(controls.first,24,'first Files action');
+}
+
+// Mirror the deepest commonly opened Workshop branch, without shipping the test vault.
+export async function workshopTree(page,classes) {
+  await page.setViewportSize({width:392,height:640});
+  for(const mobile of [false,true])for(const scheme of ['dark','light']){
+    const state=await page.evaluate(async ({mobile,scheme,classes})=>{
+      document.body.className='theme-'+scheme+(mobile?' '+classes:'');
+      document.body.style.cssText='';
+      const path='Workshop/Native/10 File explorer';
+      const item=(type,key,children='',closed=false)=>{
+        const name=key.split('/').at(-1).replace(/\.md$/,'');
+        const title='nav-'+type+'-title';
+        const nested=type==='folder'?'<div class="nav-folder-children">'+children+'</div>':'';
+        return '<div class="tree-item nav-'+type+(closed?' is-collapsed':'')+'">'+
+          '<div class="tree-item-self '+title+'" data-path="'+key+'">'+
+          '<div class="'+title+'-content">'+name+'</div></div>'+nested+'</div>';
+      };
+      const log=Array.from({length:240},(_,i)=>item('file',path+'/Scrolling/Reading '+String(i+1).padStart(3,'0')+'.md')).join('');
+      const entries=item('folder',path+'/001 Samples','',true)+item('folder',path+'/002 Empty')+
+        item('folder',path+'/Multilingual filenames','',true)+item('folder',path+'/Scrolling',log);
+      const branch=item('folder','Workshop/Native',item('folder',path,entries))+
+        item('folder','Workshop/Plugins','',true)+item('file','Workshop/Workshop.md');
+      document.body.innerHTML='<div class="workspace"><div class="nav-files-container" style="width:260px">'+
+        item('folder','Workshop',branch)+item('file','Index.md')+'</div></div>';
+      await document.fonts.ready;
+      const nav=document.querySelector('.nav-files-container');
+      const row=key=>nav.querySelector('[data-path="'+key+'"]');
+      const icon=key=>row(key).querySelector('div');
+      const x=key=>icon(key).getBoundingClientRect().left;
+      const mask=key=>getComputedStyle(icon(key),'::before').maskImage;
+      const first=path+'/Scrolling/Reading 001.md',last=path+'/Scrolling/Reading 240.md';
+      const axes=['Workshop','Workshop/Native',path,path+'/Scrolling',first].map(x);
+      const shapes=new Set([path,path+'/001 Samples',path+'/002 Empty'].map(mask)).size;
+      const itemRow=row(last).parentElement;
+      row(last).classList.add('is-active');
+      const mark=getComputedStyle(itemRow,'::before'), offset=itemRow.getBoundingClientRect().left+parseFloat(mark.marginLeft);
+      const guides=[...nav.querySelectorAll('.nav-folder-children')].filter(e=>e.contains(itemRow)).map(e=>{
+        const s=getComputedStyle(e,'::before');
+        return e.getBoundingClientRect().left+parseFloat(s.left)+parseFloat(s.width)/2;
+      });
+      const marks=guides.map((_,i)=>offset+(i+.5)*parseFloat(mark.width)/guides.length);
+      const wash=x(last)+parseFloat(getComputedStyle(row(last),'::after').marginLeft);
+      nav.scrollTop=nav.scrollHeight;
+      return {axes,shapes,marks,guides,wash,overflow:nav.scrollWidth-nav.clientWidth,drift:x(last)-x(first),
+        gap:nav.getBoundingClientRect().bottom-row('Index.md').getBoundingClientRect().bottom,
+        lastVisible:row(last).getBoundingClientRect().top>=nav.getBoundingClientRect().top};
+    },{mobile,scheme,classes});
+    assert.equal(state.shapes,3);
+    assert.equal(state.overflow,0);
+    assert.equal(state.guides.length,4);
+    state.guides.forEach((x,i)=>near(state.marks[i],x,'ancestor tick '+i,.1));
+    near(state.wash,(state.guides.at(-1)+state.axes.at(-1))/2,'deep selection wash',.1);
+    for(let i=1;i<state.axes.length;i++)near(state.axes[i]-state.axes[i-1],24,'Workshop indentation');
+    near(state.drift,0,'first and last log icon');
+    assert.ok(state.lastVisible && state.gap>=(mobile?88:0),'Workshop end travel '+JSON.stringify(state));
+  }
 }

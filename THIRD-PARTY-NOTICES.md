@@ -2,9 +2,9 @@
 
 The project MIT license covers the original source, four additional masks (code, video, Canvas and Base), and the lighthouse illustration. The following assets retain their own terms. The build includes license texts and credits for embedded assets in the distributed stylesheet.
 
-## Split View photograph
+## Split View screenshots
 
-The airplane-wing sunset photograph visible in Safari is the maintainer's own work, shown with permission in the screenshots. It is excluded from the theme's MIT license. The theme package contains no photograph.
+The Split View screenshots show Apple's Earth wallpaper and the icons for Clock, Safari, Obsidian and Settings. These belong to their respective owners. The theme package contains none of these assets. The project's MIT license covers only the project's own work.
 
 ## JetBrains Mono 2.304
 

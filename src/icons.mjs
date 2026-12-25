@@ -9,12 +9,6 @@ const extras = {
   base: 'M1 3L8 .5L15 3V5L8 7.5L1 5ZM1 6.5L8 9L15 6.5V9L8 11.5L1 9ZM1 10.5L8 13L15 10.5V13L8 15.5L1 13Z',
   code:'M.5 8L5 3.5L6.2 4.7L2.9 8L6.2 11.3L5 12.5ZM15.5 8L11 3.5L9.8 4.7L13.1 8L9.8 11.3L11 12.5ZM6.1 14L8.5 2H10L7.6 14Z',
 };
-const colors = {
-  note:'text-muted', book:'sk-title', pdf:'sk-red', sheet:'sk-green',
-  csv:'sk-green', text:'sk-green', word:'sk-blue', slides:'sk-sand',
-  image:'sk-iris', css:'sk-iris', audio:'sk-mint', video:'sk-rose',
-  python:'sk-gold', json:'sk-gold', base:'sk-mint', canvas:'sk-blue'
-};
 const masks = {};
 for (const [key,{path}] of Object.entries(symbols)) {
   const folder = key === 'open' || key === 'closed';
@@ -44,7 +38,7 @@ export function icons() {
       '.nav-file-title[data-path$=".'+ext+'" i]',
       '.tree-item[data-path$=".'+ext+'" i] > .bookmark > .tree-item-icon > svg.lucide-file'
     ]);
-    return selectors.join(',\n')+' {\n  --sk-file: var(--sk-icon-'+key+');\n  --sk-file-color: var(--'+(colors[key] || 'text-muted')+');\n}';
+    return selectors.join(',\n')+' {\n  --sk-file: var(--sk-icon-'+key+');\n  --sk-bookmark-ink: currentcolor;\n}';
   });
   return 'body {\n'+defs.join('\n')+'\n}\n\n'+groups.join('\n\n');
 }

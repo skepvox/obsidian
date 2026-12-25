@@ -1,0 +1,352 @@
+/* Keep the native type scale in Settings and the community browser.
+   Size the space around each control, including in separate windows. */
+body .modal:is(.mod-settings, .mod-community-modal) {
+  --sk-control-height: 32px;
+  --input-height: var(--sk-control-height);
+  --button-radius: var(--radius-m);
+
+  color: var(--text-normal);
+
+  & .vertical-tab-nav-item {
+    min-block-size: var(--sk-control-height);
+    padding: 0.4em 0.7em;
+    color: var(--text-normal);
+  }
+
+  & :is(.vertical-tab-nav-item.is-active, .community-item.is-selected) {
+    background-color: var(--sk-tree-current);
+    color: var(--sk-title);
+    font-weight: 600;
+  }
+
+  & :is(.setting-group-heading, .setting-item-heading .setting-item-name, .vertical-tab-header-group-title) {
+    color: var(--sk-title);
+    font-weight: 600;
+  }
+
+  & .setting-item:not(.setting-item-heading) {
+    padding-block: 1em;
+  }
+
+  & :is(.setting-item-name, .community-item-name) {
+    color: var(--text-normal);
+  }
+
+  & :is(.setting-item-description, .community-modal-info-author, .community-item-author, .community-item-downloads) {
+    color: var(--text-muted);
+  }
+
+  & .community-modal-info-name {
+    color: var(--sk-title);
+    font-weight: 700;
+  }
+
+  & .community-modal-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  & :is(.setting-item-control, .community-modal-button-container) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  & :is(.setting-item-control, .community-modal-button-container) button:not(.clickable-icon, .stepper-button, .mod-icon),
+  & .community-modal-toolbar-button {
+    box-sizing: border-box;
+    min-block-size: var(--sk-control-height);
+    block-size: auto;
+    max-inline-size: 100%;
+    padding: 0.45em 0.9em;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  & :is(.dropdown, .search-input-container input) {
+    min-block-size: var(--sk-control-height);
+    max-inline-size: 100%;
+  }
+
+  & :is(button, .vertical-tab-nav-item, .community-item, .dropdown):focus-visible {
+    outline: 2px solid var(--sk-signal);
+    outline-offset: -2px;
+  }
+}
+
+body.is-mobile .modal:is(.mod-settings, .mod-community-modal) {
+  --sk-control-height: max(44px, var(--touch-size-m, 44px));
+}
+
+@media (width <= 600px) {
+  .modal:is(.mod-settings, .mod-community-modal) {
+    & .setting-item:not(.mod-toggle, .mod-navigable, .mod-stepper, .mod-action, .setting-item-heading) {
+      flex-wrap: wrap;
+      row-gap: 0.6em;
+    }
+
+    & .setting-item-control {
+      flex-wrap: wrap;
+    }
+
+    & .community-modal-button-container > button {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+/* The folded screen and Split View share the phone layout. Keep native
+   chrome, search, safe insets and type scaling under Obsidian's control. */
+body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
+  --settings-background: var(--sk-settings-page);
+  --setting-items-background: var(--sk-raised);
+  --setting-items-divider-color: var(--sk-rule);
+  --setting-items-radius: 20px;
+  --setting-group-heading-color: var(--text-muted);
+  --input-radius: 12px;
+
+  & .vertical-tab-nav-item {
+    block-size: auto;
+    min-block-size: max(var(--sk-control-height), var(--touch-size-l, 48px));
+    padding-block: 0;
+  }
+
+  & .vertical-tab-nav-item-title {
+    min-inline-size: 0;
+    padding-block: 0.65em;
+    overflow-wrap: anywhere;
+  }
+
+  & .setting-item:not(.setting-item-heading) {
+    padding-block: 1em;
+    row-gap: 10px;
+  }
+
+  & .setting-item:not(.setting-item-heading) .setting-item-name {
+    color: var(--sk-title);
+    font-weight: 500;
+  }
+
+  & .setting-item-control {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  & .setting-item-control > input[type="color"] {
+    flex: 0 0 40px;
+    inline-size: 40px;
+    block-size: 40px;
+
+    /* Obsidian reserves 2px on each side inside the native input.
+       In a square control that squeezes the 40px swatch to 36px. */
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+  }
+
+  & .setting-item-control > select.dropdown:not(.is-measuring) {
+    flex: 1 1 min(12em, 100%);
+    min-inline-size: 0;
+    inline-size: auto;
+  }
+
+  & :is(.community-modal-meta, .community-modal-readme, .community-item) {
+    min-inline-size: 0;
+    border-radius: var(--setting-items-radius);
+    box-shadow: inset 0 0 0 1px var(--sk-rule);
+  }
+
+  & .community-modal-info-name {
+    margin-block-end: 0.75em;
+    overflow-wrap: anywhere;
+  }
+
+  & .community-modal-button-container {
+    flex-flow: row wrap;
+    align-items: stretch;
+    margin-block-start: 16px;
+  }
+
+  /* Content-sized actions stay together when there is room. A longer
+     translation can move to its own line without shrinking the label. */
+  & .community-modal-button-container > button {
+    flex: 0 1 auto;
+    inline-size: auto;
+    min-inline-size: min(100%, 9em);
+    padding-inline: 1.35em;
+  }
+
+  & :is(.community-modal-button-container, .setting-item-control) > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button),
+  & .community-modal-toolbar-button {
+    --button-corner-shape: round;
+
+    border-radius: 999px;
+    background-color: var(--sk-wash-hover);
+    color: var(--sk-title);
+    box-shadow: none;
+
+    /* Obsidian 1.16 gives both installed-theme actions plain buttons.
+       Separate the secondary action without guessing its label or intent. */
+    &:where(.community-modal-button-container > button + button):not(.mod-cta, .mod-warning, .mod-destructive) {
+      background-color: transparent;
+      box-shadow: inset 0 0 0 1px var(--sk-guide);
+    }
+
+    &:is(.is-active, .mod-cta) {
+      background-color: var(--sk-action);
+      color: var(--background-primary);
+      font-weight: 600;
+    }
+
+    &:is(.mod-destructive, .mod-warning) {
+      color: var(--text-error);
+      background-color: color-mix(in srgb, var(--text-error) 8%, var(--sk-raised));
+    }
+
+    &:is(:active, .mobile-tap):enabled {
+      box-shadow: inset 0 0 0 2px currentcolor;
+    }
+
+    &:focus-visible {
+      outline-color: currentcolor;
+      outline-offset: -4px;
+    }
+  }
+
+  & .community-modal-toolbar-button {
+    min-inline-size: var(--sk-control-height);
+  }
+
+  /* Phone Settings gives every action the full row width, even when
+     unfolded. Align text actions with their label and leave form fields alone. */
+  & .setting-item:not(.mod-toggle, .mod-stepper, .mod-navigable, .mod-action) > .setting-item-control {
+    justify-content: flex-start;
+
+    & > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button) {
+      inline-size: auto;
+      min-inline-size: min(100%, 7em);
+      padding-inline: 1.25em;
+    }
+  }
+
+  & .setting-item.mod-navigable > .setting-item-control {
+    max-inline-size: 46%;
+  }
+
+  /* A switch, its reset button and a disclosure value need their full
+     intrinsic width. Let the explanatory text wrap in the other column. */
+  & :is(.setting-item.mod-toggle, .setting-item.mod-stepper, .setting-item.mod-navigable, .setting-group.mod-list .setting-item) {
+    align-items: center;
+    flex-wrap: nowrap;
+
+    & > .setting-item-control {
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+    }
+  }
+
+  /* Transparent edges extend the native 32px pill's touch area without
+     covering the central divider or changing the value and reset. */
+  & .setting-item.mod-stepper .stepper {
+    --stepper-height: var(--sk-control-height);
+    --stepper-radius: calc(var(--stepper-height) / 2);
+
+    & .stepper-button {
+      box-sizing: border-box;
+      border-block: 6px solid transparent;
+      background-clip: padding-box;
+    }
+  }
+
+  & .setting-item.mod-stepper .stepper::after {
+    inset-block: 6px;
+  }
+}
+
+/* Keep scrolled labels out of the native sheet's Back and Close buttons. */
+body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search {
+  & .modal-header::after {
+    mask-image: linear-gradient(#000 54%, transparent 80%);
+  }
+
+  & .setting-screen-title::after {
+    mask-image: linear-gradient(#000 68%, transparent);
+  }
+}
+
+/* The native search field floats above both lists. Obsidian already
+   reserves end travel, so fade the content without moving the last row. */
+body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search
+  :is(.vertical-tab-header, .mod-community-theme .community-modal-search-results-wrapper) {
+  --sk-search-inset: min(var(--safe-area-inset-bottom, 0px), 86px);
+
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--sk-search-inset) - 20px), transparent calc(100% - var(--sk-search-inset) + 10px));
+}
+
+/* Obsidian's fixed 160 px thumbnail can crowd out the name and status
+   in a narrow rail layout. Size it from the result, keeping the full image. */
+body.is-ios.is-phone .mod-community-theme {
+  & .community-modal-search-results {
+    container: sk-theme-list / inline-size;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 23em), 1fr));
+    gap: 12px;
+  }
+
+  & .community-item {
+    grid-template-columns: minmax(0, 1fr) min(42%, 160px);
+    gap: 5px 12px;
+    align-content: center;
+    padding: 14px;
+  }
+
+  & .community-item.is-selected {
+    box-shadow: inset 0 0 0 1px var(--sk-quote-rule);
+  }
+
+  & .community-item-name {
+    color: var(--sk-title);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  & :is(.community-item, .community-modal-info-name) .flair {
+    --flair-background: var(--sk-selected);
+    --flair-color: var(--sk-title);
+
+    display: inline-block;
+    margin-inline-start: 0.65em;
+    padding: 0.18em 0.58em;
+    border-radius: 999px;
+    color: var(--flair-color);
+    background-color: var(--flair-background);
+    vertical-align: middle;
+  }
+
+  & .community-item .community-item-screenshot {
+    grid-column: 2;
+    inline-size: 100%;
+    block-size: auto;
+    align-self: center;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 10px;
+  }
+}
+
+/* At larger text scales, stack the preview below its description. */
+@container sk-theme-list (width < 20em) {
+  body.is-ios.is-phone .mod-community-theme .community-item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+
+    & .community-item-screenshot {
+      grid-column: 1;
+      grid-row: auto;
+      margin-block-start: 6px;
+    }
+  }
+}
