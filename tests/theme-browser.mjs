@@ -12,6 +12,7 @@ const host=`<!doctype html><meta charset="utf-8"><style>
   body {margin:0;font:var(--font-ui-medium)/1.36 var(--font-interface-theme,system-ui);
     --font-ui-medium:calc(14px * var(--preferred-text-scale));--font-ui-small:calc(12px * var(--preferred-text-scale));
     --font-ui-smaller:calc(11px * var(--preferred-text-scale));--touch-size-m:44px;--touch-size-l:48px;--safe-area-inset-bottom:86px;
+    --touch-radius-m:44px;--button-radius:var(--touch-radius-m);--button-corner-shape:superellipse(1.33);
     --setting-items-background:var(--background-primary);--settings-background:var(--background-secondary);
     color:var(--text-normal);background:var(--settings-background)}
   .modal {background:var(--settings-background);padding:16px 16px 32px}
@@ -32,7 +33,7 @@ const host=`<!doctype html><meta charset="utf-8"><style>
   .community-modal-button-container,.setting-item-control {display:flex;gap:8px}
   .is-mobile .community-modal-button-container {flex-direction:column}
   button {font:var(--font-ui-small) var(--font-interface-theme,system-ui);height:var(--input-height,44px);
-    border:0;border-radius:8px;white-space:nowrap;padding:4px 16px}
+    border:0;border-radius:var(--button-radius);corner-shape:var(--button-corner-shape);white-space:nowrap;padding:4px 12px}
   .vertical-tab-nav-item {display:flex;align-items:center;height:48px;padding-inline:16px}
   .setting-item {display:flex;flex-direction:column;gap:16px;padding:16px}
   .is-phone .modal .setting-item-control {width:100%;justify-content:flex-end}
@@ -102,7 +103,7 @@ async function roundSwatch(page,desc) {
   assert.ok(Math.abs(area/(xs.size*ys.size)-Math.PI/4)<.05,'round swatch '+desc);
 }
 
-export async function themeBrowser(page,css,classes){
+export async function themeBrowser(page,css,classes,pixels=true){
   await page.setContent(host);
   const style=await page.addStyleTag({content:css});
   let count=0;
@@ -117,10 +118,20 @@ export async function themeBrowser(page,css,classes){
         const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
         const summary=()=>[q('button').getBoundingClientRect().width,getComputedStyle(q('button')).borderRadius,
           getComputedStyle(q('.community-item')).gridTemplateColumns,getComputedStyle(q('.community-modal-info-name')).fontSize];
+        const themeActions=()=>{
+          const box=q('.community-modal-button-container').getBoundingClientRect();
+          return all('.community-modal-button-container > button').map((button,i)=>{
+            const r=button.getBoundingClientRect(),s=getComputedStyle(button);
+            return {left:r.left-box.left,right:box.right-r.right,
+              gap:r.top-(i?button.previousElementSibling.getBoundingClientRect().bottom:box.top),
+              radius:s.borderRadius,corner:s.getPropertyValue('--button-corner-shape'),shape:s.getPropertyValue('corner-shape')};
+          });
+        };
         await q('img').decode();
         style.sheet.disabled=true;
         await document.fonts.ready;
         const original=summary();
+        const nativeRows=themeActions();
         style.sheet.disabled=false;
         await document.fonts.ready;
         const active=summary();
@@ -150,7 +161,7 @@ export async function themeBrowser(page,css,classes){
           return r.x<box.x-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1;
         })).length;
         const mask=getComputedStyle(q('.community-modal-search-results-wrapper')).maskImage;
-        const result={original,active,buttons,actions,stepper,crop,clash,clipped,mask,ratio:image.width/image.height,nav:nav.offsetHeight,overflow:document.documentElement.scrollWidth-innerWidth};
+        const result={original,active,nativeRows,rows:themeActions(),buttons,actions,stepper,crop,clash,clipped,mask,ratio:image.width/image.height,nav:nav.offsetHeight,overflow:document.documentElement.scrollWidth-innerWidth};
         style.sheet.disabled=true;
         await document.fonts.ready;
         result.removed=summary();
@@ -159,6 +170,14 @@ export async function themeBrowser(page,css,classes){
       },{style,html:markup(installed),scale,cls:classes+' is-native-sheet theme-'+mode+(rail?' has-'+rail+'-rail':'')+(width===951?' is-fold-open':'')});
       assert.deepEqual(props.original,props.removed,'removal '+desc);
       assert.notDeepEqual(props.original,props.active,'activation '+desc);
+      assert.deepEqual(props.rows,props.nativeRows,'native action widths, stacking and corners '+desc);
+      assert.equal(props.rows.length,installed?2:1);
+      for(const [i,row] of props.rows.entries()){
+        assert.equal(row.left,0,desc);
+        assert.equal(row.right,0,desc);
+        assert.equal(row.gap,i?8:0,desc);
+        if(scale<=1)assert.equal(props.buttons[i][0],44,'native button height '+desc);
+      }
       assert.deepEqual(props.crop,[],desc);
       assert.ok(!props.clash && Math.abs(props.ratio-16/9)<.02, 'thumbnail '+desc+' '+props.ratio);
       assert.equal(props.overflow,0,desc);
@@ -176,7 +195,7 @@ export async function themeBrowser(page,css,classes){
         assert.notEqual(ink,fill,desc);
       }
       if(scale===11/12){
-        if(installed)await roundSwatch(page,desc);
+        if(installed&&pixels)await roundSwatch(page,desc);
         // WebKit can skip buttons in its default tab order. Enter keyboard
         // modality first and inspect the focus ring on each action directly.
         await page.keyboard.press('Tab');

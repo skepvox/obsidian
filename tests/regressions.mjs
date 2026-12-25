@@ -111,7 +111,7 @@ export async function documentLayout(page,classes) {
   assert.deepEqual(fallback,['14px','-32px']);
 }
 
-export async function navigation(page,classes){
+export async function navigation(page,classes,pixels=true){
   await page.setViewportSize({width:408,height:620});
   await page.evaluate(()=>{
     document.body.style.cssText='';
@@ -152,21 +152,24 @@ export async function navigation(page,classes){
     assert.ok(m.missing&&m.added&&m.removed&&m.closed,'folder transitions '+JSON.stringify(m));
     assert.equal(m.overflow,0);
     assert.equal(m.font,'13px');
-    const img=PNG.sync.read(await page.screenshot());
-    const bg=pixel(img,2,2);
-    const [x,y]=[m.x,m.y];
-    assert.ok(delta(pixel(img,x+4,y+6),bg)<8,'empty back must show the background');
-    assert.ok(delta(pixel(img,x+7,y+11),bg)>35,'empty front flap must remain filled');
+    const img=pixels?PNG.sync.read(await page.screenshot()):null;
+    const bg=img&&pixel(img,2,2);
+    if(img){
+      const [x,y]=[m.x,m.y];
+      assert.ok(delta(pixel(img,x+4,y+6),bg)<8,'empty back must show the background');
+      assert.ok(delta(pixel(img,x+7,y+11),bg)>35,'empty front flap must remain filled');
+    }
     const left=[];
     for(const [icon,mid,h] of m.rows){
       near(icon,m.rows[0][0],'stable icon');
       near(h,phone?34:30,'row height');
+      if(!img)continue;
       const start=Array.from({length:40},(_,i)=>i).find(i=>delta(pixel(img,i,mid),bg)>6);
       assert.ok(start>0&&start<icon,'clipped active edge '+start);
       assert.deepEqual(pixel(img,start,mid),pixel(img,start+3,mid),'active file uses a single shade');
       left.push(start);
     }
-    assert.equal(new Set(left).size,1,'moving left edge');
+    if(img)assert.equal(new Set(left).size,1,'moving left edge');
     if(phone){
       const gap=await page.evaluate(()=>{
         const nav=document.querySelector('.nav-files-container');
@@ -218,7 +221,7 @@ export async function inlineSpacing(page,classes) {
   }
 }
 
-export async function graphAndDrawers(page,classes) {
+export async function graphAndDrawers(page,classes,pixels=true) {
   await page.setViewportSize({width:466,height:678});
   await page.evaluate(()=>{
     document.head.insertAdjacentHTML('beforeend',`<style>
@@ -265,10 +268,10 @@ export async function graphAndDrawers(page,classes) {
     assert.deepEqual(data.sidebar,rail==='desktop'?[36,36]:[70,26]);
     assert.deepEqual(data.toolbar,rail==='desktop'?[24,24]:[0,0]);
   }
-  await navigationEdges(page,classes);
+  await navigationEdges(page,classes,pixels);
 }
 
-async function navigationEdges(page,classes) {
+async function navigationEdges(page,classes,pixels) {
   await page.evaluate(()=>{
     document.body.removeAttribute('style');
     document.querySelector('.mod-left .workspace-leaf-content').insertAdjacentHTML('beforeend',`
@@ -300,29 +303,37 @@ async function navigationEdges(page,classes) {
     },{rail,classes});
     const label=width+' '+rail;
     near(result.axis,axis,label+' folder axis');
+    assert.deepEqual(result.insets,insets,label+' drawer clearance');
+    if(!pixels)continue;
     const img=PNG.sync.read(await page.screenshot());
     const ink=[...Buffer.from(result.wash.slice(1),'hex')];
     for(const x of [result.left+15,result.right-16])assert.ok(delta(pixel(img,x,result.mid),ink)>6,label+' clear root margin');
     for(const x of [result.left+16,result.right-17])assert.ok(delta(pixel(img,x,result.mid),ink)<=1,label+' root selection');
-    assert.deepEqual(result.insets,insets,label+' drawer clearance');
   }
 }
 
 export async function quoteAccents(page,classes){
-  await page.evaluate(()=>{
+  // Cover descent, continuation, returning to an ancestor, jumping levels
+  // and opening a new passage with several markers on its first line.
+  const depths=[1,2,2,3,2,1,3,0,3,4,5,6,7,8,8];
+  await page.evaluate(depths=>{
     document.body.removeAttribute('style');
+    const row=depth=>depth?
+      '<div class="cm-line HyperMD-quote HyperMD-quote-'+depth+'"><span>&gt; </span>'+
+      '<span class="cm-blockquote-border" contenteditable="false">&gt;</span><span> </span>'.repeat(depth-1)+'Shallows</div>':
+      '<div class="cm-line">Outside</div>';
     document.querySelector('.view-content').innerHTML=`
       <div class="markdown-reading-view"><div class="markdown-rendered">
-        <blockquote>Channel<blockquote>Shallows</blockquote></blockquote>
-        <div class="callout" style="--callout-color:24,140,172">Field note</div>
+        <blockquote>Channel<blockquote>Shallows<blockquote>Jetty</blockquote></blockquote></blockquote>
+        <div class="callout" style="--callout-color:24,140,172"><blockquote>Field note</blockquote></div>
       </div></div>
       <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">
-        <div class="cm-line HyperMD-quote">Channel</div>
-        <div class="cm-line HyperMD-quote"><span class="cm-blockquote-border"></span>Shallows</div>
+        ${depths.map(row).join('')}
       </div></div>
       <div class="markdown-source-view mod-cm6"><span class="cm-blockquote-border"></span></div>
       <span id="accent" style="color:var(--sk-quote-rule)"></span>`;
-  });
+  },depths);
+  const starts=depths.map((depth,i)=>Array.from({length:depth},(_,level)=>level>=(depths[i-1]||0)));
   const layouts=[
     [1440,960,''],[393,852,'phone'],[852,393,'phone'],[466,678,'trailing'],
     [951,669,'trailing'],[469,669,'leading'],[469,669,'trailing']
@@ -336,23 +347,31 @@ export async function quoteAccents(page,classes){
         const phone=classes.replace('has-native-bar','');
         const device=layout==='phone'?phone:layout?classes+' has-'+layout+'-rail':'';
         document.body.className='theme-'+mode+' '+device;
-        const edge=(el,pseudo)=>getComputedStyle(el,pseudo).borderInlineStart;
+        const q=s=>[...document.querySelectorAll(s)];
+        const image=(el,pseudo)=>getComputedStyle(el,pseudo).backgroundImage;
+        const tick=(el,pseudo)=>image(el,pseudo).includes('radial-gradient');
+        const blocks=q('.markdown-rendered blockquote:not(.callout *)');
+        const guides=[...blocks,...q('.HyperMD-quote,.is-live-preview .cm-blockquote-border')];
         return accents.map(accent=>{
           document.body.style.setProperty('--color-accent',accent);
           const ink=getComputedStyle(document.querySelector('#accent')).color;
-          const quotes=[...document.querySelectorAll('blockquote blockquote,.cm-blockquote-border')];
-          const guides=[...document.querySelectorAll('.markdown-rendered > blockquote,.HyperMD-quote')];
-          return {ink,lines:quotes.map(el=>edge(el,el.matches('blockquote')?null:'::before')),
-            guides:guides.map(el=>getComputedStyle(el,'::before').backgroundImage),
-            callout:edge(document.querySelector('.callout'))};
+          return {ink,guides:guides.every(el=>image(el,'::before').includes(ink)),
+            reading:blocks.map(el=>tick(el,'::after')),
+            live:q('.cm-line').map(el=>el.matches('.HyperMD-quote')?
+              [tick(el,'::after'),...Array.from(el.querySelectorAll('.cm-blockquote-border'),b=>tick(b,'::before'))]:[]),
+            source:getComputedStyle(document.querySelector('.mod-cm6:not(.is-live-preview) .cm-blockquote-border'),'::before').borderInlineStart,
+            callout:getComputedStyle(document.querySelector('.callout')).borderInlineStart,
+            calloutTick:tick(document.querySelector('.callout blockquote'),'::after')};
         });
       },{layout,mode,classes,accents});
       assert.equal(new Set(samples.map(s=>s.ink)).size,1,label+' stable quote ink');
-      for(const {ink,lines,guides,callout} of samples){
-        assert.deepEqual(lines,Array(3).fill('1px solid '+ink),label+' nested quote rules');
-        assert.equal(guides.length,3);
-        assert.ok(guides.every(image=>image.includes(ink)),label+' outer quote rules');
+      for(const {ink,guides,reading,live,source,callout,calloutTick} of samples){
+        assert.ok(guides,label+' outer and nested quote rules');
+        assert.deepEqual(reading,[true,true,true],label+' Reading quote starts');
+        assert.deepEqual(live,starts,label+' Live Preview quote starts');
+        assert.equal(source,'1px solid '+ink,label+' raw source guide');
         assert.equal(callout,'2px solid rgb(24, 140, 172)',label+' independent callout');
+        assert.equal(calloutTick,false,label+' independent callout quote');
       }
     }
   }

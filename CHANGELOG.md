@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.3 · 25 December 2026
+
+- Dark now uses a violet-black page. Light keeps its cream paper and uses darker ink. Folder icons and headings use the other mode's page color.
+- Each nested quote starts with a rounded mark on its own guide in Reading and Live Preview. Continuing the same quote leaves the guide unmarked.
+- In the mobile theme browser, **Stop using this theme** and **Uninstall** now appear in separate full-width rows with the same corners as **Install and use**. The two actions keep distinct colors.
+
 ## 1.0.2 · 25 December 2026
 
 - Use the skepvox website's Light and Dark palettes throughout the theme. Keep text, tags, controls and selections independent of the Obsidian accent.

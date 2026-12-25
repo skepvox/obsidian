@@ -46,6 +46,22 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+
+    /* Keep the native theme actions full-width before and after activation.
+       Inherit the host's corner shape and allow translated labels to wrap. */
+    &:where(.is-mobile .mod-community-theme *) {
+      --button-radius: var(--touch-radius-m, var(--sk-control-height));
+
+      flex-flow: column nowrap;
+      align-items: stretch;
+      margin-block-start: 16px;
+
+      & > button {
+        flex: none;
+        inline-size: 100%;
+        min-inline-size: 0;
+      }
+    }
   }
 
   & :is(.setting-item-control, .community-modal-button-container) {
@@ -165,29 +181,30 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     overflow-wrap: anywhere;
   }
 
-  & .community-modal-button-container {
+  & .community-modal-button-container:not(.mod-community-theme *) {
     flex-flow: row wrap;
     align-items: stretch;
     margin-block-start: 16px;
-  }
 
-  /* Content-sized actions stay together when there is room. A longer
-     translation can move to its own line without shrinking the label. */
-  & .community-modal-button-container > button {
-    flex: 0 1 auto;
-    inline-size: auto;
-    min-inline-size: min(100%, 9em);
-    padding-inline: 1.35em;
+    & > button {
+      flex: 0 1 auto;
+      inline-size: auto;
+      min-inline-size: min(100%, 9em);
+      padding-inline: 1.35em;
+    }
   }
 
   & :is(.community-modal-button-container, .setting-item-control) > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button),
   & .community-modal-toolbar-button {
-    --button-corner-shape: round;
-
-    border-radius: 999px;
     background-color: var(--sk-wash-hover);
     color: var(--sk-title);
     box-shadow: none;
+
+    &:not(:where(.mod-community-theme .community-modal-button-container > button)) {
+      --button-corner-shape: round;
+
+      border-radius: 999px;
+    }
 
     /* Obsidian 1.16 gives both installed-theme actions plain buttons.
        Separate the secondary action without guessing its label or intent. */

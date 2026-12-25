@@ -1,5 +1,13 @@
 # Testing skepvox
 
+## 1.0.3
+
+In Obsidian 1.16.2 on macOS, the Tide Atlas test note reproduced the missing marks at quote levels two and three. With the updated stylesheet, all three levels had a starting mark in Reading and Live Preview. The measured text positions stayed the same. The release build changes only the version comment from that test.
+
+Chromium and WebKit checked nested quotes through eight levels in Live Preview, including skipped levels and returns to a parent. Each engine also compared 96 mobile theme browser layouts with the theme enabled and disabled. The buttons kept the native width, gap and corner shape across portrait, folded, unfolded and Split View layouts. Body text contrast measured 14.74:1 in Dark and 10.85:1 in Light.
+
+The browser checks used `npm run test:browser -- --no-screenshots`. This run skipped pixel sampling and fresh device captures. The final mobile layout was tested in browser fixtures. The gallery still shows 1.0.2.
+
 ## 1.0.2
 
 We used isolated copies of Tide Atlas in Obsidian 1.16.2 on macOS and iOS with community plugins and snippets disabled. The test installs kept the previous version label during development. The packaged stylesheet differs from the final device build only in its version comment. Earlier results below apply to their named releases.

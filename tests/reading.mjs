@@ -11,7 +11,8 @@ export async function passages(page,phoneClasses){
       document.body.className='theme-'+mode+(mobile?' '+phoneClasses:'');
       document.body.style.cssText='--font-text-size:16px';
       const quote=depth=>'cm-line HyperMD-quote HyperMD-quote-'+depth;
-      const lines=[1,2,3].map(d=>'<div class="'+quote(d)+'">'+'&gt; '.repeat(d)+'<span>North</span></div>'+
+      const marker='<span class="cm-blockquote-border">&gt;</span> ';
+      const lines=[1,2,3].map(d=>'<div class="'+quote(d)+'">&gt; '+marker.repeat(d-1)+'<span class="start">North</span></div>'+
         '<div class="'+quote(d)+' HyperMD-quote-lazy"><span>Facing the water, look back toward the entrance.</span></div>').join('');
       document.body.innerHTML='<style>.cm-content{width:268px}.cm-line{position:relative}.HyperMD-quote::before{position:absolute}.cm-em{font-style:italic}</style>'+
         '<div class="markdown-reading-view"><div class="markdown-rendered"><blockquote>North<blockquote>East</blockquote></blockquote>'+
@@ -33,9 +34,13 @@ export async function passages(page,phoneClasses){
       };
       return {
         widths:['--sk-guide-width','--sk-tick-width'].map(k=>body.getPropertyValue(k).trim()),
-        axes:[q('blockquote')[0],q('.HyperMD-quote')[0]].map(e=>[center(e,'::before'),center(e,'::after')]),
-        lines:q('.HyperMD-quote-lazy').map(e=>[left(e.previousElementSibling.querySelector('span'))[0],left(e.firstChild)]),
-        ticks:q('blockquote,.HyperMD-quote').map(e=>tick(e).content==='""'&&tick(e).backgroundImage.includes('radial-gradient')),
+        axes:[...q('blockquote'),q('.HyperMD-quote')[0]].map(e=>[center(e,'::before'),center(e,'::after')]),
+        lines:q('.HyperMD-quote-lazy').map(e=>[left(e.previousElementSibling.querySelector('.start'))[0],left(e.firstChild)]),
+        starts:q('blockquote,.HyperMD-quote').map(e=>tick(e).backgroundImage.includes('radial-gradient')),
+        nested:q('.cm-blockquote-border').map(e=>{
+          const s=getComputedStyle(e,'::before');
+          return [s.backgroundImage.includes('radial-gradient'),parseFloat(s.marginInlineStart)+parseFloat(s.width)/2];
+        }),
         emphasis:q('em,i,.cm-em').map(e=>{const s=getComputedStyle(e);return [s.fontStyle,s.fontWeight,s.color]}),
         ink:body.color,
         headings:[1,2,3,4,5,6].map(i=>['size','weight','color'].map(k=>body.getPropertyValue('--h'+i+'-'+k).trim()))
@@ -45,7 +50,9 @@ export async function passages(page,phoneClasses){
       assert.ok(rest.length>=2);
       for(const x of rest)near(x,first,'quote continuation');
     }
-    assert.deepEqual(info.ticks,[true,false,true,false,false,false,false,false,true]);
+    assert.deepEqual(info.starts,[true,true,true,false,false,false,false,false,true],'rendered quotes and outer Live Preview starts');
+    assert.deepEqual(info.nested.map(([mark])=>mark),[true,false,true],'mark only the new depth after a lazy line');
+    for(const [,axis] of info.nested)assert.ok(Math.abs(axis-.5)<.01,'inner tick centered on its guide');
     assert.deepEqual(info.widths,['1px','1.6px']);
     for(const [guide,tick] of info.axes) {
       assert.ok(Math.abs(guide-.5)<.01 && Math.abs(tick-guide)<.01,'quote mark centered on its 1px guide');
@@ -62,7 +69,7 @@ export async function passages(page,phoneClasses){
 
 // Actual row padding can extend back to the root. Verify the painted tick
 // on every parent guide as selection moves from MD to PDF and to the root.
-export async function selection(page,phoneClasses){
+export async function selection(page,phoneClasses,pixels=true){
   await page.setViewportSize({width:380,height:360});
   for(const mode of ['dark','light'])for(const mobile of [false,true]){
     await page.evaluate(({mode,mobile,phoneClasses})=>{
@@ -108,6 +115,7 @@ export async function selection(page,phoneClasses){
         assert.ok(Math.abs(left-(icon+s.axes.at(-1))/2)<.1,'wash bisects the space before the icon');
         assert.ok(Math.abs(s.length/height-.4)<.015,'tick length follows the wash height');
       }
+      if(!pixels)continue;
       const paint=PNG.sync.read(await page.screenshot());
       const color=Buffer.from(s.ink.slice(1),'hex');
       for(const x of s.axes)for(let i=0;i<2;i++){

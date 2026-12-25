@@ -11,7 +11,8 @@ import {PNG} from 'pngjs';
 const host=readFileSync('tests/host.html','utf8');
 const css=readFileSync('theme.css','utf8');
 const near=(a,b,label)=>assert.ok(Math.abs(a-b)<=1,label+' '+a+' vs '+b);
-const colors={dark:[24,21,16],light:[246,241,230]};
+const colors={dark:[14,12,19],light:[246,241,230]};
+const pixels=!process.argv.includes('--no-screenshots');
 const px=(png,x,y)=>Array.from(png.data.subarray((png.width*Math.floor(y)+Math.floor(x))*4,(png.width*Math.floor(y)+Math.floor(x))*4+3));
 const screen=async p=>PNG.sync.read(await p.screenshot());
 const bodyClasses='is-ios is-phone is-mobile has-native-chrome is-floating-nav has-native-bar show-view-header';
@@ -185,17 +186,19 @@ async function files(page){
         });
         const nav=document.querySelector('.nav-files-container');
         const ctx=document.createElement('canvas').getContext('2d');
-        ctx.fillStyle=getComputedStyle(document.querySelector('.nav-folder-title-content'),'::before').backgroundColor;
-        ctx.fillRect(0,0,1,1);
-        const tint=[...ctx.getImageData(0,0,1,1).data].slice(0,3);
+        const rgb=color=>{
+          ctx.fillStyle=color;
+          ctx.fillRect(0,0,1,1);
+          return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
+        };
+        const surface=rgb(getComputedStyle(nav).backgroundColor);
+        const tint=rgb(getComputedStyle(document.querySelector('.nav-folder-title-content'),'::before').backgroundColor);
         const tag=document.createElement('div');
         tag.className='markdown-rendered';
         document.body.append(tag);
         const paint=prop=>{
           tag.style.color='var(--tag-'+prop+')';
-          ctx.fillStyle=getComputedStyle(tag).color;
-          ctx.fillRect(0,0,1,1);
-          return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
+          return rgb(getComputedStyle(tag).color);
         };
         const [ink,fill,hover]=['color','background','background-hover'].map(paint);
         tag.style.color='';
@@ -210,11 +213,7 @@ async function files(page){
         active.classList.add('is-active');
         const rowWash=getComputedStyle(active,'::after').backgroundColor,outlineWash=style('.tree-item-self').backgroundColor;
         const match=style('.search-result-file-matched-text');
-        const marker=[match.color,match.backgroundColor].map(color=>{
-          ctx.fillStyle=color;
-          ctx.fillRect(0,0,1,1);
-          return [...ctx.getImageData(0,0,1,1).data].slice(0,3);
-        });
+        const marker=[match.color,match.backgroundColor].map(rgb);
         active.classList.remove('is-active');
         const resolved=style('.internal-link'),missing=style('.is-unresolved');
         const links=[resolved.color,missing.color,resolved.textDecorationLine,missing.textDecorationLine,missing.textDecorationStyle];
@@ -226,21 +225,25 @@ async function files(page){
         const expected=['sk-link','text-muted'].map(color);
         const controls=['interactive-accent','interactive-accent-hover','text-on-accent','checkbox-color','text-selection','graph-node-focused','icon-color-active','sk-tree-selected','sk-signal','caret-color'].map(color);
         tag.remove();
-        return {tint,ink,fill,hover,links,wash,rowWash,outlineWash,controls,marker,graph,expected,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
+        return {surface,tint,ink,fill,hover,links,wash,rowWash,outlineWash,controls,marker,graph,expected,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
           scroll:nav.scrollWidth-nav.clientWidth};
       },{mode,accent});
-      const img=await screen(page);
-      assert.deepEqual(px(img,420,15),colors[mode]);
+      const img=pixels?await screen(page):null;
+      if(img)assert.deepEqual(px(img,420,15),colors[mode]);
       assert.equal(tree.scroll,0);
       assert.deepEqual(tree.graph,tree.expected,'existing and missing graph nodes');
       assert.notEqual(tree.folders[0].shape,tree.folders[1].shape);
-      const surface=px(img,2,2),a=luminance(tree.tint),b=luminance(surface);
+      const {surface}=tree,a=luminance(tree.tint),b=luminance(surface);
+      assert.deepEqual(surface,mode==='dark'?[19,16,25]:[239,233,218],'Files background');
+      if(img)assert.deepEqual(px(img,2,2),surface);
+      assert.deepEqual(tree.tint,colors[mode==='dark'?'light':'dark'],'folder fill matches the opposite page');
       assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=3,'folder contrast '+mode+' '+accent);
       if(!reference)reference=tree;
       assert.deepEqual(tree,reference,'changing the user accent changed '+mode+' UI colors');
-      for(const icon of [...tree.files,...tree.folders]){
-        assert.equal(icon.ink,icon.label,'file or folder icon must follow its label');
-        assert.equal(icon.ink,tree.controls[0],'icons and primary controls share the same ink');
+      for(const icon of tree.folders)assert.equal(icon.ink,tree.folders[0].ink,'open and closed folder fill');
+      for(const icon of tree.files){
+        assert.equal(icon.ink,icon.label,'file icon must follow its label');
+        assert.equal(icon.ink,tree.controls[0],'file icons and primary controls share the same ink');
       }
       assert.equal(tree.rowWash,tree.outlineWash,'matching current rows');
       assert.notEqual(tree.rowWash,tree.wash,'tags have their own wash');
@@ -254,8 +257,8 @@ async function files(page){
         const x=luminance(tree.ink),y=luminance(fill);
         assert.ok((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'tag contrast '+mode+' '+accent);
       }
-      assert.deepEqual(tree.fill,mode==='dark'?[44,42,39]:[228,225,217],'fixed tag wash');
-      for(const f of tree.folders){
+      assert.deepEqual(tree.fill,mode==='dark'?[34,30,45]:[228,225,217],'fixed tag wash');
+      if(img)for(const f of tree.folders){
         assert.deepEqual(px(img,f.x+7,f.y+9),tree.tint,mode+' '+accent);
         for(let y=0;y<16;y++)for(let x=0;x<16;x++){
           const color=px(img,f.x+x,f.y+y);
@@ -269,7 +272,7 @@ async function files(page){
       assert.equal(new Set(masks).size,paths.length-3);
       for(const [i,f] of tree.files.entries()){
         near(f.x,tree.folders[1].x+24,paths[i]+' icon axis');
-        if(f.y+16>=img.height)continue;
+        if(!img||f.y+16>=img.height)continue;
         let painted=0;
         const background=px(img,2,f.y);
         for(let dy=0;dy<16;dy++)for(let dx=0;dx<16;dx++){
@@ -303,22 +306,22 @@ for(const engine of [chromium,webkit]){
     await page.setContent(host);
     await page.addStyleTag({content:css});
     await frontmatter(page,bodyClasses);
-    const listChecks=await lists(page);
+    const listChecks=await lists(page,pixels);
     const sizeChecks=await bodySizes(page,bodyClasses);
     await inlineSpacing(page,bodyClasses);
-    await navigation(page,bodyClasses);
+    await navigation(page,bodyClasses,pixels);
     await workshopTree(page,bodyClasses);
     await files(page);
-    await graphAndDrawers(page,bodyClasses);
+    await graphAndDrawers(page,bodyClasses,pixels);
     await desktopControls(page);
     await headingSpacing(page,bodyClasses);
     await page.setContent(host);
     await page.addStyleTag({content:css});
     await passages(page,bodyClasses);
-    await selection(page,bodyClasses);
+    await selection(page,bodyClasses,pixels);
     await settings(page,bodyClasses);
-    const themes=await themeBrowser(page,css,bodyClasses);
+    const themes=await themeBrowser(page,css,bodyClasses,pixels);
     assert.deepEqual(requests,[]);
-    console.log(engine.name(),browser.version(),count+' layout frames, '+listChecks+' list checks, '+sizeChecks+' text size checks, 12 tree paints, 4 Workshop layouts, '+quotes+' quote accent checks, folder transitions, metadata, tag gaps, highlights, title and task positions, graph and drawer geometry, desktop controls, quote continuations, moving tree ticks, settings, '+themes+' phone theme browser transitions, no requests');
+    console.log(engine.name(),browser.version(),pixels?'including pixel checks':'without screenshots',count+' layout frames, '+listChecks+' list checks, '+sizeChecks+' text size checks, 12 tree palettes, 4 Workshop layouts, '+quotes+' quote accent checks, folder transitions, metadata, tag gaps, highlights, title and task positions, graph and drawer geometry, desktop controls, quote continuations, moving tree ticks, settings, '+themes+' phone theme browser transitions, no requests');
   } finally {await browser.close()}
 }

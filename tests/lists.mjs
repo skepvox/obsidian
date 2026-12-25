@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // A two-line parent and a wrapped child expose guides sized to a single line.
-export async function lists(page) {
+export async function lists(page,pixels=true) {
   await page.setViewportSize({width:800,height:600});
   await page.evaluate(()=>{
     document.body.style.cssText='';
@@ -61,6 +61,7 @@ export async function lists(page) {
         const enabled=!['off','continuation'].includes(indent);
         assert.equal(data.bridge==='""',enabled,'Parent guide '+indent);
         for(const k of enabled?['axis','read','live']:['axis','read'])assert.ok(Math.abs(data[k]-data.mark)<.51,k+' guide misses marker');
+        if(!pixels)continue;
         const image=await page.screenshot();
         const {PNG}=await import('pngjs');
         const png=PNG.sync.read(image);

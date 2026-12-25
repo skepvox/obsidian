@@ -201,6 +201,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 
   .nav-files-container .nav-folder-title {
     --sk-shape: var(--sk-icon-openfill);
+    --sk-folder-fill: var(--sk-title);
   }
 
   .nav-files-container .is-collapsed > .nav-folder-title {
@@ -220,7 +221,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
     top: calc(0.5lh - 8px);
     width: 16px;
     height: 16px;
-    background-color: currentcolor;
+    background-color: var(--sk-folder-fill, currentcolor);
     mask: var(--sk-shape, var(--sk-icon-closedfill)) center / contain no-repeat;
     pointer-events: none;
   }

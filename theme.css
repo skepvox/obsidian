@@ -1,4 +1,4 @@
-/* skepvox 1.0.2 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.3 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1275,69 +1275,68 @@ body {
   --sk-bookmark-ink: currentcolor;
 }
 
-/* Skepvox's paper, raised, soft and overlay surfaces. The site's translucent
-   body ink, highlights and selection cues are composited against the surface
-   they sit on so they stay legible in floating panes and native controls. */
+/* Violet-black and cream paper. Titles and folder silhouettes use the
+   opposite page color. Keep the reading surfaces opaque in both modes. */
 body.theme-dark {
   color-scheme: dark;
 
   --highlight-mix-blend-mode: lighten;
-  --color-base-00: #181510;
-  --color-base-05: #1d1913;
-  --color-base-10: #211d16;
-  --color-base-20: #262019;
-  --color-base-25: #2d2a25;
-  --color-base-30: #38352f;
-  --color-base-35: #433f39;
-  --color-base-40: #58544e;
-  --color-base-50: #827e78;
-  --color-base-60: #a9a49d;
-  --color-base-70: #b1ada5;
-  --color-base-100: #dcd7ce;
-  --background-primary: #181510;
-  --background-primary-alt: #1d1913;
-  --background-secondary: #211d16;
-  --background-secondary-alt: #1d1913;
-  --sk-raised: #262019;
-  --sk-settings-page: #181510;
-  --sk-code: #211d16;
-  --sk-shadow: #080705;
-  --sk-rule: #2d2a25;
-  --sk-guide: #4d4a44;
-  --sk-quote-rule: #827e78;
-  --text-normal: #c7c2ba;
-  --text-muted: #b1ada5;
-  --text-faint: #ada9a1;
-  --sk-title: #dcd7ce;
-  --sk-signal: #cbd5e1;
-  --sk-link: #d0d6db;
-  --sk-link-hover: #e2e8f0;
-  --sk-emphasis: #d7bf94;
+  --color-base-00: #0e0c13;
+  --color-base-05: #131019;
+  --color-base-10: #17131f;
+  --color-base-20: #1c1825;
+  --color-base-25: #272232;
+  --color-base-30: #342f41;
+  --color-base-35: #403a4f;
+  --color-base-40: #554e66;
+  --color-base-50: #787388;
+  --color-base-60: #8f9db1;
+  --color-base-70: #a4b1c4;
+  --color-base-100: #f6f1e6;
+  --background-primary: #0e0c13;
+  --background-primary-alt: #131019;
+  --background-secondary: #131019;
+  --background-secondary-alt: #070609;
+  --sk-raised: #1c1825;
+  --sk-settings-page: #0e0c13;
+  --sk-code: #17131f;
+  --sk-shadow: #070609;
+  --sk-rule: #272232;
+  --sk-guide: #474356;
+  --sk-quote-rule: #787388;
+  --text-normal: #d8e1ee;
+  --text-muted: #a4b1c4;
+  --text-faint: #8f9db1;
+  --sk-title: #f6f1e6;
+  --sk-signal: #c7d6ff;
+  --sk-link: #b9cdef;
+  --sk-link-hover: #e3ebff;
+  --sk-emphasis: #e6c691;
   --sk-property-key: #adc2a5;
   --sk-property-punctuation: #c29490;
   --sk-property-value: #b8c5d1;
-  --sk-marker: #b1ada5;
-  --sk-selected: #3b3d3f;
-  --sk-hover: #242320;
-  --sk-tree-hover: #2c2a26;
-  --sk-tree-current: #383836;
-  --sk-tree-selected: #3a3a3a;
-  --sk-match: #444441;
-  --sk-wash: #2c2a27;
-  --sk-wash-hover: #353431;
-  --text-highlight-bg: #483a20;
-  --text-error: #ea9e95;
-  --text-success: #7fc292;
-  --text-warning: #e0b766;
-  --sk-info-rgb: 173, 191, 213;
-  --sk-tip-rgb: 127, 194, 146;
-  --sk-warning-rgb: 224, 183, 102;
-  --sk-error-rgb: 234, 158, 149;
-  --color-orange-rgb: 217, 158, 113;
-  --color-cyan-rgb: 150, 191, 191;
-  --color-purple-rgb: 189, 176, 208;
-  --color-pink-rgb: 212, 163, 174;
-  --sk-action-hsl: 40deg, 7%, 67%;
+  --sk-marker: #a4b1c4;
+  --sk-selected: #312b41;
+  --sk-hover: #1c1825;
+  --sk-tree-hover: #211c2c;
+  --sk-tree-current: #2c2738;
+  --sk-tree-selected: #322c40;
+  --sk-match: #393449;
+  --sk-wash: #221e2d;
+  --sk-wash-hover: #2d283b;
+  --text-highlight-bg: #392e24;
+  --text-error: #ee7d8c;
+  --text-success: #8fd19e;
+  --text-warning: #e6b86a;
+  --sk-info-rgb: 145, 166, 204;
+  --sk-tip-rgb: 143, 209, 158;
+  --sk-warning-rgb: 230, 184, 106;
+  --sk-error-rgb: 238, 125, 140;
+  --color-orange-rgb: 230, 154, 103;
+  --color-cyan-rgb: 118, 213, 208;
+  --color-purple-rgb: 185, 162, 234;
+  --color-pink-rgb: 223, 145, 189;
+  --sk-action-hsl: 216deg, 21%, 71%;
 }
 
 body.theme-light {
@@ -1352,10 +1351,10 @@ body.theme-light {
   --color-base-30: #d6d5ce;
   --color-base-35: #cbcbc6;
   --color-base-40: #b6b9b6;
-  --color-base-50: #768087;
-  --color-base-60: #56646f;
-  --color-base-70: #475764;
-  --color-base-100: #213547;
+  --color-base-50: #756e80;
+  --color-base-60: #615a6d;
+  --color-base-70: #50495c;
+  --color-base-100: #0e0c13;
   --background-primary: #f6f1e6;
   --background-primary-alt: #f2ece0;
   --background-secondary: #efe9da;
@@ -1365,20 +1364,20 @@ body.theme-light {
   --sk-code: #efe9da;
   --sk-shadow: #d6d5ce;
   --sk-rule: #e1ded6;
-  --sk-guide: #c1c2be;
-  --sk-quote-rule: #768087;
-  --text-normal: #3f4f5d;
-  --text-muted: #475764;
-  --text-faint: #495966;
-  --sk-title: #213547;
-  --sk-signal: #334155;
-  --sk-link: #2d3d51;
-  --sk-link-hover: #1e293b;
+  --sk-guide: #c3bdc3;
+  --sk-quote-rule: #756e80;
+  --text-normal: #383341;
+  --text-muted: #50495c;
+  --text-faint: #554e60;
+  --sk-title: #0e0c13;
+  --sk-signal: #2a2141;
+  --sk-link: #393054;
+  --sk-link-hover: #070609;
   --sk-emphasis: #68502d;
   --sk-property-key: #435f48;
   --sk-property-punctuation: #85514f;
   --sk-property-value: #40566b;
-  --sk-marker: #475764;
+  --sk-marker: #50495c;
   --sk-selected: #cfcec9;
   --sk-hover: #e8e5dc;
   --sk-tree-hover: #e2ddd1;
@@ -1399,7 +1398,7 @@ body.theme-light {
   --color-cyan-rgb: 34, 90, 93;
   --color-purple-rgb: 86, 68, 113;
   --color-pink-rgb: 120, 56, 73;
-  --sk-action-hsl: 207deg, 17%, 34%;
+  --sk-action-hsl: 262deg, 12%, 32%;
 }
 
 body:is(.theme-dark, .theme-light) {
@@ -2138,6 +2137,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 
   .nav-files-container .nav-folder-title {
     --sk-shape: var(--sk-icon-openfill);
+    --sk-folder-fill: var(--sk-title);
   }
 
   .nav-files-container .is-collapsed > .nav-folder-title {
@@ -2157,7 +2157,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
     top: calc(0.5lh - 8px);
     width: 16px;
     height: 16px;
-    background-color: currentcolor;
+    background-color: var(--sk-folder-fill, currentcolor);
     mask: var(--sk-shape, var(--sk-icon-closedfill)) center / contain no-repeat;
     pointer-events: none;
   }
@@ -2417,14 +2417,14 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-/* At fractional zoom the browser snaps a border to device pixels.
-   Give the outer rule and its mark identical boxes on both surfaces. */
-.markdown-reading-view .markdown-rendered blockquote:not(blockquote *, .callout *) {
+/* Each rendered quote owns a guide, including quotes inside quotes.
+   Keep its mark and rule in identical boxes at fractional zoom. */
+.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
   border-inline-start: 0;
   padding-inline-start: var(--sk-quote-step);
 }
 
-.markdown-reading-view .markdown-rendered blockquote:not(blockquote *, .callout *)::before,
+.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::before,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"]::before {
   content: "";
   position: absolute;
@@ -2437,8 +2437,8 @@ body:is(.theme-dark, .theme-light) {
   pointer-events: none;
 }
 
-/* One stationary tick per passage, including wrapped continuations. */
-.markdown-reading-view .markdown-rendered blockquote:not(blockquote *, .callout *)::after,
+/* Each block starts once. In Live Preview the line owns the outer guide. */
+.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::after,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-quote"]:not([class~="HyperMD-quote-lazy"], [class~="HyperMD-quote"] + *)::after {
   content: "";
@@ -2450,6 +2450,31 @@ body:is(.theme-dark, .theme-light) {
   color: var(--sk-signal);
   background: var(--sk-tick-paint);
   pointer-events: none;
+}
+
+/* The editor puts the inner guides on the marker spans. After a line at
+   depth N, only the Nth and later inner markers start a new quote. Keep
+   the native marker position even when the author omits spaces between >s. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"] {
+  & > .cm-blockquote-border::before {
+    margin-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+    inline-size: var(--sk-step);
+    border-inline-start: 0;
+    color: var(--sk-signal);
+    background: var(--sk-quote-start, none),
+      linear-gradient(90deg, transparent var(--sk-guide-edge), var(--blockquote-border-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
+  }
+
+  &:not([class~="HyperMD-quote"] + *) > .cm-blockquote-border,
+  [class~="HyperMD-quote-1"] + & > .cm-blockquote-border,
+  [class~="HyperMD-quote-2"] + & > :nth-child(n + 2 of .cm-blockquote-border),
+  [class~="HyperMD-quote-3"] + & > :nth-child(n + 3 of .cm-blockquote-border),
+  [class~="HyperMD-quote-4"] + & > :nth-child(n + 4 of .cm-blockquote-border),
+  [class~="HyperMD-quote-5"] + & > :nth-child(n + 5 of .cm-blockquote-border),
+  [class~="HyperMD-quote-6"] + & > :nth-child(n + 6 of .cm-blockquote-border),
+  [class~="HyperMD-quote-7"] + & > :nth-child(n + 7 of .cm-blockquote-border) {
+    --sk-quote-start: var(--sk-tick-paint);
+  }
 }
 
 .markdown-rendered pre {
@@ -3637,6 +3662,22 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+
+    /* Keep the native theme actions full-width before and after activation.
+       Inherit the host's corner shape and allow translated labels to wrap. */
+    &:where(.is-mobile .mod-community-theme *) {
+      --button-radius: var(--touch-radius-m, var(--sk-control-height));
+
+      flex-flow: column nowrap;
+      align-items: stretch;
+      margin-block-start: 16px;
+
+      & > button {
+        flex: none;
+        inline-size: 100%;
+        min-inline-size: 0;
+      }
+    }
   }
 
   & :is(.setting-item-control, .community-modal-button-container) {
@@ -3756,29 +3797,30 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     overflow-wrap: anywhere;
   }
 
-  & .community-modal-button-container {
+  & .community-modal-button-container:not(.mod-community-theme *) {
     flex-flow: row wrap;
     align-items: stretch;
     margin-block-start: 16px;
-  }
 
-  /* Content-sized actions stay together when there is room. A longer
-     translation can move to its own line without shrinking the label. */
-  & .community-modal-button-container > button {
-    flex: 0 1 auto;
-    inline-size: auto;
-    min-inline-size: min(100%, 9em);
-    padding-inline: 1.35em;
+    & > button {
+      flex: 0 1 auto;
+      inline-size: auto;
+      min-inline-size: min(100%, 9em);
+      padding-inline: 1.35em;
+    }
   }
 
   & :is(.community-modal-button-container, .setting-item-control) > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button),
   & .community-modal-toolbar-button {
-    --button-corner-shape: round;
-
-    border-radius: 999px;
     background-color: var(--sk-wash-hover);
     color: var(--sk-title);
     box-shadow: none;
+
+    &:not(:where(.mod-community-theme .community-modal-button-container > button)) {
+      --button-corner-shape: round;
+
+      border-radius: 999px;
+    }
 
     /* Obsidian 1.16 gives both installed-theme actions plain buttons.
        Separate the secondary action without guessing its label or intent. */

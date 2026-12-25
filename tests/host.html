@@ -40,7 +40,9 @@
   .markdown-source-view.mod-cm6 .cm-blockquote-border::before {
     border-inline-start:var(--blockquote-border-thickness) solid var(--blockquote-border-color)
   }
-  .HyperMD-quote::before, .cm-blockquote-border::before {content:""}
+  .HyperMD-quote {position:relative}
+  .cm-blockquote-border {display:inline-block;color:transparent}
+  .HyperMD-quote::before, .cm-blockquote-border::before {content:"";position:absolute;top:0;bottom:0;width:1px}
   .workspace-ribbon {width:var(--ribbon-width);border-right:1px solid gray}
   .workspace-ribbon, .workspace-tab-header-container, .workspace-tab-header-container-inner,
   .sidebar-toggle-button, .clickable-icon, .nav-buttons-container, .nav-header {display:flex}
