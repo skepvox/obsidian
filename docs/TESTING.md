@@ -1,5 +1,15 @@
 # Testing skepvox
 
+## 1.0.4
+
+The [Appearance review](./UI-POLISH.md) covers the main pane, desktop sidebar and community theme browser. Chromium and WebKit each checked 32 Appearance layouts, six theme detail layouts and 96 phone theme browser transitions. Checks include narrow windows, long labels, focus, press feedback and matching fills across platforms. The lowest measured control label contrast across eight accent settings was 6.10 to 1.
+
+On an iPhone 15 Pro, temporary Dark previews showed a full-width color scheme picker and update button, two 47 × 44 px stepper targets and equal gaps around the font size. We verified the release stylesheet in the installed theme listing. Both actions measured 321 × 44 px. The page and description used violet-black, with a raised panel for the buttons.
+
+On macOS, Obsidian 1.16.2 rendered the release stylesheet in Tide Atlas. Matching text positions in Reading and Live Preview differed by less than 0.1 px in both schemes at 810 and 1440 px. The stylesheet digest matched the one tested on the phone. The desktop and wired phone inventories matched all 473 files and 68 folders. The Duo comparison used its December 25 inventory.
+
+Final desktop Settings and mobile Light checks used browser fixtures. We did not repeat physical Duo, landscape or larger system text checks. The gallery still shows 1.0.2.
+
 ## 1.0.3
 
 In Obsidian 1.16.2 on macOS, the Tide Atlas test note reproduced the missing marks at quote levels two and three. With the updated stylesheet, all three levels had a starting mark in Reading and Live Preview. The measured text positions stayed the same. The release build changes only the version comment from that test.

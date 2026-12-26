@@ -170,12 +170,16 @@ export async function themeBrowser(page,css,classes,pixels=true){
       },{style,html:markup(installed),scale,cls:classes+' is-native-sheet theme-'+mode+(rail?' has-'+rail+'-rail':'')+(width===951?' is-fold-open':'')});
       assert.deepEqual(props.original,props.removed,'removal '+desc);
       assert.notDeepEqual(props.original,props.active,'activation '+desc);
-      assert.deepEqual(props.rows,props.nativeRows,'native action widths, stacking and corners '+desc);
+      const geometry=rows=>rows.map(({left,right,gap})=>[left,right,gap]);
+      assert.deepEqual(geometry(props.rows),geometry(props.nativeRows),'native action widths and stacking '+desc);
       assert.equal(props.rows.length,installed?2:1);
       for(const [i,row] of props.rows.entries()){
         assert.equal(row.left,0,desc);
         assert.equal(row.right,0,desc);
         assert.equal(row.gap,i?8:0,desc);
+        assert.equal(row.corner.trim(),'round',desc);
+        if(row.shape)assert.equal(row.shape,'round',desc);
+        assert.ok(parseFloat(row.radius)>=props.buttons[i][0]/2,desc);
         if(scale<=1)assert.equal(props.buttons[i][0],44,'native button height '+desc);
       }
       assert.deepEqual(props.crop,[],desc);

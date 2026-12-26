@@ -99,7 +99,7 @@ test('Gallery files decode at capture resolution without private metadata', () =
 });
 
 test('README and documentation links resolve locally, including section jumps', () => {
-  for (const file of ['README.md','docs/SCREENSHOTS.md','docs/TESTING.md','docs/RELEASE.md']) {
+  for (const file of ['README.md','docs/SCREENSHOTS.md','docs/TESTING.md','docs/RELEASE.md','docs/UI-POLISH.md']) {
     const doc = new URL(file,root);
     for (const [,href] of read(doc).matchAll(/\]\(([^)]+)\)/g)) {
       if (href.startsWith('https://')) continue;

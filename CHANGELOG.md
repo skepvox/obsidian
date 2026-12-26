@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.0.4 · 26 December 2026
+
+- Appearance now uses rounded pickers, buttons and font controls on desktop and mobile. Manage stays readable in narrow windows. On phones, the color scheme picker and Check for updates fill the row.
+- The font size sits midway between the reset icon and the stepper. Desktop Settings aligns sidebar icons with their labels and gives long font names room to wrap.
+- Your accent adds a subtle tint to controls in Appearance and the community theme browser. Even vivid accents stay muted, and the reading palette stays the same.
+- The theme browser uses violet-black in Dark and cream paper in Light. Stop using this theme has a tinted fill, and Uninstall has a fine outline.
+
 ## 1.0.3 · 25 December 2026
 
 - Dark now uses a violet-black page. Light keeps its cream paper and uses darker ink. Folder icons and headings use the other mode's page color.

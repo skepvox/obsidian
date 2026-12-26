@@ -1,4 +1,4 @@
-/* skepvox 1.0.3 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.4 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -3663,11 +3663,8 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     align-items: center;
     gap: 8px;
 
-    /* Keep the native theme actions full-width before and after activation.
-       Inherit the host's corner shape and allow translated labels to wrap. */
+    /* Keep the native width and stacking when the active theme changes. */
     &:where(.is-mobile .mod-community-theme *) {
-      --button-radius: var(--touch-radius-m, var(--sk-control-height));
-
       flex-flow: column nowrap;
       align-items: stretch;
       margin-block-start: 16px;
@@ -3816,14 +3813,11 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     color: var(--sk-title);
     box-shadow: none;
 
-    &:not(:where(.mod-community-theme .community-modal-button-container > button)) {
-      --button-corner-shape: round;
+    --button-corner-shape: round;
 
-      border-radius: 999px;
-    }
+    border-radius: 999px;
 
-    /* Obsidian 1.16 gives both installed-theme actions plain buttons.
-       Separate the secondary action without guessing its label or intent. */
+    /* Keep the second plain action distinct in the community browser. */
     &:where(.community-modal-button-container > button + button):not(.mod-cta, .mod-warning, .mod-destructive) {
       background-color: transparent;
       box-shadow: inset 0 0 0 1px var(--sk-guide);
@@ -3897,6 +3891,325 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
 
   & .setting-item.mod-stepper .stepper::after {
     inset-block: 6px;
+  }
+}
+
+/* The desktop sidebar stretches the title box to fill a row, leaving
+   its first line above the centered icon. Align the line itself instead. */
+body:not(.is-mobile) .modal.mod-settings {
+  & .vertical-tab-header-group-items > .vertical-tab-nav-item {
+    align-items: center;
+    padding-inline: var(--size-4-2, 8px);
+
+    & > .vertical-tab-nav-item-title {
+      min-inline-size: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  & .vertical-tab-header-group-title:has(+ [data-section="options"], + [data-section="core-plugins"]) {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Appearance has no pane ID in the iOS sheet. Match the built-in light
+   scheme and accent well together, independently of language or row order. */
+body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"]),
+body .mod-community-theme {
+  --sk-control-edge: inset 0 0 0 1px var(--sk-guide);
+  --sk-appearance-width: 104px;
+  --sk-appearance-gap: 8px;
+
+  /* Keep the selected hue. Limit the tint before blending so even neon
+     accents stay quiet. The actual color well and text keep their colors. */
+  --sk-appearance-accent: hsl(var(--accent-h, 258) min(var(--accent-s, 88%), 38%) clamp(35%, var(--accent-l, 66%), 65%));
+  --sk-appearance-primary: color-mix(in srgb, var(--sk-appearance-accent) 32%, var(--text-normal));
+  --sk-appearance-secondary: color-mix(in srgb, var(--sk-appearance-accent) 8%, var(--sk-wash-hover));
+
+  /* Read the listing on the same paper as a note. Only the metadata
+     and actions sit on the raised surface, also in a phone sheet. */
+  &:where(.mod-community-theme) {
+    --modal-background: var(--background-primary);
+    --settings-background: var(--background-primary);
+
+    &,
+    & .community-modal-details,
+    & .community-modal-readme {
+      background-color: var(--background-primary);
+    }
+
+    & .community-modal-meta {
+      min-inline-size: 0;
+      padding: 20px;
+      overflow-wrap: anywhere;
+      background-color: var(--sk-raised);
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px var(--sk-rule);
+    }
+
+    &:where(.is-mobile *) .community-modal-meta {
+      border-radius: var(--setting-items-radius, 20px);
+    }
+
+    /* Desktop already insets the text. Extend the panel into that
+       gutter to keep the title aligned with the description. */
+    &:where(body:not(.is-mobile) *) .community-modal-info > .community-modal-meta {
+      margin-inline: -20px;
+    }
+  }
+
+  &:where(body:not(.is-mobile) .mod-community-theme) .community-modal-button-container > button {
+    flex: none;
+    inline-size: max-content;
+    min-inline-size: min(100%, var(--sk-appearance-width));
+    padding: 5px 14px;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+
+    &:first-child {
+      min-inline-size: min(100%, 2 * var(--sk-appearance-width) + var(--sk-appearance-gap));
+    }
+  }
+
+  &:where(.setting-tab-screen) {
+    --button-corner-shape: round;
+    --input-corner-shape: round;
+    --toggle-radius: 999px;
+    --toggle-thumb-radius: 999px;
+    --setting-items-radius: 16px;
+    --sk-appearance-picker: color-mix(in srgb, var(--sk-appearance-accent) 5%, var(--sk-wash));
+
+    & .setting-group:has(> .setting-items > .mod-stepper) > .setting-item-heading > .setting-item-name {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    & .setting-items > .setting-item {
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 12px 16px;
+      padding-block: 16px;
+    }
+
+    & .setting-item-info {
+      flex: 1 1 17em;
+      align-self: center;
+      margin-inline-end: 0;
+    }
+
+    & :is(.setting-item-name, .setting-item-description, .setting-item-value) {
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    & .setting-item-control {
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      inline-size: max-content;
+      margin-inline-start: auto;
+      justify-content: flex-end;
+      gap: var(--sk-appearance-gap);
+    }
+
+    /* Keep the value, warning and chevron together. Long font names can
+       use a second line without hiding the status or squeezing the label. */
+    & :is(.mod-navigable, .mod-toggle, .mod-stepper) {
+      & > .setting-item-info {
+        flex-basis: 10em;
+      }
+
+      & > .setting-item-control {
+        flex: none;
+        flex-wrap: nowrap;
+      }
+    }
+
+    & .mod-navigable > .setting-item-control {
+      max-inline-size: 46%;
+    }
+
+    & .setting-item-value {
+      white-space: normal;
+    }
+
+    & :is(.setting-item-chevron, .setting-item-status, .stepper-value) {
+      flex: none;
+    }
+
+    & .setting-item-chevron {
+      color: var(--text-muted);
+    }
+
+    & .setting-item-control > :is(.clickable-icon, input[type="color"]) {
+      flex: none;
+      inline-size: var(--sk-control-height);
+      block-size: var(--sk-control-height);
+      padding: 0;
+      border-radius: 50%;
+      corner-shape: round;
+    }
+
+    & input[type="color"] {
+      --swatch-radius: 50%;
+      --swatch-shadow: 0 0 0 2px var(--setting-items-background), 0 0 0 3px var(--sk-guide);
+
+      /* Chromium stretches the swatch to the wrapper's full width. */
+      &::-webkit-color-swatch-wrapper {
+        padding: max(0px, (var(--sk-control-height) - var(--swatch-height)) / 2);
+      }
+    }
+
+    & .setting-item-control > :is(select.dropdown, button:not(.clickable-icon, .stepper-button)) {
+      flex: none;
+    }
+
+    & .setting-item-control > select.dropdown:not(.is-measuring) {
+      inline-size: max(var(--sk-appearance-width), var(--dropdown-fitted-width, 0px) + var(--sk-appearance-gap));
+      min-inline-size: 0;
+      background-color: var(--sk-appearance-picker);
+    }
+
+    & .setting-item-control > button:not(.clickable-icon, .stepper-button) {
+      inline-size: max-content;
+      min-inline-size: var(--sk-appearance-width);
+      padding: 5px 14px;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+
+    & .stepper {
+      --stepper-background: var(--sk-appearance-secondary);
+      --stepper-background-hover: var(--sk-selected);
+      --stepper-divider-color: var(--sk-quote-rule);
+      --input-shadow: var(--sk-control-edge);
+    }
+
+    /* The reset glyph sits inside a larger hit area. Count its trailing
+       inset as part of the gap on the start side of the number. */
+    & .mod-stepper > .setting-item-control {
+      gap: 0;
+    }
+
+    & .stepper-value {
+      --sk-reset-inset: (var(--sk-control-height) - var(--icon-size, 16px)) / 2;
+
+      margin-inline: max(0px, 16px - var(--sk-reset-inset)) 16px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    &:where(body:not(.is-mobile) *) {
+      --dropdown-text-align: center;
+
+      /* Update actions start with a text button. The theme and app icon
+         rows start with a picker or an extra icon. Span both columns
+         under the picker and Manage, including the gap between them. */
+      & .setting-item-control > :is(button:first-child, button + button) {
+        inline-size: calc(2 * var(--sk-appearance-width) + var(--sk-appearance-gap));
+      }
+
+      & .stepper {
+        --stepper-height: var(--sk-control-height);
+        --stepper-radius: calc(var(--stepper-height) / 2);
+        --stepper-button-width: calc(var(--sk-appearance-width) / 2);
+      }
+    }
+
+    /* Let each phone action fill its line. The picker gets the larger
+       share beside Manage. At large text sizes both can take a full line. */
+    &:where(.is-phone *) {
+      --setting-items-radius: 20px;
+
+      & > .setting-screen-title > .setting-page-title {
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      & .setting-items > .setting-item {
+        padding-block: 12px;
+        row-gap: 8px;
+      }
+
+      & .setting-item:not(.mod-toggle, .mod-navigable, .mod-stepper) {
+        flex-flow: column nowrap;
+        align-items: stretch;
+
+        & > .setting-item-info {
+          flex: none;
+          align-self: stretch;
+        }
+
+        & > .setting-item-control {
+          flex: none;
+          inline-size: 100%;
+
+          & > select.dropdown:not(.is-measuring) {
+            flex: 2 1 min(12em, 100%);
+            inline-size: auto;
+          }
+
+          & > button {
+            flex: 1 0 max-content;
+            min-inline-size: min(7em, 100%);
+          }
+        }
+      }
+    }
+  }
+
+  /* One treatment for the pane and theme details. Keep the native
+     geometry of steppers, reset icons and destructive actions. */
+  & :is(
+    .setting-item-control > select.dropdown,
+    .setting-item-control > button:not(.clickable-icon, .stepper-button),
+    .community-modal-button-container > button:not(.mod-warning, .mod-destructive),
+    .community-modal-toolbar-button
+  ) {
+    --button-corner-shape: round;
+
+    border-radius: 999px;
+    corner-shape: round;
+    color: var(--text-normal);
+    background-color: var(--sk-appearance-secondary);
+    box-shadow: var(--sk-control-edge);
+
+    &:hover:enabled {
+      box-shadow: inset 0 0 0 1px var(--text-muted);
+    }
+
+    &:is(:active, .mobile-tap):enabled {
+      box-shadow: inset 0 0 0 2px currentcolor;
+    }
+  }
+
+  /* A hidden measuring select can sit between the picker and Manage. */
+  & :is(
+    .setting-item-control > select.dropdown ~ button,
+    .community-modal-button-container > button.mod-cta,
+    .community-modal-toolbar-button.is-active
+  ) {
+    background-color: var(--sk-appearance-primary);
+    color: var(--background-primary);
+    font-weight: 600;
+    box-shadow: none;
+
+    &:hover:enabled {
+      background-color: color-mix(in srgb, var(--sk-appearance-primary) 80%, var(--sk-title));
+    }
+  }
+
+  & :is(.setting-item-control, .community-modal-button-container) :is(button, select, input[type="color"], .clickable-icon, .checkbox-container):focus-visible,
+  & .community-modal-toolbar-button:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: -4px;
+  }
+
+  /* Obsidian 1.16 gives Stop using and Uninstall plain buttons. Keep
+     the trailing plain action outlined, including after an Update action. */
+  & .community-modal-button-container > button + button:last-child:not(.mod-cta, .mod-warning, .mod-destructive) {
+    background-color: transparent;
   }
 }
 

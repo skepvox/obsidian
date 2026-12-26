@@ -1,6 +1,6 @@
 # skepvox
 
-A reading theme for Obsidian, designed around iPhone Duo. Switch between warm charcoal and cream paper without changing text size or spacing.
+A reading theme for Obsidian, designed around iPhone Duo. Switch between violet-black and cream paper without changing text size or spacing.
 
 [Get skepvox](https://community.obsidian.md/themes/skepvox) · [Mobile](#mobile) · [Desktop](#desktop) · [Setup](#installation)
 
@@ -266,7 +266,7 @@ For updates, choose **Check for updates** under **Current community themes**. To
 
 ## Settings
 
-- **Appearance** controls the color scheme and font size. Each palette stays the same when you change the accent. The wide desktop examples use 14 px text and the narrow panes use 16 px.
+- **Appearance** controls the color scheme and font size. Your accent adds a subtle tint to controls in Appearance and the community theme browser. The reading palette stays the same. The wide desktop examples use 14 px text and the narrow panes use 16 px.
 - **Editor** controls readable line length, line numbers and indentation guides.
 - **Properties in document** offers Visible, Hidden and Source. Choose Source to see YAML while editing.
 - **Files and links → Show all file types** reveals spreadsheets and other files that may need another app to open.

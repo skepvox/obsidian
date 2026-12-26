@@ -48,15 +48,22 @@ test('Build is current and portable',()=>{
     ':has(> .cm-hashtag-end + .cm-hashtag-begin)',
     ':has(> .nav-folder-children > *)',
     ':has(> .tree-item-self.is-active, > .tree-item-self.is-selected)',
-    ':has(> .nav-folder-children)'
+    ':has(> .nav-folder-children)',
+    ':has(+ [data-section="options"], + [data-section="core-plugins"])',
+    ':has(> .setting-items > .mod-stepper)',
+    ':has(select.dropdown > option[value="moonstone"])',
+    ':has(.setting-item-control > input[type="color"])'
   ].sort());
-  const overrides=[];
+  const overrides=[],accentReaders=[];
   root.walkDecls(d=>{
     if(d.important)overrides.push(d.prop);
     assert.doesNotMatch(d.prop,/^--(safe-area-inset-.+|native-header-inset|mobile-toolbar-height|accent-[hsl])$/);
+    if(/var\(--accent-[hsl]\b/.test(d.value))accentReaders.push([d.prop,d.parent.selectors]);
   });
-  // Native controls use fixed aliases. Never read the user's chosen hue.
-  assert.doesNotMatch(css,/var\(--(?:color-accent|interactive-accent-hsl|accent-[hsl]|sk-accent)\b/);
+  // Only Appearance and the community theme browser read the stored accent. The global aliases stay fixed.
+  assert.deepEqual(accentReaders,[['--sk-appearance-accent',
+    ['body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"])','body .mod-community-theme']]]);
+  assert.doesNotMatch(css,/var\(--(?:color-accent|interactive-accent-hsl|sk-accent)\b/);
   assert.doesNotMatch(css,/--sk-file-color|font-style:\s*(italic|oblique)/);
   // Only the two inline list offsets and the native header spacer.
   assert.deepEqual(overrides,['text-indent','padding-inline-start','margin-block-end']);
