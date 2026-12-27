@@ -50,7 +50,7 @@ body:is(.theme-dark, .theme-light) {
   --nav-indentation-guide-color: var(--sk-guide);
   --icon-opacity: 0.9;
   --graph-line: var(--sk-guide);
-  --graph-node: var(--sk-link);
+  --graph-node: var(--sk-cool);
   --graph-node-tag: var(--text-success);
   --graph-node-attachment: var(--sk-emphasis);
   --graph-node-focused: var(--sk-action);
@@ -78,7 +78,8 @@ body:not(.is-mobile) {
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
-.mod-root .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-title {
+.mod-root .workspace-tab-header:is([data-type="graph"], [data-type="empty"]) .workspace-tab-header-inner-title,
+.mod-root .workspace-leaf-content[data-type="empty"] :is(.view-header-title, .empty-state-title, .empty-state-action .text-button-label) {
   text-transform: capitalize;
 }
 

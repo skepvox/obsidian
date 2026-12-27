@@ -466,7 +466,7 @@ body .mod-community-theme {
     & .stepper {
       --stepper-background: var(--sk-appearance-secondary);
       --stepper-background-hover: var(--sk-selected);
-      --stepper-divider-color: var(--sk-quote-rule);
+      --stepper-divider-color: var(--sk-control-border);
       --input-shadow: var(--sk-control-edge);
     }
 
@@ -634,7 +634,7 @@ body.is-ios.is-phone .mod-community-theme {
   }
 
   & .community-item.is-selected {
-    box-shadow: inset 0 0 0 1px var(--sk-quote-rule);
+    box-shadow: inset 0 0 0 1px var(--sk-control-border);
   }
 
   & .community-item-name {

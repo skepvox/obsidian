@@ -22,10 +22,10 @@ The rules live in [the Settings stylesheet](../src/settings.css). The main pane 
 
 The active theme controls the whole theme browser. Before skepvox is active, the current theme supplies the installation screen. Once skepvox is active, the same rules apply to every theme listing. Keep the community plugin browser separate.
 
-- Use the note background (`--background-primary`) for the page and description. The [palette](../src/palette.css) gives Dark violet-black (`#0e0c13`) and Light cream paper (`#f6f1e6`). Place the version, author and actions on `--sk-raised` with a fine inset rule. Align the title with the description.
+- Use the note background (`--background-primary`) for the page and description. The [palette](../src/palette.css) uses `#0e0c13` in Dark and cream paper (`#f6f1e6`) in Light. Place the version, author and actions on `--sk-raised` with a fine inset rule. Align the title with the description.
 - Use solid muted pills for Manage and primary actions such as Install and use. Give Check for updates and Stop using this theme a tinted fill and a 1 px inset border. Uninstall uses the same border over a transparent fill. Preserve visible keyboard focus and pressed feedback. On desktop the installed pair starts at 216 and 104 px, with an 8 px gap. On phones each action gets a full row.
 - Obsidian 1.16.2 gives the two installed actions plain buttons. The trailing plain action receives the outline. Recheck the order and classes when Obsidian changes, including a pending update, translated labels and warning buttons.
-- The opening description now names violet-black and cream paper. The directory thumbnail and [gallery](./SCREENSHOTS.md) keep the earlier screenshots for this release. CSS cannot change the paper inside those images.
+- Match the directory thumbnail and [gallery](./SCREENSHOTS.md) to the current page colors. CSS cannot change the paper inside those images.
 
 ### Evidence and open checks
 

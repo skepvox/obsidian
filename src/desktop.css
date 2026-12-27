@@ -182,3 +182,20 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   min-width: 0;
   padding-inline: 0;
 }
+
+/* Reuse the Duo action fill without changing desktop controls or shortcuts. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
+  .empty-state-action-list > .empty-state-action:not(.mod-warning, .mod-destructive, .is-disabled, [aria-disabled="true"]) {
+  background-color: var(--sk-selected);
+  border-color: transparent;
+  color: var(--text-normal);
+
+  &:hover {
+    background-color: var(--sk-match);
+  }
+
+  &:active {
+    background-color: var(--sk-action);
+    color: var(--background-primary);
+  }
+}

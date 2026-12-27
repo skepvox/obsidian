@@ -1,6 +1,6 @@
 # skepvox
 
-A reading theme for Obsidian, designed around iPhone Duo. Switch between violet-black and cream paper without changing text size or spacing.
+A reading theme for Obsidian, designed around iPhone Duo. Switch between a dark page and cream paper without changing text size or spacing.
 
 [Get skepvox](https://community.obsidian.md/themes/skepvox) · [Mobile](#mobile) · [Desktop](#desktop) · [Setup](#installation)
 
@@ -14,7 +14,7 @@ Follow *Jetty*, a field note from the fictional Tide Atlas notebook.
 
 ### Front screen
 
-Use the three dots on the rail to switch between reading and editing.
+Use the three dots on the rail to switch between reading and editing. The note softens behind Files and Backlinks on the front screen and on either side of Split View. Pin a pane beside the note on the unfolded display to keep both sharp.
 
 **Reading**
 
@@ -136,11 +136,13 @@ Move Obsidian across the divider. The numbers follow the outside edge and the wr
 
 ## Mobile
 
+On a portrait iPhone, the note softens as you drag Files or Backlinks into view. Close the pane to bring the note back into focus. Turn on Reduce Motion to keep it sharp throughout.
+
 ### File tree
 
 The two marks beside *Jetty* trace the note back through *Lantern Point* and *Walks*.
 
-![Full portrait screen in Dark with the Files drawer open, Jetty selected, the right edge of the note and the floating controls visible.](./docs/images/mobile/files-dark.png)
+![Portrait screen in Dark with Jetty selected in Files. The right edge of the note is blurred and the floating controls stay sharp.](./docs/images/mobile/files-dark.png)
 
 ![The same phone in Light with Jetty selected in the expanded tree, two marks on the folder guides and the Files controls at the bottom.](./docs/images/mobile/files-light.png)
 
@@ -158,7 +160,7 @@ The two marks beside *Jetty* trace the note back through *Lantern Point* and *Wa
 
 **Backlinks**
 
-![Portrait phone showing the linked mentions of Jetty in the Backlinks drawer, with a narrow strip of the note on the left.](./docs/images/mobile/backlinks-dark.png)
+![Portrait phone showing the linked mentions of Jetty in Backlinks, with a narrow strip of the blurred note on the left.](./docs/images/mobile/backlinks-dark.png)
 
 ![Backlinks in Light with nine linked mentions and the drawer controls at the bottom of the screen.](./docs/images/mobile/backlinks-light.png)
 
@@ -218,7 +220,7 @@ The date and link label in Reading view line up with their YAML in Live Preview.
 
 ### Quotes
 
-A short mark starts each quote. The next line keeps its indent without another marker.
+Quotes line up with list guides and use the same short mark at each new level. The next line keeps its indent without another marker.
 
 ![Dark Reading view with three levels of quotes, a continuation line and a heading inside a quote.](./docs/images/desktop/quotes-reading.png)
 

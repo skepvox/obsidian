@@ -12,14 +12,14 @@ export async function lists(page,pixels=true) {
         .cm-hmd-list-indent {display:inline-block}
         .cm-indent::before, li > ul::before {content:""}
         .cm-formatting-list-ul {display:inline-block;width:2ch;text-indent:0}
-        .list-bullet {position:relative;display:inline-block;width:1ch}
+        .list-bullet {color:transparent;position:relative;display:inline-block;width:1ch}
         li {position:relative}
         ul {margin:0;padding:0;list-style:none}
         .markdown-reading-view {width:380px;margin-left:30px}
       </style>
       <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">
-        <div class="cm-line HyperMD-list-line HyperMD-list-line-1" style="padding-inline-start:35px;text-indent:-35px"><span class="cm-fold-indicator"></span><span class="cm-formatting-list cm-formatting-list-ul"><span class="list-bullet"></span></span>North ledge<br>and the eastern steps</div>
-        <div class="cm-line HyperMD-list-line HyperMD-list-line-2" style="padding-inline-start:66px;text-indent:-66px"><span class="cm-hmd-list-indent"><span class="cm-indent">    </span></span><span class="cm-formatting-list cm-formatting-list-ul"><span class="list-bullet"></span></span>First child<br>second line<br>third line</div>
+        <div class="cm-line HyperMD-list-line HyperMD-list-line-1" style="padding-inline-start:35px;text-indent:-35px"><span class="cm-fold-indicator"></span><span class="cm-formatting-list cm-formatting-list-ul"><span class="list-bullet">-</span></span>North ledge<br>and the eastern steps</div>
+        <div class="cm-line HyperMD-list-line HyperMD-list-line-2" style="padding-inline-start:66px;text-indent:-66px"><span class="cm-hmd-list-indent"><span class="cm-indent">    </span></span><span class="cm-formatting-list cm-formatting-list-ul"><span class="list-bullet">-</span></span>First child<br>second line<br>third line</div>
       </div></div>
       <div class="markdown-reading-view"><div class="markdown-preview-sizer"><div class="el-ul"><ul>
         <li>North ledge<br>and the eastern steps<ul><li>First child<br>second line<br>third line</li></ul></li>

@@ -282,17 +282,20 @@ async function navigationEdges(page,classes,pixels) {
   });
   // The vault switcher is native. Its measured text edge is one pixel
   // inside the folder mask. Moving the mask must not move the selection.
-  for(const [width,height,rail,axis,insets] of [
+  for(const [width,height,rail,axis,insets,pinned=false] of [
     [393,852,'',28,[36,36]],
     [852,393,'',38,[60,20]],
-    [466,678,'has-trailing-rail',20,[64,20]],
+    [466,678,'has-trailing-rail',28,[64,20]],
     [469,669,'has-leading-rail',20,[64,20]],
-    [678,477,'has-trailing-rail',20,[64,20]]
+    [469,669,'has-trailing-rail',20,[64,20]],
+    [951,669,'has-trailing-rail',20,[36,36],true],
+    [678,477,'has-trailing-rail',28,[64,20]]
   ]){
     await page.setViewportSize({width,height});
-    const result=await page.evaluate(({rail,classes})=>{
-      document.body.className='theme-dark is-sidebar-web-view '+classes+' '+rail;
+    const result=await page.evaluate(({rail,classes,pinned})=>{
+      document.body.className='theme-dark '+(pinned?'is-fold-open ':'is-sidebar-web-view ')+classes+' '+rail;
       const q=s=>document.querySelector(s);
+      q('.workspace-drawer.mod-left').classList.toggle('is-pinned',pinned);
       const box=q('.nav-files-container').getBoundingClientRect(),row=q('.nav-file-title').getBoundingClientRect();
       return {
         axis:q('.nav-folder-title-content').getBoundingClientRect().left-box.left,
@@ -300,7 +303,7 @@ async function navigationEdges(page,classes,pixels) {
         wash:getComputedStyle(document.body).getPropertyValue('--sk-tree-current').trim(),
         insets:Array.from(document.querySelectorAll('.workspace-drawer-inner'),n=>parseFloat(getComputedStyle(n).paddingTop))
       };
-    },{rail,classes});
+    },{rail,classes,pinned});
     const label=width+' '+rail;
     near(result.axis,axis,label+' folder axis');
     assert.deepEqual(result.insets,insets,label+' drawer clearance');
@@ -309,6 +312,65 @@ async function navigationEdges(page,classes,pixels) {
     const ink=[...Buffer.from(result.wash.slice(1),'hex')];
     for(const x of [result.left+15,result.right-16])assert.ok(delta(pixel(img,x,result.mid),ink)>6,label+' clear root margin');
     for(const x of [result.left+16,result.right-17])assert.ok(delta(pixel(img,x,result.mid),ink)<=1,label+' root selection');
+  }
+}
+
+// Replay the CSS states observed on the portrait iPhone. The native
+// sheet moves outside WebKit, so these tests make no travel assumptions.
+export async function drawerBlur(page,classes){
+  const phone=classes+' has-sidebar-web-view';
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  for(const [width,height,rail] of [
+    [393,852,''],[466,678,' has-trailing-rail'],
+    [469,669,' has-leading-rail'],[469,669,' has-trailing-rail']
+  ]){
+    await page.setViewportSize({width,height});
+    await checkDrawerPair(page,phone+rail);
+  }
+  for(const [width,height,body,flags='',motion='no-preference'] of [
+    [393,852,'mod-macos'],[393,852,classes],[393,852,phone,'is-left-sidedock-pinned'],
+    [469,669,phone+' has-leading-rail','is-left-sidedock-pinned'],
+    [469,669,phone+' has-trailing-rail','is-right-sidedock-pinned'],
+    [466,678,phone+' is-fold-open'],[951,669,phone+' is-fold-open has-trailing-rail'],
+    [852,393,phone],[393,852,phone,'','reduce'],[466,678,phone+' has-trailing-rail','','reduce']
+  ]){
+    await page.setViewportSize({width,height});
+    await page.emulateMedia({reducedMotion:motion});
+    const filter=await page.evaluate(({body,flags})=>{
+      document.body.className='theme-light '+body;
+      document.querySelector('.workspace').className='workspace is-left-sidedock-open '+flags;
+      return getComputedStyle(document.querySelector('.mod-root')).filter;
+    },{body,flags});
+    assert.equal(filter,'none',[width,height,body,flags,motion].join(' '));
+  }
+}
+
+async function checkDrawerPair(page,phone){
+  for(const scheme of ['dark','light']){
+    for(const side of ['left','right']){
+      const sample=await page.evaluate(({phone,side,scheme})=>{
+        document.body.className='theme-'+scheme+' '+phone;
+        const ws=document.querySelector('.workspace'),root=ws.querySelector('.mod-root');
+        const open=' is-'+side+'-sidedock-open',drag=open+' is-dragging-sidebar';
+        function state(extra){
+          ws.className='workspace'+extra;
+          const s=getComputedStyle(root),duration=s.transitionDuration.split(',')[0];
+          for(const a of ws.getAnimations({subtree:true}))a.finish();
+          return [s.filter,s.opacity,duration,...['::before','::after'].map(p=>getComputedStyle(ws,p).opacity)];
+        }
+        const states=['',drag,'',drag,open,drag,'',open,''].map(state);
+        document.body.classList.add('is-sidebar-web-view');
+        const pane=document.querySelector('.workspace-drawer.mod-'+side),shade=getComputedStyle(pane,'::after');
+        return {states,edge:getComputedStyle(document.body).getPropertyValue('--sk-drawer-edge').trim(),
+          shade:shade.pointerEvents,direction:shade.getPropertyValue('--sk-drawer-side').trim()};
+      },{phone,side,scheme});
+      const clear=['none','1','0.245s','0','0'],drag=['blur(2.5px)','0.88','0.85s','0','0'];
+      const open=['blur(14px)','0.42','0.245s',...(side==='left'?['1','0']:['0','1'])];
+      assert.deepEqual(sample.states,[clear,drag,clear,drag,open,drag,clear,open,clear],scheme+' '+side);
+      assert.equal(sample.edge,scheme==='dark'?'#0b0a0f':'#e4dfd5');
+      assert.equal(sample.shade,'none');
+      assert.equal(sample.direction,side==='left'?'right':'left');
+    }
   }
 }
 
@@ -331,7 +393,7 @@ export async function quoteAccents(page,classes){
         ${depths.map(row).join('')}
       </div></div>
       <div class="markdown-source-view mod-cm6"><span class="cm-blockquote-border"></span></div>
-      <span id="accent" style="color:var(--sk-quote-rule)"></span>`;
+      <span id="accent" style="color:var(--indentation-guide-color)"></span>`;
   },depths);
   const starts=depths.map((depth,i)=>Array.from({length:depth},(_,level)=>level>=(depths[i-1]||0)));
   const layouts=[

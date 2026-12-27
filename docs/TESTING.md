@@ -1,5 +1,24 @@
 # Testing skepvox
 
+## 1.0.5
+
+### Reading and navigation
+
+- In Obsidian 1.16.2 on macOS, 15 pairs of Reading view and Live Preview samples from *Jetty*, *Lists* and *Measure* differed by at most 0.094 CSS px at matching text positions. The checks used both schemes and 14, 16 and 20 px text. At 16 px, the first guide sits 8 px from the paragraph edge. Each level adds 24 px. Bullets, numbered items, tasks and quotes use the same neutral guide and starting mark.
+- In Tide Atlas on the iPhone 15 Pro, the center of New Tab moved to the 196.5 px midpoint of the 393 px screen. On the unfolded Duo the pinned tree and the trees in both halves of Split View move 8 CSS px left to match the native title. In Dark and Light the folder icons start within one physical pixel of the T in Tide Atlas across the portrait, folded, pinned and Split View captures. The three marks in the pinned Lists example line up with the folder guides at 28.5, 52.5 and 76.5 CSS px.
+- The wired iPhone and Duo inventories each matched all 473 files and 68 folders on desktop. The [gallery](./SCREENSHOTS.md) contains 23 desktop, 10 portrait and 37 Duo captures. We retook the affected scenes after each layout change. We verified the packaged files on macOS and the Duo. The iPhone 15 Pro used the same effect before the Duo layout changes.
+
+### Side panes
+
+- The note softens behind either drawer in portrait. On iPhone 15 Pro, a slow swipe exposed the drag and release states to CSS. The native view moved while the web view's coordinates stayed fixed. During a drag the blur increases to 2.5 px over 850 ms. On release it settles at 14 px or fades to zero over 245 ms. Reversing direction mid-drag cannot change the target until release.
+- Check both drawers in Dark and Light. Look for a continuous background under the clock and battery on the portrait phone. On the folded Duo and in Split View, check the rail and the note separately. The rail stays sharp. In the full unfolded layout, the pinned pane and the note both stay sharp.
+
+### Browser checks
+
+Chromium and WebKit each checked 78 layout frames, 30 list cases, 24 text size cases, 56 quote marks, 32 Appearance layouts and 96 theme browser transitions. The drawer checks cover both sides, both schemes, cancelled drags, pinned panes, the two Split View positions and Reduce Motion. These tests replay CSS states. They do not simulate native gesture travel. Landscape phone and Reduce Motion checks used browser fixtures.
+
+Stylelint reported 28 warnings and no errors. Review the 21 scoped `:has()` uses, five overrides of inline styles and two compatibility warnings for text decoration and hanging punctuation when updating Obsidian.
+
 ## 1.0.4
 
 The [Appearance review](./UI-POLISH.md) covers the main pane, desktop sidebar and community theme browser. Chromium and WebKit each checked 32 Appearance layouts, six theme detail layouts and 96 phone theme browser transitions. Checks include narrow windows, long labels, focus, press feedback and matching fills across platforms. The lowest measured control label contrast across eight accent settings was 6.10 to 1.

@@ -1,4 +1,4 @@
-/* skepvox 1.0.4 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.5 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1275,7 +1275,7 @@ body {
   --sk-bookmark-ink: currentcolor;
 }
 
-/* Violet-black and cream paper. Titles and folder silhouettes use the
+/* Dark and cream paper. Titles and folder silhouettes use the
    opposite page color. Keep the reading surfaces opaque in both modes. */
 body.theme-dark {
   color-scheme: dark;
@@ -1303,13 +1303,20 @@ body.theme-dark {
   --sk-shadow: #070609;
   --sk-rule: #272232;
   --sk-guide: #474356;
-  --sk-quote-rule: #787388;
+  --sk-drawer-shade: rgb(0 0 0 / 38%);
+  --sk-drawer-edge: #0b0a0f;
   --text-normal: #d8e1ee;
   --text-muted: #a4b1c4;
   --text-faint: #8f9db1;
   --sk-title: #f6f1e6;
   --sk-signal: #c7d6ff;
-  --sk-link: #b9cdef;
+  --sk-cool: #b9cdef;
+  --sk-link: #91d6ce;
+  --h2-color: #e4ddcf;
+  --h3-color: #d2cabb;
+  --h4-color: #c1b7a7;
+  --h5-color: #afa694;
+  --h6-color: #9e9686;
   --sk-link-hover: #e3ebff;
   --sk-emphasis: #e6c691;
   --sk-property-key: #adc2a5;
@@ -1365,13 +1372,20 @@ body.theme-light {
   --sk-shadow: #d6d5ce;
   --sk-rule: #e1ded6;
   --sk-guide: #c3bdc3;
-  --sk-quote-rule: #756e80;
+  --sk-drawer-shade: rgb(0 0 0 / 7.3%);
+  --sk-drawer-edge: #e4dfd5;
   --text-normal: #383341;
   --text-muted: #50495c;
   --text-faint: #554e60;
   --sk-title: #0e0c13;
   --sk-signal: #2a2141;
-  --sk-link: #393054;
+  --sk-cool: #393054;
+  --sk-link: #145e60;
+  --h2-color: #26232d;
+  --h3-color: #3b3741;
+  --h4-color: #4b4751;
+  --h5-color: #5d5962;
+  --h6-color: #6f6973;
   --sk-link-hover: #070609;
   --sk-emphasis: #68502d;
   --sk-property-key: #435f48;
@@ -1446,17 +1460,17 @@ body:is(.theme-dark, .theme-light) {
   --code-background: var(--sk-code);
   --code-normal: var(--text-normal);
   --code-comment: var(--text-muted);
-  --code-function: var(--sk-link);
+  --code-function: var(--sk-cool);
   --code-important: var(--text-error);
   --code-keyword: var(--sk-signal);
   --code-operator: var(--text-muted);
-  --code-property: var(--sk-link);
+  --code-property: var(--sk-cool);
   --code-punctuation: var(--text-muted);
   --code-string: var(--text-success);
   --code-tag: var(--sk-signal);
   --code-value: var(--sk-emphasis);
-  --bold-color: var(--sk-title);
-  --italic-color: var(--sk-emphasis);
+  --bold-color: var(--sk-emphasis);
+  --italic-color: var(--text-muted);
   --checkbox-color: var(--sk-action);
   --checkbox-color-hover: var(--sk-action-hover);
   --checkbox-marker-color: var(--background-primary);
@@ -1467,11 +1481,6 @@ body:is(.theme-dark, .theme-light) {
   --icon-color-active: var(--sk-signal);
   --icon-color-focused: var(--sk-title);
   --h1-color: var(--sk-title);
-  --h2-color: var(--sk-title);
-  --h3-color: var(--sk-title);
-  --h4-color: var(--sk-title);
-  --h5-color: var(--sk-title);
-  --h6-color: var(--sk-title);
 
   /* Named swatches stay distinct for annotations, status and Canvas. */
   --color-red-rgb: var(--sk-error-rgb);
@@ -1503,6 +1512,7 @@ body:is(.theme-dark, .theme-light) {
   --sk-guide-width: 1px;
   --sk-guide-edge: calc(50% - var(--sk-guide-width) / 2);
   --sk-guide-stroke: linear-gradient(90deg, transparent var(--sk-guide-edge), currentcolor 0 calc(100% - var(--sk-guide-edge)), transparent 0);
+  --sk-control-border: var(--color-base-50);
   --sk-tick-width: 1.6px;
   --sk-tick-radius: calc(var(--sk-tick-width) / 2);
   --sk-tick-edge: calc(50% - var(--sk-tick-radius));
@@ -1562,7 +1572,7 @@ body:is(.theme-dark, .theme-light) {
   --nav-indentation-guide-color: var(--sk-guide);
   --icon-opacity: 0.9;
   --graph-line: var(--sk-guide);
-  --graph-node: var(--sk-link);
+  --graph-node: var(--sk-cool);
   --graph-node-tag: var(--text-success);
   --graph-node-attachment: var(--sk-emphasis);
   --graph-node-focused: var(--sk-action);
@@ -1590,7 +1600,8 @@ body:not(.is-mobile) {
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
-.mod-root .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-title {
+.mod-root .workspace-tab-header:is([data-type="graph"], [data-type="empty"]) .workspace-tab-header-inner-title,
+.mod-root .workspace-leaf-content[data-type="empty"] :is(.view-header-title, .empty-state-title, .empty-state-action .text-button-label) {
   text-transform: capitalize;
 }
 
@@ -1934,6 +1945,23 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   padding-inline: 0;
 }
 
+/* Reuse the Duo action fill without changing desktop controls or shortcuts. */
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
+  .empty-state-action-list > .empty-state-action:not(.mod-warning, .mod-destructive, .is-disabled, [aria-disabled="true"]) {
+  background-color: var(--sk-selected);
+  border-color: transparent;
+  color: var(--text-normal);
+
+  &:hover {
+    background-color: var(--sk-match);
+  }
+
+  &:active {
+    background-color: var(--sk-action);
+    color: var(--background-primary);
+  }
+}
+
 .nav-file-title:is([data-path="README.md" i], [data-path$="/README.md" i]) {
   --sk-file: var(--sk-icon-book);
 }
@@ -2219,7 +2247,7 @@ body:is(.theme-dark, .theme-light) {
   --p-spacing: var(--sk-line);
   --p-spacing-empty: 0px;
   --blockquote-border-thickness: var(--sk-guide-width);
-  --blockquote-border-color: var(--sk-quote-rule);
+  --blockquote-border-color: var(--indentation-guide-color);
   --blockquote-color: var(--text-muted);
   --blockquote-font-style: normal;
   --blockquote-background-color: transparent;
@@ -2230,9 +2258,10 @@ body:is(.theme-dark, .theme-light) {
   /* The parent mark and each continuation use the same full indent
      as their drawing area, including at fractional zoom. */
   --sk-guide-x: calc(var(--sk-axis) - var(--sk-step) / 2);
+  --sk-tick-length: 0.7em;
   --sk-tick-paint: var(--sk-tick-cap) center top / 100% var(--sk-tick-width) no-repeat,
-    var(--sk-tick-cap) center calc(0.7em - var(--sk-tick-width)) / 100% var(--sk-tick-width) no-repeat,
-    var(--sk-tick-bar) center var(--sk-tick-radius) / 100% calc(0.7em - var(--sk-tick-width)) no-repeat;
+    var(--sk-tick-cap) center calc(var(--sk-tick-length) - var(--sk-tick-width)) / 100% var(--sk-tick-width) no-repeat,
+    var(--sk-tick-bar) center var(--sk-tick-radius) / 100% calc(var(--sk-tick-length) - var(--sk-tick-width)) no-repeat;
   --sk-branch: var(--sk-tick-paint),
     linear-gradient(to right, transparent var(--sk-guide-edge), var(--indentation-guide-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
   --sk-bullet-start: calc((var(--sk-line) + var(--list-bullet-size)) * 0.5 + 2px);
@@ -2272,7 +2301,7 @@ body:is(.theme-dark, .theme-light) {
   --table-text-size: 0.92em;
   --table-line-height: 1.48;
   --hr-color: var(--sk-rule);
-  --hr-thickness: 1px;
+  --hr-thickness: var(--sk-guide-width);
 }
 
 .markdown-rendered,
@@ -2302,6 +2331,24 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view .cm-header,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
   letter-spacing: -0.025em;
+}
+
+.markdown-rendered hr,
+.markdown-source-view:where(.mod-cm6.is-live-preview) .hr > hr {
+  position: relative;
+  overflow: visible;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc((var(--hr-thickness) + var(--sk-tick-width)) / -2);
+    inline-size: var(--sk-tick-length);
+    block-size: var(--sk-tick-width);
+    background: var(--sk-signal);
+    border-radius: var(--sk-tick-radius);
+    pointer-events: none;
+  }
 }
 
 /* The editor nests the label inside a resolution marker. */
@@ -2350,7 +2397,7 @@ body:is(.theme-dark, .theme-light) {
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-active:not([class~="HyperMD-codeblock"]) {
-  background-color: color-mix(in srgb, var(--sk-link) 4%, transparent);
+  background-color: color-mix(in srgb, var(--sk-cool) 4%, transparent);
 }
 
 /* Upright emphasis keeps the same advance as the surrounding text.
@@ -2375,20 +2422,41 @@ body:is(.theme-dark, .theme-light) {
   font-weight: 500;
 }
 
-/* One marker and space per level, including the note's letter spacing.
-   Obsidian omits both markers and inline offsets on lazy continuations. */
-.markdown-rendered blockquote,
-.markdown-source-view.mod-cm6.is-live-preview [class~="HyperMD-quote"] {
-  --sk-quote-step: calc(2ch + 2 * var(--sk-tracking));
+.markdown-rendered :is(strong, b) :is(em, i):not(a *),
+.markdown-rendered :is(em, i) :is(strong, b):not(a *),
+.markdown-source-view.mod-cm6 .cm-strong.cm-em:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url) {
+  color: var(--bold-color);
 }
 
-.markdown-rendered blockquote {
+.markdown-rendered :is(strong, em, b, i) a.internal-link:not(.is-unresolved, :hover),
+.markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link:not(.cm-formatting, :hover) {
+  color: var(--link-color);
+}
+
+/* Use the list axis and text column at every quote depth. */
+.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
   position: relative;
-  padding-inline: calc(var(--sk-quote-step) - var(--blockquote-border-thickness)) 0;
+  border-inline-start: 0;
+  padding-inline: var(--sk-step) 0;
+
+  /* Each new level follows its parent on the next line. */
+  & > p:has(+ blockquote) {
+    margin-block-end: 0;
+  }
+
+  & > p + blockquote {
+    margin-block-start: 0;
+  }
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote-lazy"] {
+.markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol) + .el-blockquote > blockquote {
+  margin-block-start: var(--p-spacing);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > [class~="HyperMD-quote"]:not([class~="HyperMD-list-line"], [class~="HyperMD-callout"]) {
   --sk-quote-depth: 1;
+  --sk-quote-indent: calc(var(--sk-quote-depth) * var(--sk-step));
 
   &[class~="HyperMD-quote-2"] { --sk-quote-depth: 2; }
   &[class~="HyperMD-quote-3"] { --sk-quote-depth: 3; }
@@ -2398,30 +2466,39 @@ body:is(.theme-dark, .theme-light) {
   &[class~="HyperMD-quote-7"] { --sk-quote-depth: 7; }
   &[class~="HyperMD-quote-8"] { --sk-quote-depth: 8; }
 
-  padding-inline-start: calc(var(--sk-quote-depth) * var(--sk-quote-step));
+  /* The editor sets both offsets inline using the Markdown marker width. */
+  padding-inline-start: var(--sk-quote-indent) !important;
+  text-indent: var(--sk-quote-hang, calc(0px - var(--sk-quote-indent))) !important;
 
-  /* The native ::before supplies the outer rule. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: var(--sk-quote-step);
-    inline-size: calc((var(--sk-quote-depth) - 1) * var(--sk-quote-step));
-    background: linear-gradient(to right, var(--blockquote-border-color) var(--blockquote-border-thickness), transparent 0) 0 0 / var(--sk-quote-step) 100%;
-    pointer-events: none;
+  & > :is(.cm-formatting-quote-1, .cm-blockquote-border) {
+    display: inline-block;
+    inline-size: var(--sk-step);
+    text-indent: 0;
+    white-space: pre;
   }
 
-  &:dir(rtl)::after {
-    background-image: linear-gradient(to left, var(--blockquote-border-color) var(--blockquote-border-thickness), transparent 0);
-    background-position: right top;
+  /* A space after an inner > belongs to that marker's column. */
+  & > .cm-blockquote-border ~ .cm-formatting-quote {
+    display: inline-block;
+    inline-size: 0;
+    text-indent: 0;
+    white-space: normal;
   }
-}
 
-/* Each rendered quote owns a guide, including quotes inside quotes.
-   Keep its mark and rule in identical boxes at fractional zoom. */
-.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
-  border-inline-start: 0;
-  padding-inline-start: var(--sk-quote-step);
+  &[class~="HyperMD-quote-lazy"] {
+    --sk-quote-hang: 0px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--sk-step) + var(--sk-guide-x));
+      inline-size: calc(var(--sk-quote-indent) - var(--sk-step));
+      color: var(--blockquote-border-color);
+      background: var(--sk-guide-stroke) 0 0 / var(--sk-step) 100%;
+      pointer-events: none;
+    }
+  }
 }
 
 .markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::before,
@@ -2429,7 +2506,7 @@ body:is(.theme-dark, .theme-light) {
   content: "";
   position: absolute;
   inset-block: 0;
-  inset-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+  inset-inline-start: var(--sk-guide-x);
   inline-size: var(--sk-step);
   border-inline-start: 0;
   color: var(--blockquote-border-color);
@@ -2437,30 +2514,27 @@ body:is(.theme-dark, .theme-light) {
   pointer-events: none;
 }
 
-/* Each block starts once. In Live Preview the line owns the outer guide. */
 .markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::after,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-quote"]:not([class~="HyperMD-quote-lazy"], [class~="HyperMD-quote"] + *)::after {
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+  inset-inline-start: var(--sk-guide-x);
   inline-size: var(--sk-step);
-  block-size: 0.7em;
-  color: var(--sk-signal);
+  block-size: var(--sk-tick-length);
+  color: var(--sk-marker);
   background: var(--sk-tick-paint);
   pointer-events: none;
 }
 
-/* The editor puts the inner guides on the marker spans. After a line at
-   depth N, only the Nth and later inner markers start a new quote. Keep
-   the native marker position even when the author omits spaces between >s. */
+/* Only newly opened levels get a starting mark. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"] {
   & > .cm-blockquote-border::before {
-    margin-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+    margin-inline-start: var(--sk-guide-x);
     inline-size: var(--sk-step);
     border-inline-start: 0;
-    color: var(--sk-signal);
+    color: var(--sk-marker);
     background: var(--sk-quote-start, none),
       linear-gradient(90deg, transparent var(--sk-guide-edge), var(--blockquote-border-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
   }
@@ -2912,9 +2986,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 
   & ol:not([type]) > li:not(.task-list-item) {
-    &::marker {
-      content: "";
-    }
+    list-style-type: none;
 
     &::before {
       --sk-digit: calc(0.5 * var(--checkbox-size) - 0.5ch);
@@ -3014,7 +3086,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     width: var(--sk-step);
 
     /* A short parent can end before the tick does. */
-    min-height: 0.7em;
+    min-height: var(--sk-tick-length);
     color: var(--sk-marker);
     background: var(--sk-branch);
     z-index: 1;
@@ -3059,11 +3131,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     --sk-link-start: var(--sk-bullet-start);
 
     inset-inline-start: 0;
-    margin-inline-end: calc(var(--sk-step) - 2ch);
+    margin-inline-end: calc(var(--sk-step) - 2ch - var(--sk-tracking));
   }
 
   & > .cm-formatting-list-ul .list-bullet {
-    inset-inline-start: calc(0.5 * var(--checkbox-size) - 0.5ch);
+    inline-size: 1ch;
+    inset-inline-start: calc(var(--sk-axis) - 0.5ch);
   }
 
   & > .cm-formatting-list-ol {
@@ -3209,8 +3282,94 @@ body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-con
   --sk-tree-shift: 5px;
 }
 
-body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail) .workspace-drawer.mod-left .nav-files-container {
+/* The unfolded, pinned vault switcher starts 8px closer to the edge. */
+body.is-ios.is-phone.has-native-chrome:where(.is-fold-open) .workspace-drawer.mod-left.is-pinned .nav-files-container {
   --sk-tree-shift: -3px;
+}
+
+/* Split View uses the pinned title inset in a separate sidebar web view.
+   Each half is 469px wide. The 466px front screen keeps its own inset. */
+@media (width > 466px) and (orientation: portrait) {
+  body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:where(.has-leading-rail, .has-trailing-rail)
+    .workspace-drawer.mod-left .nav-files-container {
+    --sk-tree-shift: -3px;
+  }
+}
+
+/* iOS moves the native sheet outside the web view. The theme can see
+   drag and release, but not travel. Keep text legible during a long drag
+   and only finish the blur if the drawer stays open on release.
+   A single half of Split View uses the same overlay as the front screen. */
+@media screen and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  body.is-ios.is-phone.has-native-chrome.has-sidebar-web-view:not(.is-fold-open) {
+    &:not(.is-sidebar-web-view) .workspace:not(.is-left-sidedock-pinned, .is-right-sidedock-pinned) {
+      & > .mod-root {
+        transition: filter 245ms ease-in-out, opacity 245ms ease-in-out;
+      }
+
+      &:is(.is-left-sidedock-open, .is-right-sidedock-open) {
+        overflow: hidden;
+        background-color: var(--background-primary);
+
+        & > .mod-root {
+          filter: blur(14px);
+          opacity: 0.42;
+        }
+
+        &.is-dragging-sidebar > .mod-root {
+          filter: blur(2.5px);
+          opacity: 0.88;
+          transition-duration: 850ms;
+          transition-timing-function: linear;
+        }
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 245ms ease-in-out;
+        background: linear-gradient(to right, var(--background-primary), transparent 57px);
+      }
+
+      &::after {
+        transform: scaleX(-1);
+      }
+
+      &.is-left-sidedock-open:not(.is-dragging-sidebar)::before,
+      &.is-right-sidedock-open:not(.is-dragging-sidebar)::after {
+        opacity: 1;
+      }
+    }
+
+    /* Continue the edge color under the native rounded corners. */
+    &.is-sidebar-web-view {
+      background-color: var(--sk-drawer-edge);
+
+      & .workspace-drawer:not(.is-pinned) {
+        --sk-drawer-side: right;
+
+        box-shadow: 0 0 0 100vmax var(--sk-drawer-edge);
+
+        &.mod-right {
+          --sk-drawer-side: left;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 5;
+          pointer-events: none;
+          background: linear-gradient(to var(--sk-drawer-side), transparent 15%, var(--sk-drawer-shade) 99%);
+        }
+      }
+    }
+  }
 }
 
 /* Only the left drawer has a native vault switcher. The separate web
@@ -3368,6 +3527,24 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr)
     :is(.markdown-preview-view, .cm-scroller, .seamless-scroller):not(.markdown-embed *) {
     padding-inline-end: calc(var(--file-margins-x) + var(--safe-area-inset-right, 0px));
   }
+}
+
+/* On a phone without a rail, balance the unequal controls around the
+   midpoint of the page. Keep the native rail and pane rules separate. */
+body.is-ios.is-phone.has-native-chrome:not(.has-leading-rail, .has-trailing-rail) .mod-root
+  .workspace-leaf-content[data-type="empty"] > .view-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+  align-items: center;
+
+  & > .view-header-left { justify-self: start; }
+
+  & > .view-header-title-container {
+    justify-content: center;
+    min-width: 0;
+  }
+
+  & > .view-actions { justify-self: end; }
 }
 
 body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail):dir(ltr) .mod-root {
@@ -4082,7 +4259,7 @@ body .mod-community-theme {
     & .stepper {
       --stepper-background: var(--sk-appearance-secondary);
       --stepper-background-hover: var(--sk-selected);
-      --stepper-divider-color: var(--sk-quote-rule);
+      --stepper-divider-color: var(--sk-control-border);
       --input-shadow: var(--sk-control-edge);
     }
 
@@ -4250,7 +4427,7 @@ body.is-ios.is-phone .mod-community-theme {
   }
 
   & .community-item.is-selected {
-    box-shadow: inset 0 0 0 1px var(--sk-quote-rule);
+    box-shadow: inset 0 0 0 1px var(--sk-control-border);
   }
 
   & .community-item-name {
@@ -4316,11 +4493,16 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --text-muted: var(--text-normal);
     --text-faint: var(--text-normal);
     --sk-guide: var(--text-normal);
-    --sk-quote-rule: var(--text-normal);
+    --sk-control-border: var(--text-normal);
     --sk-rule: var(--text-normal);
     --icon-opacity: 1;
     --sk-signal: var(--text-normal);
     --sk-emphasis: var(--sk-title);
+    --h2-color: var(--sk-title);
+    --h3-color: var(--sk-title);
+    --h4-color: var(--sk-title);
+    --h5-color: var(--sk-title);
+    --h6-color: var(--sk-title);
     --sk-marker: var(--text-normal);
     --sk-property-key: var(--text-normal);
     --sk-property-value: var(--text-normal);
@@ -4365,7 +4547,14 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-signal: #12121a;
     --sk-emphasis: #503f21;
     --sk-link: #143458;
-    --sk-quote-rule: #555;
+    --sk-cool: #143458;
+    --h2-color: var(--sk-title);
+    --h3-color: var(--sk-title);
+    --h4-color: var(--sk-title);
+    --h5-color: var(--sk-title);
+    --h6-color: var(--sk-title);
+    --sk-guide: #555;
+    --sk-control-border: #555;
     --sk-marker: #222;
     --sk-property-key: #222;
     --sk-property-value: #222;

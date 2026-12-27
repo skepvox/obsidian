@@ -40,7 +40,7 @@ body:is(.theme-dark, .theme-light) {
   --p-spacing: var(--sk-line);
   --p-spacing-empty: 0px;
   --blockquote-border-thickness: var(--sk-guide-width);
-  --blockquote-border-color: var(--sk-quote-rule);
+  --blockquote-border-color: var(--indentation-guide-color);
   --blockquote-color: var(--text-muted);
   --blockquote-font-style: normal;
   --blockquote-background-color: transparent;
@@ -51,9 +51,10 @@ body:is(.theme-dark, .theme-light) {
   /* The parent mark and each continuation use the same full indent
      as their drawing area, including at fractional zoom. */
   --sk-guide-x: calc(var(--sk-axis) - var(--sk-step) / 2);
+  --sk-tick-length: 0.7em;
   --sk-tick-paint: var(--sk-tick-cap) center top / 100% var(--sk-tick-width) no-repeat,
-    var(--sk-tick-cap) center calc(0.7em - var(--sk-tick-width)) / 100% var(--sk-tick-width) no-repeat,
-    var(--sk-tick-bar) center var(--sk-tick-radius) / 100% calc(0.7em - var(--sk-tick-width)) no-repeat;
+    var(--sk-tick-cap) center calc(var(--sk-tick-length) - var(--sk-tick-width)) / 100% var(--sk-tick-width) no-repeat,
+    var(--sk-tick-bar) center var(--sk-tick-radius) / 100% calc(var(--sk-tick-length) - var(--sk-tick-width)) no-repeat;
   --sk-branch: var(--sk-tick-paint),
     linear-gradient(to right, transparent var(--sk-guide-edge), var(--indentation-guide-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
   --sk-bullet-start: calc((var(--sk-line) + var(--list-bullet-size)) * 0.5 + 2px);
@@ -93,7 +94,7 @@ body:is(.theme-dark, .theme-light) {
   --table-text-size: 0.92em;
   --table-line-height: 1.48;
   --hr-color: var(--sk-rule);
-  --hr-thickness: 1px;
+  --hr-thickness: var(--sk-guide-width);
 }
 
 .markdown-rendered,
@@ -123,6 +124,24 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view .cm-header,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
   letter-spacing: -0.025em;
+}
+
+.markdown-rendered hr,
+.markdown-source-view:where(.mod-cm6.is-live-preview) .hr > hr {
+  position: relative;
+  overflow: visible;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc((var(--hr-thickness) + var(--sk-tick-width)) / -2);
+    inline-size: var(--sk-tick-length);
+    block-size: var(--sk-tick-width);
+    background: var(--sk-signal);
+    border-radius: var(--sk-tick-radius);
+    pointer-events: none;
+  }
 }
 
 /* The editor nests the label inside a resolution marker. */
@@ -171,7 +190,7 @@ body:is(.theme-dark, .theme-light) {
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-active:not([class~="HyperMD-codeblock"]) {
-  background-color: color-mix(in srgb, var(--sk-link) 4%, transparent);
+  background-color: color-mix(in srgb, var(--sk-cool) 4%, transparent);
 }
 
 /* Upright emphasis keeps the same advance as the surrounding text.
@@ -196,20 +215,41 @@ body:is(.theme-dark, .theme-light) {
   font-weight: 500;
 }
 
-/* One marker and space per level, including the note's letter spacing.
-   Obsidian omits both markers and inline offsets on lazy continuations. */
-.markdown-rendered blockquote,
-.markdown-source-view.mod-cm6.is-live-preview [class~="HyperMD-quote"] {
-  --sk-quote-step: calc(2ch + 2 * var(--sk-tracking));
+.markdown-rendered :is(strong, b) :is(em, i):not(a *),
+.markdown-rendered :is(em, i) :is(strong, b):not(a *),
+.markdown-source-view.mod-cm6 .cm-strong.cm-em:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url) {
+  color: var(--bold-color);
 }
 
-.markdown-rendered blockquote {
+.markdown-rendered :is(strong, em, b, i) a.internal-link:not(.is-unresolved, :hover),
+.markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link:not(.cm-formatting, :hover) {
+  color: var(--link-color);
+}
+
+/* Use the list axis and text column at every quote depth. */
+.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
   position: relative;
-  padding-inline: calc(var(--sk-quote-step) - var(--blockquote-border-thickness)) 0;
+  border-inline-start: 0;
+  padding-inline: var(--sk-step) 0;
+
+  /* Each new level follows its parent on the next line. */
+  & > p:has(+ blockquote) {
+    margin-block-end: 0;
+  }
+
+  & > p + blockquote {
+    margin-block-start: 0;
+  }
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote-lazy"] {
+.markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol) + .el-blockquote > blockquote {
+  margin-block-start: var(--p-spacing);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > [class~="HyperMD-quote"]:not([class~="HyperMD-list-line"], [class~="HyperMD-callout"]) {
   --sk-quote-depth: 1;
+  --sk-quote-indent: calc(var(--sk-quote-depth) * var(--sk-step));
 
   &[class~="HyperMD-quote-2"] { --sk-quote-depth: 2; }
   &[class~="HyperMD-quote-3"] { --sk-quote-depth: 3; }
@@ -219,30 +259,39 @@ body:is(.theme-dark, .theme-light) {
   &[class~="HyperMD-quote-7"] { --sk-quote-depth: 7; }
   &[class~="HyperMD-quote-8"] { --sk-quote-depth: 8; }
 
-  padding-inline-start: calc(var(--sk-quote-depth) * var(--sk-quote-step));
+  /* The editor sets both offsets inline using the Markdown marker width. */
+  padding-inline-start: var(--sk-quote-indent) !important;
+  text-indent: var(--sk-quote-hang, calc(0px - var(--sk-quote-indent))) !important;
 
-  /* The native ::before supplies the outer rule. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: var(--sk-quote-step);
-    inline-size: calc((var(--sk-quote-depth) - 1) * var(--sk-quote-step));
-    background: linear-gradient(to right, var(--blockquote-border-color) var(--blockquote-border-thickness), transparent 0) 0 0 / var(--sk-quote-step) 100%;
-    pointer-events: none;
+  & > :is(.cm-formatting-quote-1, .cm-blockquote-border) {
+    display: inline-block;
+    inline-size: var(--sk-step);
+    text-indent: 0;
+    white-space: pre;
   }
 
-  &:dir(rtl)::after {
-    background-image: linear-gradient(to left, var(--blockquote-border-color) var(--blockquote-border-thickness), transparent 0);
-    background-position: right top;
+  /* A space after an inner > belongs to that marker's column. */
+  & > .cm-blockquote-border ~ .cm-formatting-quote {
+    display: inline-block;
+    inline-size: 0;
+    text-indent: 0;
+    white-space: normal;
   }
-}
 
-/* Each rendered quote owns a guide, including quotes inside quotes.
-   Keep its mark and rule in identical boxes at fractional zoom. */
-.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
-  border-inline-start: 0;
-  padding-inline-start: var(--sk-quote-step);
+  &[class~="HyperMD-quote-lazy"] {
+    --sk-quote-hang: 0px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--sk-step) + var(--sk-guide-x));
+      inline-size: calc(var(--sk-quote-indent) - var(--sk-step));
+      color: var(--blockquote-border-color);
+      background: var(--sk-guide-stroke) 0 0 / var(--sk-step) 100%;
+      pointer-events: none;
+    }
+  }
 }
 
 .markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::before,
@@ -250,7 +299,7 @@ body:is(.theme-dark, .theme-light) {
   content: "";
   position: absolute;
   inset-block: 0;
-  inset-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+  inset-inline-start: var(--sk-guide-x);
   inline-size: var(--sk-step);
   border-inline-start: 0;
   color: var(--blockquote-border-color);
@@ -258,30 +307,27 @@ body:is(.theme-dark, .theme-light) {
   pointer-events: none;
 }
 
-/* Each block starts once. In Live Preview the line owns the outer guide. */
 .markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::after,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-quote"]:not([class~="HyperMD-quote-lazy"], [class~="HyperMD-quote"] + *)::after {
   content: "";
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+  inset-inline-start: var(--sk-guide-x);
   inline-size: var(--sk-step);
-  block-size: 0.7em;
-  color: var(--sk-signal);
+  block-size: var(--sk-tick-length);
+  color: var(--sk-marker);
   background: var(--sk-tick-paint);
   pointer-events: none;
 }
 
-/* The editor puts the inner guides on the marker spans. After a line at
-   depth N, only the Nth and later inner markers start a new quote. Keep
-   the native marker position even when the author omits spaces between >s. */
+/* Only newly opened levels get a starting mark. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"] {
   & > .cm-blockquote-border::before {
-    margin-inline-start: calc((var(--sk-guide-width) - var(--sk-step)) / 2);
+    margin-inline-start: var(--sk-guide-x);
     inline-size: var(--sk-step);
     border-inline-start: 0;
-    color: var(--sk-signal);
+    color: var(--sk-marker);
     background: var(--sk-quote-start, none),
       linear-gradient(90deg, transparent var(--sk-guide-edge), var(--blockquote-border-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
   }
@@ -733,9 +779,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 
   & ol:not([type]) > li:not(.task-list-item) {
-    &::marker {
-      content: "";
-    }
+    list-style-type: none;
 
     &::before {
       --sk-digit: calc(0.5 * var(--checkbox-size) - 0.5ch);
@@ -835,7 +879,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     width: var(--sk-step);
 
     /* A short parent can end before the tick does. */
-    min-height: 0.7em;
+    min-height: var(--sk-tick-length);
     color: var(--sk-marker);
     background: var(--sk-branch);
     z-index: 1;
@@ -880,11 +924,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     --sk-link-start: var(--sk-bullet-start);
 
     inset-inline-start: 0;
-    margin-inline-end: calc(var(--sk-step) - 2ch);
+    margin-inline-end: calc(var(--sk-step) - 2ch - var(--sk-tracking));
   }
 
   & > .cm-formatting-list-ul .list-bullet {
-    inset-inline-start: calc(0.5 * var(--checkbox-size) - 0.5ch);
+    inline-size: 1ch;
+    inset-inline-start: calc(var(--sk-axis) - 0.5ch);
   }
 
   & > .cm-formatting-list-ol {

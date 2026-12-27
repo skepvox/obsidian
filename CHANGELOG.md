@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.5 · 27 December 2026
+
+- Headings keep their size and step from strong to softer shades across six levels. Links are blue-green, bold text takes the warm accent and italics use a quieter shade.
+- Bullets, numbers, checkboxes and quotes share the same guide colors and line up at every level in Reading view and Live Preview. Horizontal rules start with the same short, rounded mark.
+- New Tab, New Note, New Base, New Canvas and Go To File use title case across desktop and mobile. The four desktop buttons now have the same fill as on iPhone Duo.
+- On iPhone, New Tab sits directly above the center of the four actions. On iPhone Duo, the title still accounts for the side rail, and the folder icons in Files line up with the vault name.
+- On portrait iPhones, the folded iPhone Duo and either half of Split View, the note softens while you drag a side pane. It blurs fully if the pane stays open and fades back into focus when you close it. Pinned panes stay sharp. The effect respects Reduce Motion.
+- The gallery has new Dark and Light screenshots from desktop, iPhone and iPhone Duo. The directory preview shows the unfolded Duo in Dark.
+
 ## 1.0.4 · 26 December 2026
 
 - Appearance now uses rounded pickers, buttons and font controls on desktop and mobile. Manage stays readable in narrow windows. On phones, the color scheme picker and Check for updates fill the row.

@@ -57,6 +57,11 @@ test('Both Duo schemes, portrait views and desktop comparisons have matching exa
   }
 });
 
+test('The directory preview is a 512 × 288 PNG', () => {
+  const preview = PNG.sync.read(readFileSync(new URL('screenshot.png',root)));
+  assert.deepEqual([preview.width,preview.height],[512,288]);
+});
+
 test('Gallery files decode at capture resolution without private metadata', () => {
   const sizes = new Map();
   for (const name of names) {

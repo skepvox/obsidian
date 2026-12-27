@@ -57,8 +57,94 @@ body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-con
   --sk-tree-shift: 5px;
 }
 
-body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail) .workspace-drawer.mod-left .nav-files-container {
+/* The unfolded, pinned vault switcher starts 8px closer to the edge. */
+body.is-ios.is-phone.has-native-chrome:where(.is-fold-open) .workspace-drawer.mod-left.is-pinned .nav-files-container {
   --sk-tree-shift: -3px;
+}
+
+/* Split View uses the pinned title inset in a separate sidebar web view.
+   Each half is 469px wide. The 466px front screen keeps its own inset. */
+@media (width > 466px) and (orientation: portrait) {
+  body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:where(.has-leading-rail, .has-trailing-rail)
+    .workspace-drawer.mod-left .nav-files-container {
+    --sk-tree-shift: -3px;
+  }
+}
+
+/* iOS moves the native sheet outside the web view. The theme can see
+   drag and release, but not travel. Keep text legible during a long drag
+   and only finish the blur if the drawer stays open on release.
+   A single half of Split View uses the same overlay as the front screen. */
+@media screen and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  body.is-ios.is-phone.has-native-chrome.has-sidebar-web-view:not(.is-fold-open) {
+    &:not(.is-sidebar-web-view) .workspace:not(.is-left-sidedock-pinned, .is-right-sidedock-pinned) {
+      & > .mod-root {
+        transition: filter 245ms ease-in-out, opacity 245ms ease-in-out;
+      }
+
+      &:is(.is-left-sidedock-open, .is-right-sidedock-open) {
+        overflow: hidden;
+        background-color: var(--background-primary);
+
+        & > .mod-root {
+          filter: blur(14px);
+          opacity: 0.42;
+        }
+
+        &.is-dragging-sidebar > .mod-root {
+          filter: blur(2.5px);
+          opacity: 0.88;
+          transition-duration: 850ms;
+          transition-timing-function: linear;
+        }
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 245ms ease-in-out;
+        background: linear-gradient(to right, var(--background-primary), transparent 57px);
+      }
+
+      &::after {
+        transform: scaleX(-1);
+      }
+
+      &.is-left-sidedock-open:not(.is-dragging-sidebar)::before,
+      &.is-right-sidedock-open:not(.is-dragging-sidebar)::after {
+        opacity: 1;
+      }
+    }
+
+    /* Continue the edge color under the native rounded corners. */
+    &.is-sidebar-web-view {
+      background-color: var(--sk-drawer-edge);
+
+      & .workspace-drawer:not(.is-pinned) {
+        --sk-drawer-side: right;
+
+        box-shadow: 0 0 0 100vmax var(--sk-drawer-edge);
+
+        &.mod-right {
+          --sk-drawer-side: left;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 5;
+          pointer-events: none;
+          background: linear-gradient(to var(--sk-drawer-side), transparent 15%, var(--sk-drawer-shade) 99%);
+        }
+      }
+    }
+  }
 }
 
 /* Only the left drawer has a native vault switcher. The separate web
@@ -216,6 +302,24 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr)
     :is(.markdown-preview-view, .cm-scroller, .seamless-scroller):not(.markdown-embed *) {
     padding-inline-end: calc(var(--file-margins-x) + var(--safe-area-inset-right, 0px));
   }
+}
+
+/* On a phone without a rail, balance the unequal controls around the
+   midpoint of the page. Keep the native rail and pane rules separate. */
+body.is-ios.is-phone.has-native-chrome:not(.has-leading-rail, .has-trailing-rail) .mod-root
+  .workspace-leaf-content[data-type="empty"] > .view-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+  align-items: center;
+
+  & > .view-header-left { justify-self: start; }
+
+  & > .view-header-title-container {
+    justify-content: center;
+    min-width: 0;
+  }
+
+  & > .view-actions { justify-self: end; }
 }
 
 body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail):dir(ltr) .mod-root {

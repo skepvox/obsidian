@@ -41,6 +41,7 @@ test('Build is current and portable',()=>{
     ':has(+ [class~="cm-contentContainer"] > .cm-content > [class~="HyperMD-empty-line"]:nth-child(1 of .cm-line))',
     ':has(+ .mod-header)',
     ':has(> .view-content > .markdown-source-view.is-readable-line-width)',
+    ':has(+ blockquote)',
     ':has(+ a.tag)',
     ':has(+ .cm-hashtag-begin)',
     ':has(> a.tag + a.tag)',
@@ -65,8 +66,8 @@ test('Build is current and portable',()=>{
     ['body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"])','body .mod-community-theme']]]);
   assert.doesNotMatch(css,/var\(--(?:color-accent|interactive-accent-hsl|sk-accent)\b/);
   assert.doesNotMatch(css,/--sk-file-color|font-style:\s*(italic|oblique)/);
-  // Only the two inline list offsets and the native header spacer.
-  assert.deepEqual(overrides,['text-indent','padding-inline-start','margin-block-end']);
+  // Only the inline quote and list offsets and the native header spacer.
+  assert.deepEqual(overrides,['padding-inline-start','text-indent','text-indent','padding-inline-start','margin-block-end']);
 });
 
 test('The 1.0.1 type scale stays intact in notes, Files and Settings',()=>{
@@ -140,6 +141,7 @@ test('Matching role sets, inverse paper and text, neutral tree contrast',()=>{
   for(const [name,v] of Object.entries(roles)){
     assert.equal(v['color-scheme'],name);
     assert.equal(lum(v['--background-primary'])<lum(v['--text-normal']),name==='dark');
+    for(let i=2;i<=6;i++)assert.ok(ratio(v['--h'+i+'-color'],v['--background-primary'])>=4.5,name+' heading '+i);
     const properties=['key','punctuation','value'].map(role=>v['--sk-property-'+role]);
     assert.equal(new Set(properties).size,3);
     for(const c of properties)assert.ok(ratio(c,v['--background-primary'])>=4.5,name+' frontmatter');
@@ -152,7 +154,8 @@ test('Matching role sets, inverse paper and text, neutral tree contrast',()=>{
     assert.ok(ratio(v['--text-normal'],v['--text-highlight-bg'])>=4.5);
     assert.ok(ratio(v['--sk-title'],v['--sk-match'])>=4.5);
     assert.ok(ratio(v['--text-normal'],v['--background-primary'])>=7);
-    assert.ok(ratio(v['--sk-quote-rule'],v['--background-primary'])>=3);
+    assert.ok(ratio(v['--color-base-50'],v['--background-primary'])>=3);
+    assert.ok(ratio(v['--sk-marker'],v['--sk-guide'])>=3);
     assert.ok(ratio(v['--sk-signal'],v['--sk-guide'])>=3);
   }
 });

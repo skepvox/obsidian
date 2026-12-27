@@ -11,21 +11,22 @@ export async function passages(page,phoneClasses){
       document.body.className='theme-'+mode+(mobile?' '+phoneClasses:'');
       document.body.style.cssText='--font-text-size:16px';
       const quote=depth=>'cm-line HyperMD-quote HyperMD-quote-'+depth;
-      const marker='<span class="cm-blockquote-border">&gt;</span> ';
-      const lines=[1,2,3].map(d=>'<div class="'+quote(d)+'">&gt; '+marker.repeat(d-1)+'<span class="start">North</span></div>'+
+      const marker='<span class="cm-blockquote-border">&gt;</span><img class="cm-widgetBuffer" style="width:0"><span class="cm-formatting-quote"> </span>';
+      const lines=[1,2,3].map(d=>'<div class="'+quote(d)+'"><span class="cm-formatting-quote-1">&gt; </span>'+marker.repeat(d-1)+'<span class="start">North</span></div>'+
         '<div class="'+quote(d)+' HyperMD-quote-lazy"><span>Facing the water, look back toward the entrance.</span></div>').join('');
       document.body.innerHTML='<style>.cm-content{width:268px}.cm-line{position:relative}.HyperMD-quote::before{position:absolute}.cm-em{font-style:italic}</style>'+
         '<div class="markdown-reading-view"><div class="markdown-rendered"><blockquote>North<blockquote>East</blockquote></blockquote>'+
-        '<em>Low</em> <i>water</i> <strong><em>Now</em></strong></div></div>'+
+        '<em>Low</em> <i>water</i> <strong><em>Now</em></strong><hr></div></div>'+
         '<div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">'+lines+
-        '<div class="cm-line">Outside</div><div class="'+quote(1)+'">&gt; South</div><span class="cm-em">Low</span></div></div>';
+        '<div class="cm-line">Outside</div><div class="'+quote(1)+'">&gt; South</div><span class="cm-em">Low</span><div class="hr"><hr></div></div></div>';
       await document.fonts.ready;
       const q=s=>[...document.querySelectorAll(s)];
       const tick=e=>getComputedStyle(e,'::after');
+      const origin=document.querySelector('.cm-content').getBoundingClientRect().x;
       const left=e=>{
         const range=new Range();
         range.selectNodeContents(e);
-        return [...range.getClientRects()].filter(b=>b.width>12).map(b=>b.x);
+        return [...range.getClientRects()].filter(b=>b.width>12).map(b=>b.x-origin);
       };
       const body=getComputedStyle(document.body);
       const center=(e,p)=>{
@@ -34,6 +35,11 @@ export async function passages(page,phoneClasses){
       };
       return {
         widths:['--sk-guide-width','--sk-tick-width'].map(k=>body.getPropertyValue(k).trim()),
+        rules:q('hr').map(e=>{
+          const s=getComputedStyle(e,'::before');
+          return [s.left,parseFloat(s.height),parseFloat(s.width)/parseFloat(s.fontSize),s.backgroundColor];
+        }),
+        quoteColors:[...q('blockquote'),q('.HyperMD-quote')[0]].map(e=>[getComputedStyle(e,'::before').color,tick(e).color]),
         axes:[...q('blockquote'),q('.HyperMD-quote')[0]].map(e=>[center(e,'::before'),center(e,'::after')]),
         lines:q('.HyperMD-quote-lazy').map(e=>[left(e.previousElementSibling.querySelector('.start'))[0],left(e.firstChild)]),
         starts:q('blockquote,.HyperMD-quote').map(e=>tick(e).backgroundImage.includes('radial-gradient')),
@@ -46,23 +52,33 @@ export async function passages(page,phoneClasses){
         headings:[1,2,3,4,5,6].map(i=>['size','weight','color'].map(k=>body.getPropertyValue('--h'+i+'-'+k).trim()))
       };
     },{mode,mobile,phoneClasses});
-    for(const [first,rest] of info.lines){
+    for(const [depth,[first,rest]] of info.lines.entries()){
+      near(first,24*(depth+1),'step '+depth);
       assert.ok(rest.length>=2);
       for(const x of rest)near(x,first,'quote continuation');
     }
     assert.deepEqual(info.starts,[true,true,true,false,false,false,false,false,true],'rendered quotes and outer Live Preview starts');
     assert.deepEqual(info.nested.map(([mark])=>mark),[true,false,true],'mark only the new depth after a lazy line');
-    for(const [,axis] of info.nested)assert.ok(Math.abs(axis-.5)<.01,'inner tick centered on its guide');
+    for(const [,axis] of info.nested)assert.ok(Math.abs(axis-8)<.01,'inner tick centered on its guide');
     assert.deepEqual(info.widths,['1px','1.6px']);
+    for(const [start,height,length,ink] of info.rules){
+      assert.equal(start,'0px');
+      assert.ok(Math.abs(height-1.6)<.02&&Math.abs(length-.7)<.01,'horizontal mark matches the vertical mark');
+      assert.equal(ink,mode==='dark'?'rgb(199, 214, 255)':'rgb(42, 33, 65)');
+    }
+    for(const inks of info.quoteColors)assert.deepEqual(inks,mode==='dark'?
+      ['rgb(71, 67, 86)','rgb(164, 177, 196)']:['rgb(195, 189, 195)','rgb(80, 73, 92)']);
     for(const [guide,tick] of info.axes) {
-      assert.ok(Math.abs(guide-.5)<.01 && Math.abs(tick-guide)<.01,'quote mark centered on its 1px guide');
+      assert.ok(Math.abs(guide-8)<.01 && Math.abs(tick-guide)<.01,'quote mark centered on its 1px guide');
     }
     assert.deepEqual(info.emphasis.map(e=>e[0]),Array(4).fill('normal'));
     assert.deepEqual(info.emphasis.map(e=>e[1]),['500','500','700','500']);
-    assert.equal(new Set(info.emphasis.map(e=>e[2])).size,1);
+    assert.deepEqual(info.emphasis.map(e=>e[2]),mode==='dark'?
+      ['rgb(164, 177, 196)','rgb(164, 177, 196)','rgb(230, 198, 145)','rgb(164, 177, 196)']:
+      ['rgb(80, 73, 92)','rgb(80, 73, 92)','rgb(104, 80, 45)','rgb(80, 73, 92)']);
     assert.notEqual(info.emphasis[0][2],info.ink);
     assert.deepEqual(info.headings.map(h=>h[0]),Array(6).fill('1.12em'));
-    assert.equal(new Set(info.headings.map(h=>h[2])).size,1);
+    assert.equal(new Set(info.headings.map(h=>h[2])).size,6);
     assert.deepEqual(info.headings.map(h=>h[1]),['700','700','600','600','500','500']);
   }
 }

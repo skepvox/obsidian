@@ -2,7 +2,7 @@ import {themeBrowser} from './theme-browser.mjs';
 import {appearance} from './appearance.mjs';
 import {passages,selection,settings} from './reading.mjs';
 import {frontmatter,headingSpacing} from './frontmatter.mjs';
-import {workshopTree,navigation,documentLayout,inlineSpacing,graphAndDrawers,quoteAccents,desktopControls} from './regressions.mjs';
+import {workshopTree,navigation,documentLayout,inlineSpacing,graphAndDrawers,drawerBlur,quoteAccents,desktopControls} from './regressions.mjs';
 import {lists,bodySizes} from './lists.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -87,7 +87,8 @@ async function panes(page){
           live:bounds('#editing'),plain,source:bounds('#source'),numbers:bounds('.cm-gutterElement'),
           buttons:[...document.querySelectorAll('.empty-state-action')].map(n=>{
             const r=n.getBoundingClientRect();return [r.x+r.width/2,r.height,r.height-2*parseFloat(getComputedStyle(n).borderTopWidth)]}),
-          header:bounds('.view-header-title-container span'),root:bounds('.mod-root'),
+          header:bounds('[data-type="empty"] .view-header-title'),root:bounds('.mod-root'),
+          labels:[...document.querySelectorAll('[data-type="empty"] :is(.view-header-title, .text-button-label)')].map(n=>n.innerText),
           path:bounds('.view-header-title-parent'),
           text:['#reading','#editing','#source'].map(sel=>{
             const s=getComputedStyle(q(sel));
@@ -100,6 +101,7 @@ async function panes(page){
           loaded:[...document.fonts].some(f=>f.family.includes('skepvox')&&f.status==='loaded')};
       },mode);
       assert.equal(data.paper,'rgb('+colors[mode].join(', ')+')');
+      assert.deepEqual(data.labels,['New Tab','New Note','New Base','New Canvas','Go To File']);
       const expected=(base??15)*scale;
       for(const [size,line] of data.text){
         assert.ok(Math.abs(size-expected)<.01,id+' reader size '+size);
@@ -124,6 +126,8 @@ async function panes(page){
       near(data.read[0],data.live[0],id+' numbered origin');
       if(rail==='leading')near(data.read[0],left+40,id+' rail reserve');
       if(rail==='none'){
+        near(data.header[0]+data.header[1]/2,width/2,id+' New Tab');
+        for(const [x] of data.buttons)near(x,width/2,id+' centered action');
         for(const view of ['read','live','plain','source']){
           near(data[view][0],width-data[view][2],id+' centered '+view);
         }
@@ -149,6 +153,24 @@ async function panes(page){
       }
       count++;
     }
+  }
+  // The four desktop actions share the rail layout's fill. A note title
+  // with the same words must retain the user's capitalization.
+  for(const mode of ['dark','light']){
+    const result=await page.evaluate(({mode,classes})=>{
+      const tabs=document.createElement('div');
+      tabs.innerHTML=['empty','markdown'].map(type=>'<div class="workspace-tab-header" data-type="'+type+'"><span class="workspace-tab-header-inner-title">New tab</span></div>').join('');
+      document.querySelector('.mod-root').append(tabs);
+      const fills=['',classes+' has-trailing-rail'].map(s=>{
+        document.body.className='theme-'+mode+' '+s;
+        return [...document.querySelectorAll('.empty-state-action')].map(e=>getComputedStyle(e).backgroundColor);
+      });
+      const titles=[...tabs.querySelectorAll('span')].map(n=>n.innerText);
+      tabs.remove();
+      return {fills,titles};
+    },{mode,classes:bodyClasses});
+    assert.deepEqual(result.titles,['New Tab','New tab']);
+    for(const fills of result.fills)assert.deepEqual(fills,Array(4).fill(mode==='dark'?'rgb(49, 43, 65)':'rgb(207, 206, 201)'));
   }
   await page.setViewportSize({width:469,height:669});
   const padding=await page.evaluate(classes=>{
@@ -222,17 +244,17 @@ async function files(page){
           tag.style.color='var(--'+name+')';
           return getComputedStyle(tag).color;
         };
-        const graph=['graph-node','graph-node-unresolved'].map(color);
+        const graphInk=color("sk-cool"),graph=['graph-node','graph-node-unresolved'].map(color);
         const expected=['sk-link','text-muted'].map(color);
         const controls=['interactive-accent','interactive-accent-hover','text-on-accent','checkbox-color','text-selection','graph-node-focused','icon-color-active','sk-tree-selected','sk-signal','caret-color'].map(color);
         tag.remove();
-        return {surface,tint,ink,fill,hover,links,wash,rowWash,outlineWash,controls,marker,graph,expected,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
+        return {graphInk,surface,tint,ink,fill,hover,links,wash,rowWash,outlineWash,controls,marker,graph,expected,folders:rows('.nav-folder-title-content'),files:rows('.nav-file-title-content'),
           scroll:nav.scrollWidth-nav.clientWidth};
       },{mode,accent});
       const img=pixels?await screen(page):null;
       if(img)assert.deepEqual(px(img,420,15),colors[mode]);
       assert.equal(tree.scroll,0);
-      assert.deepEqual(tree.graph,tree.expected,'existing and missing graph nodes');
+      assert.deepEqual(tree.graph,[tree.graphInk,tree.expected[1]],'existing and missing graph nodes');
       assert.notEqual(tree.folders[0].shape,tree.folders[1].shape);
       const {surface}=tree,a=luminance(tree.tint),b=luminance(surface);
       assert.deepEqual(surface,mode==='dark'?[19,16,25]:[239,233,218],'Files background');
@@ -314,6 +336,7 @@ for(const engine of [chromium,webkit]){
     await workshopTree(page,bodyClasses);
     await files(page);
     await graphAndDrawers(page,bodyClasses,pixels);
+    await drawerBlur(page,bodyClasses);
     await desktopControls(page);
     await headingSpacing(page,bodyClasses);
     await page.setContent(host);

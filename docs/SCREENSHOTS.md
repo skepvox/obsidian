@@ -1,6 +1,8 @@
 # Screenshot notes
 
-The [README](../README.md) follows *Jetty*, a fictional field note in Tide Atlas. Its 70 images show skepvox 1.0.2. The phones retain the full screen and native controls. Only the desktop examples include close-ups.
+The [README](../README.md) follows *Jetty*, a fictional field note in Tide Atlas. Its 70 images show skepvox 1.0.5. The phones retain the full screen and native controls. Only the desktop examples include close-ups.
+
+The [directory thumbnail](../screenshot.png) uses the opening Dark capture of the unfolded Duo. Scale the original proportionally to 518 pixels wide. Take the top center 512 × 288 pixels to keep the vault name, selected note, lighthouse and rail in view. Keep the full 2034 × 1432 image in the README.
 
 ## iPhone Duo
 
@@ -8,7 +10,7 @@ The [README](../README.md) follows *Jetty*, a fictional field note in Tide Atlas
 
 ## Mobile
 
-[Continue in portrait](../README.md#mobile). Each of the ten images is 1180 × 2556 pixels. Files opens the section in Dark and Light with the same folders expanded, Jetty selected, the right edge of the note and the bottom controls visible. Reading, Live Preview, Backlinks and Graph View follow in pairs.
+[Continue in portrait](../README.md#mobile). Each of the ten images is 1180 × 2556 pixels. Files opens the section in Dark and Light with the same folders expanded and Jetty selected. Reading, Live Preview, Backlinks and Graph View follow in pairs. On the iPhone 15 Pro, let each drawer settle before capture. Check for a soft note edge, sharp controls and a continuous background behind the clock and battery.
 
 ## Desktop
 
