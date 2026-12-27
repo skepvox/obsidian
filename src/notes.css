@@ -445,11 +445,22 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* Reading discards blank lines after YAML. Reserve one line in both
-   views, counting an editable blank as the separator when present. */
+/* The Duo uses a shorter paragraph gap than a text line. Match that gap
+   whether the editor has a real blank after the YAML or supplies one. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-frontmatter"]:has(+ .cm-line:not([class~="HyperMD-frontmatter"], [class~="HyperMD-empty-line"])) {
-  padding-block-end: var(--sk-line);
+  min-height: calc(var(--sk-line) + var(--p-spacing));
+  padding-block-end: var(--p-spacing);
+}
+
+/* WebKit rounds a blank line down at fractional text sizes. Keep only
+   the separator at its full height, leaving any extra blanks editable. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content
+  > [class~="HyperMD-frontmatter"] + .cm-line[class~="HyperMD-empty-line"],
+.markdown-source-view.mod-cm6.is-live-preview
+  .metadata-container[data-property-count]:not([data-property-count="0"]) + [class~="cm-contentContainer"]
+  > .cm-content > [class~="HyperMD-empty-line"]:nth-child(1 of .cm-line) {
+  min-height: var(--p-spacing);
 }
 
 /* A hidden property block has a zero-height placeholder on each surface.
@@ -490,7 +501,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   gap: 0;
 
   &:not(:has(+ [class~="cm-contentContainer"] > .cm-content > [class~="HyperMD-empty-line"]:nth-child(1 of .cm-line))) {
-    margin-block-end: var(--sk-line);
+    margin-block-end: var(--p-spacing);
   }
 
   & :is(.metadata-content, .metadata-properties) {

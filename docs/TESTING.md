@@ -1,5 +1,12 @@
 # Testing skepvox
 
+## 1.0.6
+
+- The frontmatter tests cover both Duo rail positions in Dark and Light, with source YAML or the property form. With zero or one blank line, the first body line starts at the same height in Reading view and Live Preview. A second typed blank stays editable.
+- In the folded Duo layout at 466 × 678, WebKit measured an 8.72 CSS px shift with 1.0.5 and no shift with 1.0.6. Across 48 comparisons per engine covering both rail positions, portrait phones and desktop, the largest difference was 0.016 CSS px in WebKit and zero in Chromium.
+- In Obsidian on macOS, a note with four short properties followed by a bold paragraph aligned within 0.1 CSS px in both schemes, with and without a blank after the closing delimiter.
+- With the markup from that note, WebKit and Chromium measured zero shift at the folded Duo size in both schemes and both rail positions. The 473 files and 68 folders in the desktop test vault matched the phone inventories captured for 1.0.5 earlier the same day. Neither physical phone was connected for the 1.0.6 layout checks.
+
 ## 1.0.5
 
 ### Reading and navigation

@@ -3,10 +3,14 @@ import assert from 'node:assert/strict';
 // Reading drops leading blank lines. Live Preview can either show the
 // native form or leave the YAML lines and their editable separator intact.
 export async function frontmatter(page,phoneClasses) {
-  await page.setViewportSize({width:520,height:900});
-  for (const [size,scale,scheme] of [[14,1,'dark'],[16,1,'light'],[20,1,'dark'],[16,1.5,'light']]) {
-    const cases=await page.evaluate(async ({size,scale,scheme,phoneClasses})=>{
-      document.body.className='theme-'+scheme+(scale>1?' '+phoneClasses:'');
+  const layouts=[[14,1,'dark'],[16,1,'light'],[20,1,'dark'],[16,1.5,'light']];
+  for(const rail of ['leading','trailing'])for(const scheme of ['dark','light']){
+    layouts.push([15,11/12,scheme,rail],[16,1.5,scheme,rail]);
+  }
+  for (const [size,scale,scheme,rail] of layouts) {
+    await page.setViewportSize(rail?{width:466,height:678}:{width:520,height:900});
+    const cases=await page.evaluate(async ({size,scale,scheme,rail,phoneClasses})=>{
+      document.body.className='theme-'+scheme+(rail||scale>1?' '+phoneClasses:'')+(rail?' has-'+rail+'-rail':'');
       document.body.style.cssText='--font-text-size:'+size+'px;--preferred-text-scale:'+scale;
       const q=s=>document.querySelector(s),rect=e=>e.getBoundingClientRect();
       const fields=[
@@ -34,11 +38,12 @@ export async function frontmatter(page,phoneClasses) {
         q('.markdown-source-view').classList.toggle('show-properties',!raw);
         visible.hidden=raw;
         text.innerHTML=(raw?yaml:'<div contenteditable="false"></div>')+blank.repeat(count)+
-          '<div class="cm-line HyperMD-header">First</div>'+blank+'<div class="cm-line">End</div>';
+          (rail?'<div id="edit-start" class="cm-line"><span class="cm-strong">First</span></div>':'<div id="edit-start" class="cm-line HyperMD-header">First</div>')+
+          blank+'<div class="cm-line">End</div>';
         await document.fonts.ready;
         const start=rect(raw?text:visible).y;
         const line=rect(read.querySelector('.metadata-add-button')).height;
-        const first=rect(text.querySelector('.HyperMD-header'));
+        const first=rect(q('#edit-start'));
         const offsets=[...read.querySelectorAll('.metadata-property')].map((row,i)=>{
           const value=rect(row.querySelector('.metadata-property-value > *'));
           if(!raw){
@@ -60,12 +65,14 @@ export async function frontmatter(page,phoneClasses) {
           inner:rect(text.lastChild).y-first.bottom});
       }
       return results;
-    },{size,scale,scheme,phoneClasses});
+    },{size,scale,scheme,rail,phoneClasses});
     for (const c of cases) {
       const near=(a,b,label)=>assert.ok(Math.abs(a-b)<=1,label+' '+JSON.stringify(c));
-      near(c.read,6*c.line,'three properties, two delimiter rows and a separator');
+      const separator=rail?size*scale:c.line;
+      near(c.read,5*c.line+separator,'three properties, two delimiter rows and a separator');
+      if(c.count<=1)assert.ok(Math.abs(c.edit-c.read)<.1,'body shifted '+JSON.stringify({rail,size,scale,...c}));
       near(c.edit,c.read+Math.max(0,c.count-1)*c.inner,'editor respects real blanks');
-      near(c.inner,c.line,'ordinary blank line');
+      near(c.inner,separator,'ordinary blank line');
       assert.equal(new Set(c.punctuation).size,1,'matching delimiters and colons');
       assert.equal(new Set(c.keys).size,1,'matching source and form labels');
       assert.notEqual(c.keys[0],c.punctuation[0]);

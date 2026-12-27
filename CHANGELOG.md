@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.6 · 27 December 2026
+
+- On iPhone Duo, the first line after frontmatter stays in place when you switch between Live Preview and Reading view.
+
 ## 1.0.5 · 27 December 2026
 
 - Headings keep their size and step from strong to softer shades across six levels. Links are blue-green, bold text takes the warm accent and italics use a quieter shade.
