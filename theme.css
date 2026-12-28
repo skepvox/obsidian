@@ -1,4 +1,4 @@
-/* skepvox 1.0.6 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.7 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1317,8 +1317,23 @@ body.theme-dark {
   --h4-color: #c1b7a7;
   --h5-color: #afa694;
   --h6-color: #9e9686;
+  --sk-h6-active: var(--h6-color);
+  --sk-h6-callout: var(--h6-color);
+  --sk-h6-tint-selected: var(--h6-color);
+  --sk-source-selected: currentcolor;
+  --sk-h5-selected: var(--h5-color);
+  --sk-h6-selected: var(--h6-color);
   --sk-link-hover: #e3ebff;
   --sk-emphasis: #e6c691;
+  --sk-mark-bold: var(--sk-emphasis);
+  --sk-mark-muted: #afb9c8;
+  --sk-link-on-tint: var(--sk-link);
+  --sk-toggle-off: #fff;
+  --sk-toggle-on: var(--background-primary);
+  --sk-notice-action: var(--text-accent);
+  --sk-notice-progress: var(--interactive-accent);
+  --sk-notice-hover: var(--text-accent-hover);
+  --sk-notice-decoration: none;
   --sk-property-key: #adc2a5;
   --sk-property-punctuation: #c29490;
   --sk-property-value: #b8c5d1;
@@ -1386,8 +1401,23 @@ body.theme-light {
   --h4-color: #4b4751;
   --h5-color: #5d5962;
   --h6-color: #6f6973;
+  --sk-h6-active: color-mix(in srgb, var(--h6-color) 67%, var(--h5-color));
+  --sk-h6-callout: color-mix(in srgb, var(--h6-color) 40%, var(--h5-color));
+  --sk-h6-tint-selected: var(--text-normal);
+  --sk-source-selected: var(--text-normal);
+  --sk-h5-selected: var(--h4-color);
+  --sk-h6-selected: var(--text-faint);
   --sk-link-hover: #070609;
   --sk-emphasis: #68502d;
+  --sk-mark-bold: #564228;
+  --sk-mark-muted: #474153;
+  --sk-link-on-tint: #134e51;
+  --sk-toggle-off: var(--text-muted);
+  --sk-toggle-on: #fff;
+  --sk-notice-action: var(--notice-color);
+  --sk-notice-progress: var(--notice-color);
+  --sk-notice-hover: var(--notice-color);
+  --sk-notice-decoration: underline;
   --sk-property-key: #435f48;
   --sk-property-punctuation: #85514f;
   --sk-property-value: #40566b;
@@ -1432,6 +1462,8 @@ body:is(.theme-dark, .theme-light) {
   --text-accent: var(--sk-signal);
   --text-accent-hover: var(--sk-link-hover);
   --text-selection: var(--sk-selected);
+  --sk-mark-selection: color-mix(in srgb, var(--sk-selected) 70%, var(--sk-signal));
+  --sk-tree-focus: color-mix(in srgb, var(--sk-tree-selected) 87%, var(--sk-signal));
   --caret-color: var(--sk-signal);
   --link-color: var(--sk-link);
   --link-color-hover: var(--sk-link-hover);
@@ -1495,20 +1527,22 @@ body:is(.theme-dark, .theme-light) {
   --color-cyan: rgb(var(--color-cyan-rgb));
   --color-purple: rgb(var(--color-purple-rgb));
   --color-pink: rgb(var(--color-pink-rgb));
-  --callout-default: var(--sk-info-rgb);
-  --callout-info: var(--sk-info-rgb);
-  --callout-example: var(--sk-info-rgb);
-  --callout-summary: var(--sk-info-rgb);
-  --callout-quote: var(--sk-info-rgb);
-  --callout-todo: var(--sk-info-rgb);
-  --callout-tip: var(--sk-tip-rgb);
-  --callout-important: var(--sk-tip-rgb);
-  --callout-success: var(--sk-tip-rgb);
-  --callout-question: var(--sk-warning-rgb);
-  --callout-warning: var(--sk-warning-rgb);
-  --callout-bug: var(--sk-error-rgb);
-  --callout-error: var(--sk-error-rgb);
-  --callout-fail: var(--sk-error-rgb);
+
+  /* Obsidian mixes these colors directly into the tint and table borders. */
+  --callout-default: var(--color-blue);
+  --callout-info: var(--color-blue);
+  --callout-example: var(--color-blue);
+  --callout-summary: var(--color-blue);
+  --callout-quote: var(--color-blue);
+  --callout-todo: var(--color-blue);
+  --callout-tip: var(--color-green);
+  --callout-important: var(--color-green);
+  --callout-success: var(--color-green);
+  --callout-question: var(--color-yellow);
+  --callout-warning: var(--color-yellow);
+  --callout-bug: var(--color-red);
+  --callout-error: var(--color-red);
+  --callout-fail: var(--color-red);
   --sk-guide-width: 1px;
   --sk-guide-edge: calc(50% - var(--sk-guide-width) / 2);
   --sk-guide-stroke: linear-gradient(90deg, transparent var(--sk-guide-edge), currentcolor 0 calc(100% - var(--sk-guide-edge)), transparent 0);
@@ -1726,10 +1760,42 @@ body:not(.is-mobile) .workspace-ribbon::before {
   line-height: 1.55;
 }
 
-body .suggestion-item.is-selected,
-body .menu-item.selected {
-  color: var(--text-normal);
-  background: var(--sk-selected);
+body .suggestion-item.is-selected:not(.is-disabled) {
+  background-color: var(--sk-selected);
+
+  &:not(.is-warning) {
+    color: var(--text-normal);
+  }
+}
+
+/* The host applies its hover fill even when the keyboard moves the row. */
+body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
+  background-color: var(--sk-tree-selected);
+}
+
+/* Notices keep a dark background in both schemes. */
+.notice progress[value] {
+  --interactive-accent: var(--sk-notice-progress);
+}
+
+.notice .notice-cta {
+  color: var(--sk-notice-action);
+  text-decoration: var(--sk-notice-decoration);
+
+  &:is(:hover, .mobile-tap) {
+    color: var(--sk-notice-hover);
+  }
+}
+
+/* The two host foreground classes can choose the wrong ink on custom
+   colors. Older engines get a neutral label with the group color intact. */
+.canvas-node-group.is-themed.mod-canvas-color-custom .canvas-group-label:not([contenteditable="true"]) {
+  color: contrast-color(var(--canvas-color));
+
+  @supports not (color: contrast-color(red)) {
+    color: var(--text-normal);
+    background-color: var(--background-primary);
+  }
 }
 
 .workspace .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title,
@@ -1957,6 +2023,9 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   }
 
   &:active {
+    --icon-color-hover: var(--background-primary);
+    --hotkey-background: transparent;
+
     background-color: var(--sk-action);
     color: var(--background-primary);
   }
@@ -2123,6 +2192,15 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   --sk-row-fill: var(--sk-tree-current);
 
   font-weight: 600;
+}
+
+/* Keep the dragged title on the same inset layer as the other washes.
+   A second fill behind it leaves fragments at both rounded ends. */
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-being-dragged {
+  --sk-row-fill: var(--sk-tree-selected);
+
+  background-color: transparent;
+  color: var(--text-normal);
 }
 
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
@@ -2297,6 +2375,7 @@ body:is(.theme-dark, .theme-light) {
   --table-header-color: var(--sk-title);
   --table-header-weight: 600;
   --table-row-background-hover: var(--sk-hover);
+  --table-row-alt-background-hover: var(--table-row-background-hover);
   --table-cell-padding: 4px 8px;
   --table-text-size: 0.92em;
   --table-line-height: 1.48;
@@ -2357,6 +2436,12 @@ body:is(.theme-dark, .theme-light) {
   text-decoration: underline dotted;
 }
 
+/* Reading uses the resolved link's hover settings even for missing notes. */
+.markdown-rendered a.internal-link.is-unresolved {
+  --link-decoration-hover: var(--link-unresolved-decoration);
+  --link-color-hover: var(--link-unresolved-color);
+}
+
 /* Keep short names together but allow a long tag to wrap inside a pane. */
 .markdown-reading-view .markdown-rendered a.tag,
 .markdown-source-view.mod-cm6 .cm-line > .cm-hashtag {
@@ -2397,7 +2482,29 @@ body:is(.theme-dark, .theme-light) {
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-active:not([class~="HyperMD-codeblock"]) {
+  --h6-color: var(--sk-h6-active);
+
   background-color: color-mix(in srgb, var(--sk-cool) 4%, transparent);
+}
+
+/* Strengthen selected text without changing the selection background. */
+.markdown-reading-view .markdown-rendered h5::selection,
+.markdown-source-view.mod-cm6 .cm-header-5:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url)::selection {
+  color: var(--sk-h5-selected);
+}
+
+.markdown-reading-view .markdown-rendered h6::selection,
+.markdown-source-view.mod-cm6 .cm-header-6:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url)::selection {
+  color: var(--sk-h6-selected);
+}
+
+/* WebKit composites the active line under a selected link. Keep the
+   hover color, underline and unselected part of the label independent. */
+.markdown-source-view.mod-cm6:where(.is-live-preview) .cm-active > :is(.cm-hmd-internal-link, .cm-link):not(.cm-formatting, .cm-highlight) {
+  &::selection,
+  & > .cm-underline::selection {
+    color: var(--sk-link-on-tint);
+  }
 }
 
 /* Upright emphasis keeps the same advance as the surrounding text.
@@ -2428,9 +2535,51 @@ body:is(.theme-dark, .theme-light) {
   color: var(--bold-color);
 }
 
+/* Keep resolved links recognizable on the default highlight. */
 .markdown-rendered :is(strong, em, b, i) a.internal-link:not(.is-unresolved, :hover),
+.markdown-rendered mark[data-highlight=""] a.internal-link:not(.is-unresolved, :hover),
 .markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link:not(.cm-formatting, :hover) {
   color: var(--link-color);
+}
+
+/* Reading nests formatting inside a mark. The editor puts the same
+   roles on each colored span. Leave the fill and its two edges alone. */
+.markdown-rendered mark:is([data-highlight="red"], [data-highlight="orange"], [data-highlight="yellow"], [data-highlight="green"], [data-highlight="blue"], [data-highlight="purple"]),
+.markdown-source-view.mod-cm6 .cm-highlight:is(.cm-highlight-red, .cm-highlight-orange, .cm-highlight-yellow, .cm-highlight-green, .cm-highlight-blue, .cm-highlight-purple):not(.cm-formatting) {
+  --bold-color: var(--sk-mark-bold);
+  --italic-color: var(--sk-mark-muted);
+  --link-color: var(--sk-link-on-tint);
+  --link-external-color: var(--sk-link-on-tint);
+  --link-unresolved-color: var(--sk-mark-muted);
+
+  &.cm-strong,
+  & :is(strong, b) {
+    color: var(--bold-color);
+  }
+
+  &.cm-em:not(.cm-strong, .cm-hmd-internal-link, .cm-link, .cm-url) {
+    color: var(--italic-color);
+  }
+
+  & :is(a.internal-link, a.external-link):not(.is-unresolved, :hover),
+  &:is(.cm-hmd-internal-link, .cm-link, .cm-url):not(:hover) {
+    color: var(--link-color);
+  }
+
+  & .is-unresolved {
+    color: var(--link-unresolved-color);
+  }
+}
+
+/* Give a partial selection its own contrast against the underlying mark.
+   Include the nested link label, even when the selection starts inside it. */
+.markdown-rendered mark[data-highlight],
+.markdown-source-view.mod-cm6 .cm-line > .cm-highlight:not(.cm-formatting) {
+  &::selection,
+  & *::selection {
+    background-color: var(--sk-mark-selection);
+    color: var(--sk-title);
+  }
 }
 
 /* Use the list axis and text column at every quote depth. */
@@ -2449,7 +2598,8 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-.markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol) + .el-blockquote > blockquote {
+/* Separate top-level quotes have one editable blank between them. */
+.markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol, .el-blockquote) + .el-blockquote > blockquote {
   margin-block-start: var(--p-spacing);
 }
 
@@ -2469,6 +2619,16 @@ body:is(.theme-dark, .theme-light) {
   /* The editor sets both offsets inline using the Markdown marker width. */
   padding-inline-start: var(--sk-quote-indent) !important;
   text-indent: var(--sk-quote-hang, calc(0px - var(--sk-quote-indent))) !important;
+
+  /* The editor paints heading text with the quote color on the same span. */
+  & > .cm-header:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url, .cm-em, .cm-strong) {
+    &.cm-header-1 { --blockquote-color: var(--h1-color); }
+    &.cm-header-2 { --blockquote-color: var(--h2-color); }
+    &.cm-header-3 { --blockquote-color: var(--h3-color); }
+    &.cm-header-4 { --blockquote-color: var(--h4-color); }
+    &.cm-header-5 { --blockquote-color: var(--h5-color); }
+    &.cm-header-6 { --blockquote-color: var(--h6-color); }
+  }
 
   & > :is(.cm-formatting-quote-1, .cm-blockquote-border) {
     display: inline-block;
@@ -2570,13 +2730,25 @@ body:is(.theme-dark, .theme-light) {
   padding-inline: 0.4em;
 }
 
+/* A rendered callout inside a colored Canvas card has its own tint. */
+.canvas-node.is-themed .canvas-node-content {
+  --h6-color: var(--sk-h6-active);
+}
+
 .markdown-rendered .callout {
+  --h6-color: var(--sk-h6-callout);
+
   border-radius: var(--radius-m);
-  border-inline-start: 2px solid rgb(var(--callout-color));
+  border-inline-start: 2px solid var(--callout-color);
 }
 
 .markdown-rendered .callout-title {
   font-weight: 600;
+}
+
+.markdown-rendered .callout h6::selection,
+.canvas-node.is-themed .canvas-node-content h6::selection {
+  color: var(--sk-h6-tint-selected);
 }
 
 .markdown-source-view.mod-cm6 [class~="cm-gutterElement"] {
@@ -2649,6 +2821,10 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 
   & .cm-hmd-frontmatter:is([class~="cm-propertyName"], .cm-atom:first-of-type) {
     color: var(--sk-property-key);
+  }
+
+  & > .cm-line:not([class~="HyperMD-codeblock"]) .cm-hmd-frontmatter::selection {
+    color: var(--sk-source-selected);
   }
 }
 
@@ -3158,10 +3334,10 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 }
 
 
-/* Hang the separator at a wrap as the rendered paragraph does. Preserve
-   indentation and source whitespace in code, lists and raw Markdown. */
+/* Hang the separator at a wrap as Reading does. Leave the active
+   heading's editable markers and the whitespace in code and lists alone. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content[class~="cm-lineWrapping"]
-  > .cm-line:is(:not([class*="HyperMD-"]), [class~="HyperMD-quote"]) {
+  > .cm-line:is(:not([class*="HyperMD-"]), [class~="HyperMD-quote"], [class~="HyperMD-header"]:not(.cm-active)) {
   white-space: pre-wrap;
 }
 
@@ -3613,6 +3789,9 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
     }
 
     & .empty-state-action:is(.mobile-tap, :active):not(.mod-warning, .is-disabled, [aria-disabled="true"]) {
+      --icon-color-hover: var(--background-primary);
+      --hotkey-background: transparent;
+
       background-color: var(--sk-action);
       color: var(--background-primary);
     }
@@ -4272,6 +4451,11 @@ body .mod-community-theme {
       --stepper-background-hover: var(--sk-selected);
       --stepper-divider-color: var(--sk-control-border);
       --input-shadow: var(--sk-control-edge);
+
+      /* The theme supplies one focus cue for each half. */
+      & .stepper-button:focus-visible {
+        box-shadow: none;
+      }
     }
 
     /* The reset glyph sits inside a larger hit area. Count its trailing
@@ -4388,7 +4572,7 @@ body .mod-community-theme {
     }
   }
 
-  & :is(.setting-item-control, .community-modal-button-container) :is(button, select, input[type="color"], .clickable-icon, .checkbox-container):focus-visible,
+  & :is(.setting-item-control, .community-modal-button-container) :is(button:not(.stepper-button), select, input[type="color"], .clickable-icon):focus-visible,
   & .community-modal-toolbar-button:focus-visible {
     outline: 2px solid currentcolor;
     outline-offset: -4px;
@@ -4398,6 +4582,54 @@ body .mod-community-theme {
      the trailing plain action outlined, including after an Update action. */
   & .community-modal-button-container > button + button:last-child:not(.mod-cta, .mod-warning, .mod-destructive) {
     background-color: transparent;
+  }
+}
+
+/* Retain the host's thumb motion, pressed state and disabled opacity. */
+.modal.mod-settings .setting-item-control > .checkbox-container {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    --toggle-thumb-color: var(--sk-toggle-off);
+
+    &.is-enabled {
+      --toggle-thumb-color: var(--sk-toggle-on);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-normal);
+    outline-offset: 2px;
+  }
+}
+
+/* Restrict the row wash to a single switch. When the row has two
+   buttons, only one half should carry the keyboard focus. */
+body .modal.mod-settings .setting-item {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    &.mod-toggle:has(> .setting-item-control > .checkbox-container:only-child:focus-visible):not(
+      :has(> .setting-item-info :is(a[href], button, [tabindex]))
+    ) {
+      background-color: var(--sk-tree-selected);
+      border-radius: var(--nav-item-radius);
+
+      & > .setting-item-control > .checkbox-container:focus-visible {
+        outline: none;
+      }
+    }
+
+    & .stepper:has(> .stepper-button:focus-visible) > .stepper-button {
+      background-color: var(--background-primary-alt);
+
+      &:focus-visible {
+        background-color: var(--sk-tree-selected);
+        color: var(--sk-title);
+        outline: none;
+        box-shadow: none;
+      }
+
+      &:not(:focus-visible, :disabled, [aria-disabled="true"]) {
+        color: var(--text-muted);
+      }
+    }
   }
 }
 
@@ -4485,11 +4717,31 @@ body.is-ios.is-phone .mod-community-theme {
   }
 }
 
-body .workspace .nav-files-container .tree-item-self:focus-visible::after,
-body .workspace .nav-files-container .tree-item.is-focused > .tree-item-self::after,
 body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visible {
   outline: 2px solid var(--text-normal);
   outline-offset: -2px;
+}
+
+/* Arrow navigation in Files sets has-focus on the title. The selected
+   range and the open file keep their own washes everywhere else. */
+body .workspace .nav-files-container :is(
+  .workspace-leaf.mod-active .tree-item-self.has-focus,
+  .tree-item-self:focus-visible,
+  .tree-item.is-focused > .tree-item-self
+):not(.is-being-renamed, .is-being-dragged) {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    --sk-row-fill: var(--sk-tree-focus);
+
+    color: var(--text-normal);
+    box-shadow: none;
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    &::after {
+      outline: 2px solid currentcolor;
+      outline-offset: -2px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4509,6 +4761,9 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --icon-opacity: 1;
     --sk-signal: var(--text-normal);
     --sk-emphasis: var(--sk-title);
+    --sk-mark-bold: var(--sk-title);
+    --sk-mark-muted: var(--text-normal);
+    --sk-link-on-tint: var(--sk-title);
     --h2-color: var(--sk-title);
     --h3-color: var(--sk-title);
     --h4-color: var(--sk-title);
@@ -4519,9 +4774,38 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-property-value: var(--text-normal);
     --sk-property-punctuation: var(--text-normal);
   }
+
+  body .checkbox-container {
+    --toggle-background: var(--background-primary);
+    --toggle-thumb-color: var(--text-normal);
+
+    &:not(.is-enabled) {
+      box-shadow: inset 0 0 0 2px var(--text-normal);
+    }
+
+    &.is-enabled {
+      --toggle-background-enabled: var(--text-normal);
+      --toggle-thumb-color: var(--background-primary);
+    }
+  }
+
+  .graph-controls {
+    /* Separate the empty track from both the filled part and the panel. */
+    --slider-track-background: color-mix(in srgb, var(--text-normal) 54%, var(--background-primary));
+  }
 }
 
 @media (forced-colors: active) {
+  body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap),
+  body .suggestion-item.is-selected:not(.is-disabled) {
+    color: HighlightText;
+    background-color: Highlight;
+
+    & :is(.menu-item-icon, .menu-item-title, .suggestion-title) {
+      color: HighlightText;
+    }
+  }
+
   .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content)::before,
   .nav-files-container .nav-folder-title-content::after {
     display: none;
@@ -4558,6 +4842,9 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-signal: #12121a;
     --sk-emphasis: #503f21;
     --sk-link: #143458;
+    --sk-link-on-tint: var(--sk-link);
+    --sk-mark-bold: var(--sk-emphasis);
+    --sk-mark-muted: var(--text-muted);
     --sk-cool: #143458;
     --h2-color: var(--sk-title);
     --h3-color: var(--sk-title);
@@ -4572,7 +4859,8 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-property-punctuation: #222;
     --text-success: #154425;
     --text-error: #702449;
-    --tag-background: #eee;
+    --sk-wash: #eee;
+    --tag-background: var(--sk-wash);
     --text-faint: #444;
   }
 

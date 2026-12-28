@@ -52,6 +52,9 @@ test('Build is current and portable',()=>{
     ':has(> .nav-folder-children)',
     ':has(+ [data-section="options"], + [data-section="core-plugins"])',
     ':has(> .setting-items > .mod-stepper)',
+    ':has(> .setting-item-control > .checkbox-container:only-child:focus-visible)',
+    ':has(> .setting-item-info :is(a[href], button, [tabindex]))',
+    ':has(> .stepper-button:focus-visible)',
     ':has(select.dropdown > option[value="moonstone"])',
     ':has(.setting-item-control > input[type="color"])'
   ].sort());
@@ -151,7 +154,9 @@ test('Matching role sets, inverse paper and text, neutral tree contrast',()=>{
         assert.ok(n>=4.5,name+' '+fg+' on '+bg+' '+n.toFixed(2));
       }
     }
-    assert.ok(ratio(v['--text-normal'],v['--text-highlight-bg'])>=4.5);
+    for(const ink of ['text-normal','text-muted','sk-link','sk-link-hover']){
+      assert.ok(ratio(v['--'+ink],v['--text-highlight-bg'])>=4.5,name+' '+ink+' on default highlight');
+    }
     assert.ok(ratio(v['--sk-title'],v['--sk-match'])>=4.5);
     assert.ok(ratio(v['--text-normal'],v['--background-primary'])>=7);
     assert.ok(ratio(v['--color-base-50'],v['--background-primary'])>=3);

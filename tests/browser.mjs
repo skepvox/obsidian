@@ -1,7 +1,9 @@
 import {themeBrowser} from './theme-browser.mjs';
 import {appearance} from './appearance.mjs';
+import {contrast} from './contrast.mjs';
 import {passages,selection,settings} from './reading.mjs';
 import {frontmatter,headingSpacing} from './frontmatter.mjs';
+import {viewParity,linkStates,headingInk} from './view-parity.mjs';
 import {workshopTree,navigation,documentLayout,inlineSpacing,graphAndDrawers,drawerBlur,quoteAccents,desktopControls} from './regressions.mjs';
 import {lists,bodySizes} from './lists.mjs';
 import {readFileSync} from 'node:fs';
@@ -339,11 +341,17 @@ for(const engine of [chromium,webkit]){
     await drawerBlur(page,bodyClasses);
     await desktopControls(page);
     await headingSpacing(page,bodyClasses);
+    await viewParity(page,bodyClasses);
+    await linkStates(page);
+    await headingInk(page,bodyClasses,pixels);
     await page.setContent(host);
     await page.addStyleTag({content:css});
     await passages(page,bodyClasses);
     await selection(page,bodyClasses,pixels);
     await settings(page,bodyClasses);
+    await page.setContent(host);
+    await page.addStyleTag({content:css});
+    await contrast(page,pixels);
     const appearanceChecks=await appearance(page,css);
     console.log(engine.name(),appearanceChecks+' Appearance layouts');
     const themes=await themeBrowser(page,css,bodyClasses,pixels);

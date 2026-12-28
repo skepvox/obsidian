@@ -1,8 +1,28 @@
-body .workspace .nav-files-container .tree-item-self:focus-visible::after,
-body .workspace .nav-files-container .tree-item.is-focused > .tree-item-self::after,
 body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visible {
   outline: 2px solid var(--text-normal);
   outline-offset: -2px;
+}
+
+/* Arrow navigation in Files sets has-focus on the title. The selected
+   range and the open file keep their own washes everywhere else. */
+body .workspace .nav-files-container :is(
+  .workspace-leaf.mod-active .tree-item-self.has-focus,
+  .tree-item-self:focus-visible,
+  .tree-item.is-focused > .tree-item-self
+):not(.is-being-renamed, .is-being-dragged) {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    --sk-row-fill: var(--sk-tree-focus);
+
+    color: var(--text-normal);
+    box-shadow: none;
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    &::after {
+      outline: 2px solid currentcolor;
+      outline-offset: -2px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,6 +42,9 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --icon-opacity: 1;
     --sk-signal: var(--text-normal);
     --sk-emphasis: var(--sk-title);
+    --sk-mark-bold: var(--sk-title);
+    --sk-mark-muted: var(--text-normal);
+    --sk-link-on-tint: var(--sk-title);
     --h2-color: var(--sk-title);
     --h3-color: var(--sk-title);
     --h4-color: var(--sk-title);
@@ -32,9 +55,38 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-property-value: var(--text-normal);
     --sk-property-punctuation: var(--text-normal);
   }
+
+  body .checkbox-container {
+    --toggle-background: var(--background-primary);
+    --toggle-thumb-color: var(--text-normal);
+
+    &:not(.is-enabled) {
+      box-shadow: inset 0 0 0 2px var(--text-normal);
+    }
+
+    &.is-enabled {
+      --toggle-background-enabled: var(--text-normal);
+      --toggle-thumb-color: var(--background-primary);
+    }
+  }
+
+  .graph-controls {
+    /* Separate the empty track from both the filled part and the panel. */
+    --slider-track-background: color-mix(in srgb, var(--text-normal) 54%, var(--background-primary));
+  }
 }
 
 @media (forced-colors: active) {
+  body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap),
+  body .suggestion-item.is-selected:not(.is-disabled) {
+    color: HighlightText;
+    background-color: Highlight;
+
+    & :is(.menu-item-icon, .menu-item-title, .suggestion-title) {
+      color: HighlightText;
+    }
+  }
+
   .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content)::before,
   .nav-files-container .nav-folder-title-content::after {
     display: none;
@@ -71,6 +123,9 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-signal: #12121a;
     --sk-emphasis: #503f21;
     --sk-link: #143458;
+    --sk-link-on-tint: var(--sk-link);
+    --sk-mark-bold: var(--sk-emphasis);
+    --sk-mark-muted: var(--text-muted);
     --sk-cool: #143458;
     --h2-color: var(--sk-title);
     --h3-color: var(--sk-title);
@@ -85,7 +140,8 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
     --sk-property-punctuation: #222;
     --text-success: #154425;
     --text-error: #702449;
-    --tag-background: #eee;
+    --sk-wash: #eee;
+    --tag-background: var(--sk-wash);
     --text-faint: #444;
   }
 

@@ -1,5 +1,43 @@
 # Testing skepvox
 
+When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
+
+## 1.0.7
+
+### Color and interaction checks
+
+We used an isolated Obsidian 1.16.2 vault on macOS with Light and Dark, 16 px text and the in-app menu enabled.
+
+- **Menus and Files.** Leave the pointer still and arrow from Add link to Add external link. Only the target took the selected-file wash (`#d1cec5` or `#322c40`). Shift+ArrowUp in Files gave the moving end of a range a stronger fill (`#bbb8b4` or `#454259`). The open file retained its own shade. Dragging a file left one rounded fill with a transparent layer behind it.
+- **Highlights.** Select just "tide" in `==morning tide rises==`. Repeat with an internal link and an external link inside a blue highlight. Forward selections in Reading and reversed selections in Live Preview measured 7.02:1 in Light and 5.55:1 in Dark. The left and right extensions still measure 0.12 em and 0.07 em. In Source, selected Light H5 and H6 reached 5.75:1 and 5.04:1. The key, colon and value in the selected YAML header each reached 7.76:1. Dark retained separate syntax colors.
+- **Callouts and tables.** Compare the 15 built-in callout types in each view. All showed a tint and a 2 px edge across four color families. Check the nested heading in an info callout, a collapsed tip and a warning containing a table. A selected Light H6 measured 7.26:1 in Reading and 7.76:1 in Live Preview. Moving across three ordinary body rows gave the same hover fill on each.
+- **Canvas and notices.** Finish editing group labels on wheat, navy and gray. The desktop renderer chose black, white and black respectively. We also checked six preset card colors. Both actions in a Light notice used the message ink. A progress bar showed `#fafafa` on `#262626`. While pressing a New Tab action, the shortcut and icon followed the label.
+- **Scrolling.** Switch views with a short heading immediately followed by a blue highlight, then two separate quotations and a final paragraph. At 0, 295, 500 and 610 px, the sampled word positions differed by at most 0.1 CSS px. Each round trip returned to its starting scroll offset. For extra blank lines see [Reading loses the number of blank lines](./OBSIDIAN-LIMITATIONS.md#reading-loses-the-number-of-blank-lines).
+
+The [contrast tests](../tests/contrast.mjs) exercise both schemes in Chromium and WebKit. They check the six named marks, painted selection contrast, switch rows with other controls, table hover, the Canvas fallback and print tag colors. Chromium also checks simulated forced colors. We checked increased contrast and forced colors by emulation. The print check used a copy of the rendered note in the app's print container.
+
+Stylelint reported no errors and 31 warnings. Of these, 24 concern scoped `:has()` selectors, including three for focused Settings controls. Five cover existing inline layout overrides. Two concern text decoration and hanging punctuation.
+
+### Quoted headings, selection and keyboard focus
+
+On 27 December 2026 we checked the following changes in an isolated Obsidian 1.16.2 vault on macOS at 16 px in Light and Dark.
+
+- **Quoted headings.** Compare `> ## Cedar` with its Reading counterpart, then move the caret into the heading and back out. The text retained its heading color at all six levels. We also checked a nested quote, working and missing links, quote markers and body text. The 120 heading text spans sampled across the desktop checks kept their bounds and type settings.
+- **Contrast.** Select fifth- and sixth-level headings in Reading and Live Preview. In Light, the painted contrast ratios rose from 4.34:1 and 3.38:1 to 5.75:1 and 5.04:1. An active sixth-level heading reached 4.77:1. Resting colors and the sampled Dark colors stayed the same. Sample the painted selection because computed styles can report the previous heading's color.
+- **Appearance.** In Font size, move between minus and plus with Tab and Shift+Tab while hovering over the other button. Only the focused half took the wash. Both targets stayed 52 × 32 px. Quick font size adjustment highlighted its whole row. With increased contrast the switch showed a 2 px outline outside its track.
+
+Chromium and WebKit checked heading colors and contrast at desktop and phone widths and focus on both buttons in all 32 Appearance layouts per engine.
+
+### Quotation gaps, heading wraps and links
+
+On 27 December 2026 we compared 1.0.6 and 1.0.7 in Obsidian 1.16.2 on macOS. The isolated test vault used 16 px text, both color schemes and no snippets or community plugins.
+
+- **Separate quotations.** Switch from Live Preview to Reading and back at 0, 260, 336, 440, 525 and 640 px in the [six-quote example](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note). The distance from the first quote to the sixth had shortened by 49.53 px. With the local build the distances matched. All 12 round trips kept their scroll positions. Across 150 paired word positions the largest vertical difference was 0.094 px. Nested quotes, callouts and paragraphs inside a quote kept their internal spacing.
+- **Heading wraps.** Use `## Measure the water just before dawn and check the lights by the bridge` with `Check here` on the next line. At 355.39 px the heading now takes two lines in both views. The 25.92 px shift below it is gone. We checked all six levels at that width and a second-level heading at four nearby widths. We also moved the caret, folded and unfolded the heading and repeated with line numbers. The first-level heading still matches the following paragraph with one blank line. Without that blank, Reading leaves 25.91 px more space.
+- **Internal links.** Hover over missing `[[West Reef]]` beside existing `[[Study]]`. The dots and muted ink stayed visible in both views. The working link kept its color in `==[[Study]]==` and `==Lighthouse [[Study]]==`. All five tested links, including a highlighted missing link, kept their bounds.
+
+The [browser tests](../tests/view-parity.mjs) compare paragraph and quotation gaps, the line containing each heading word, active headings, raw Source mode, link focus and hover, and the default and six named highlights. Chromium and WebKit each checked 288 heading combinations across both schemes, desktop, portrait and both folded Duo rail positions.
+
 ## 1.0.6
 
 - The frontmatter tests cover both Duo rail positions in Dark and Light, with source YAML or the property form. With zero or one blank line, the first body line starts at the same height in Reading view and Live Preview. A second typed blank stays editable.

@@ -387,7 +387,7 @@ export async function quoteAccents(page,classes){
     document.querySelector('.view-content').innerHTML=`
       <div class="markdown-reading-view"><div class="markdown-rendered">
         <blockquote>Channel<blockquote>Shallows<blockquote>Jetty</blockquote></blockquote></blockquote>
-        <div class="callout" style="--callout-color:24,140,172"><blockquote>Field note</blockquote></div>
+        <div class="callout" style="--callout-color:rgb(24,140,172)"><blockquote>Field note</blockquote></div>
       </div></div>
       <div class="markdown-source-view mod-cm6 is-live-preview"><div class="cm-content">
         ${depths.map(row).join('')}

@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.7 · 27 December 2026
+
+- Separate quotes keep their spacing when you switch between Live Preview and Reading view partway down a note. Headings wrap more consistently, and headings inside quotes keep their colors.
+- In-app menus use the rounded wash from Files. A stronger shade follows the keyboard in Files so you can see the end of a selection. Dragged files keep a single rounded background.
+- In Settings, Tab highlights the row for a single switch or the exact half of a paired control. Switches and Graph sliders are easier to distinguish with increased contrast.
+- Selecting part of a highlight makes the selected words easier to see. Bold text, emphasis and links match across both views in all six highlight colors. Missing links keep their dots on hover.
+- Small headings and selected Source text are easier to read. Callouts regain their title, icon, tint and table borders. Hover now follows every table row.
+- Custom Canvas group labels adapt to their background. Light notices keep actions and progress visible. New Tab icons and shortcuts stay readable while pressed.
+
 ## 1.0.6 · 27 December 2026
 
 - On iPhone Duo, the first line after frontmatter stays in place when you switch between Live Preview and Reading view.

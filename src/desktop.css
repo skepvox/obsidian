@@ -195,6 +195,9 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   }
 
   &:active {
+    --icon-color-hover: var(--background-primary);
+    --hotkey-background: transparent;
+
     background-color: var(--sk-action);
     color: var(--background-primary);
   }

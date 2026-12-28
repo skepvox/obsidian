@@ -22,7 +22,7 @@ export function appearancePane(phone) {
   <div class="setting-group"><div class="setting-item setting-item-heading"><div class="setting-item-name">Font</div></div><div class="setting-items">
     ${row('font','Interface font','Set base font for all of Obsidian.',disclosure('Skepvox JetBrains Mono',true),'mod-navigable')}
     ${row('size','Font size','Font size in pixels that affects editing and reading views.',icon+'<span class="stepper-value">16</span><div class="stepper"><button class="stepper-button">−</button><button class="stepper-button">+</button></div>','mod-stepper')}
-    ${row('quick','Quick font size adjustment','Adjust the font size using the trackpad pinch-zoom gesture.','<label class="checkbox-container"></label>','mod-toggle')}
+    ${row('quick','Quick font size adjustment','Adjust the font size using the trackpad pinch-zoom gesture.','<label class="checkbox-container" tabindex="0"></label>','mod-toggle')}
   </div></div>
   ${phone?'':'<div class="setting-group"><div class="setting-items">'+row('custom','Custom app icon','Choose a custom icon for the app.',icon+'<button>Choose</button>')+'</div></div>'}</div></div>`;
 }
@@ -47,6 +47,7 @@ const host=`<!doctype html><style>
     color:var(--text-normal);background-color:var(--stepper-background)}
   .stepper-button:first-child {border-start-start-radius:var(--stepper-radius)}
   .stepper-button:last-child {border-start-end-radius:var(--stepper-radius)}
+  .stepper .stepper-button:focus-visible {box-shadow:inset 0 0 0 3px var(--background-modifier-border-focus)}
   .checkbox-container {width:44px;height:20px}
   .community-modal-info {display:flex;flex-direction:column;padding-inline:32px}
   .is-mobile .community-modal-info {padding-inline:0}
@@ -61,6 +62,7 @@ export async function appearance(page,css) {
   await page.setContent(host);
   await page.addStyleTag({content:css});
   await sidebar(page);
+  await page.keyboard.press('Tab');
   let count=0;
   for(const phone of [false,true]) {
     // Desktop dimensions are pane widths after the sidebar and margins.
@@ -96,6 +98,22 @@ export async function appearance(page,css) {
              parseFloat(style(minus).borderTopLeftRadius)!==box(step).height/2||
              parseFloat(style(plus).borderTopRightRadius)!==box(step).height/2||
              box(minus).right!==box(plus).left)fail.push('stepper');
+          const wash=mode==='light'?'rgb(209, 206, 197)':'rgb(50, 44, 64)';
+          const rest=mode==='light'?'rgb(242, 236, 224)':'rgb(19, 16, 25)';
+          const toggle=q('#quick .checkbox-container');
+          toggle.focus({preventScroll:true});
+          if(style(q('#quick')).backgroundColor!==wash||style(toggle).outlineStyle!=='none')fail.push('switch focus');
+          toggle.blur();
+          if(style(q('#quick')).backgroundColor===wash)fail.push('switch blur');
+          for(const button of [minus,plus]){
+            const before=box(button);
+            button.focus({preventScroll:true});
+            const s=style(button);
+            if(!button.matches(':focus-visible')||s.boxShadow!=='none'||s.outlineStyle!=='none'||
+               s.backgroundColor!==wash||style(button===minus?plus:minus).backgroundColor!==rest)fail.push('stepper focus');
+            if(box(button).width!==before.width||box(button).height!==before.height)fail.push('stepper resize');
+            button.blur();
+          }
           for(const group of document.querySelectorAll('.setting-items .setting-item-control')){
             const info=box(group.previousElementSibling),r=box(group),row=box(group.parentElement);
             if(r.top<info.bottom-1&&r.left<info.right+7)fail.push('label '+group.parentElement.id);

@@ -161,6 +161,15 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   font-weight: 600;
 }
 
+/* Keep the dragged title on the same inset layer as the other washes.
+   A second fill behind it leaves fragments at both rounded ends. */
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-being-dragged {
+  --sk-row-fill: var(--sk-tree-selected);
+
+  background-color: transparent;
+  color: var(--text-normal);
+}
+
 .nav-files-container :is(.nav-file-title-content, .nav-folder-title-content) {
   min-inline-size: 0;
   flex-shrink: 1;

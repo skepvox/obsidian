@@ -377,6 +377,9 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
     }
 
     & .empty-state-action:is(.mobile-tap, :active):not(.mod-warning, .is-disabled, [aria-disabled="true"]) {
+      --icon-color-hover: var(--background-primary);
+      --hotkey-background: transparent;
+
       background-color: var(--sk-action);
       color: var(--background-primary);
     }

@@ -468,6 +468,11 @@ body .mod-community-theme {
       --stepper-background-hover: var(--sk-selected);
       --stepper-divider-color: var(--sk-control-border);
       --input-shadow: var(--sk-control-edge);
+
+      /* The theme supplies one focus cue for each half. */
+      & .stepper-button:focus-visible {
+        box-shadow: none;
+      }
     }
 
     /* The reset glyph sits inside a larger hit area. Count its trailing
@@ -584,7 +589,7 @@ body .mod-community-theme {
     }
   }
 
-  & :is(.setting-item-control, .community-modal-button-container) :is(button, select, input[type="color"], .clickable-icon, .checkbox-container):focus-visible,
+  & :is(.setting-item-control, .community-modal-button-container) :is(button:not(.stepper-button), select, input[type="color"], .clickable-icon):focus-visible,
   & .community-modal-toolbar-button:focus-visible {
     outline: 2px solid currentcolor;
     outline-offset: -4px;
@@ -594,6 +599,54 @@ body .mod-community-theme {
      the trailing plain action outlined, including after an Update action. */
   & .community-modal-button-container > button + button:last-child:not(.mod-cta, .mod-warning, .mod-destructive) {
     background-color: transparent;
+  }
+}
+
+/* Retain the host's thumb motion, pressed state and disabled opacity. */
+.modal.mod-settings .setting-item-control > .checkbox-container {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    --toggle-thumb-color: var(--sk-toggle-off);
+
+    &.is-enabled {
+      --toggle-thumb-color: var(--sk-toggle-on);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-normal);
+    outline-offset: 2px;
+  }
+}
+
+/* Restrict the row wash to a single switch. When the row has two
+   buttons, only one half should carry the keyboard focus. */
+body .modal.mod-settings .setting-item {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    &.mod-toggle:has(> .setting-item-control > .checkbox-container:only-child:focus-visible):not(
+      :has(> .setting-item-info :is(a[href], button, [tabindex]))
+    ) {
+      background-color: var(--sk-tree-selected);
+      border-radius: var(--nav-item-radius);
+
+      & > .setting-item-control > .checkbox-container:focus-visible {
+        outline: none;
+      }
+    }
+
+    & .stepper:has(> .stepper-button:focus-visible) > .stepper-button {
+      background-color: var(--background-primary-alt);
+
+      &:focus-visible {
+        background-color: var(--sk-tree-selected);
+        color: var(--sk-title);
+        outline: none;
+        box-shadow: none;
+      }
+
+      &:not(:focus-visible, :disabled, [aria-disabled="true"]) {
+        color: var(--text-muted);
+      }
+    }
   }
 }
 
