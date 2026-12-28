@@ -8,6 +8,8 @@ The [directory thumbnail](../screenshot.png) uses the opening Dark capture of th
 
 [Start with the Duo](../README.md#iphone-duo). The opening image shows Files pinned beside the Jetty note on the unfolded display. The 37 wired captures include 10 front screen views at 1398 × 2034 pixels and 27 unfolded views at 2034 × 1432. The second pinned example uses Lists to show three folder marks and nested list guides together. Both sides of Split View retain the [iOS wallpaper and dock](../THIRD-PARTY-NOTICES.md#split-view-screenshots).
 
+For the folded Duo, [check the blend at the drawer edge](./TESTING.md#mobile-drawer-blur) in both front screen views, Files and Backlinks. Keep the rail and rounded corners in the frame.
+
 ## Mobile
 
 [Continue in portrait](../README.md#mobile). Each of the ten images is 1180 × 2556 pixels. Files opens the section in Dark and Light with the same folders expanded and Jetty selected. Reading, Live Preview, Backlinks and Graph View follow in pairs. On the iPhone 15 Pro, let each drawer settle before capture. Check for a soft note edge, sharp controls and a continuous background behind the clock and battery.

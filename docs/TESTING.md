@@ -2,6 +2,24 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## Mobile drawer blur
+
+**The drawer and the exposed part of the note should look like one continuous surface.** Blur softens the note behind the drawer. Judge the result by how hard it is to see the join. Keep the drawer text, icons and controls sharp.
+
+- On a portrait iPhone and on the **folded iPhone Duo's front screen**, open Files on the left and Backlinks on the right. Keep the Duo's side rail sharp. Check the straight edge, both rounded corners and the area under the clock and battery.
+- Repeat in Light and Dark and after changing palettes. If the background darkens on one side and abruptly lightens on the other, match the drawer shading and the color under its corners to the visible note edge before increasing blur. Check the join at normal reading distance.
+- On a physical phone, [swipe slowly, pause, reverse and cancel](./OBSIDIAN-LIMITATIONS.md#the-ios-drawer-exposes-drag-state). Then open fully and close. Watch for a stripe or flash. The note should return to full clarity. Test Reduce Motion separately with blur off.
+
+This check covers overlay drawers. On the unfolded Duo, keep a pinned pane and the note sharp. See the [separate Split View checks](#side-panes).
+
+## 1.0.9
+
+On 28 December 2026, two builds from a clean copy produced the same stylesheet. The desktop tests in Obsidian 1.16.2 covered the five font choices, including the native app fonts, in a temporary vault and a detached Settings window. Chromium and WebKit checked the seven palettes and both drawer edges at 393 and 466 px. The 36 Stylelint warnings match 1.0.8.
+
+On a physical iPhone with Tide Atlas, the open plugin showed the new backgrounds for all three light and four dark palettes. The five font choices changed the interface. With Dracula active, opening Files and Backlinks on each side applied a 14 px blur and 0.42 opacity to the note. The device used the same stylesheet as the packaged theme. The desktop vault matched the 27 December mobile and Duo inventories across 473 files and 68 folders.
+
+We did not retest on a physical Duo or Android device, take a new pair of phone inventories or repeat the partial swipe checks for this font change.
+
 ## 1.0.8
 
 ### Settings and core plugins

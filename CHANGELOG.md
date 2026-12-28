@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.9 · 28 December 2026
+
+- The Obsidian and Obsidian Mono choices in the skepvox plugin now use the app’s own fonts. The theme keeps skepvox Mono as its default.
+
 ## 1.0.8 · 28 December 2026
 
 - Settings now uses the same warm paper as your notes in Light. In Dark, soft violet panels stand out more clearly against the page.

@@ -1,4 +1,4 @@
-/* skepvox 1.0.8 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.9 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1569,10 +1569,14 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-body:is(.theme-dark, .theme-light) {
+/* Leave the app's native font stacks intact when a reader opts in. */
+body:is(.theme-dark, .theme-light):where(:not(.skepvox-font-obsidian, .skepvox-font-obsidian-mono)) {
   --font-interface-theme: "skepvox Mono", ui-monospace, monospace;
   --font-text-theme: "skepvox Mono", ui-monospace, monospace;
   --font-monospace-theme: "skepvox Mono", ui-monospace, monospace;
+}
+
+body:is(.theme-dark, .theme-light) {
   --font-text-size: 14px;
   --file-line-width: 78ch;
   --line-height-normal: 1.62;
