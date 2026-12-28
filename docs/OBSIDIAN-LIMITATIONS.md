@@ -76,6 +76,22 @@ Live Preview showed the stored date and quoted link. Reading showed `10/18/2026`
 
 **Retest** the same two commands after a desktop or installer update. Check keyboard navigation with the pointer still. Confirm which menu is open before diagnosing a missing wash.
 
+## Long choices in narrow Settings panes
+
+**Still limited on 28 December 2026.** In Obsidian 1.16.2 on macOS, open General in a separate Settings window. With the [Settings changes in 1.0.8](./TESTING.md#settings-and-core-plugins), a 734 px window accommodated the full 237 px Date format picker on its own line. At 471 px with the scrollbar visible, only 152 px remained inside the row. The closed native picker displayed the beginning of the selected value. Its paired chevrons remained visible.
+
+Obsidian also creates a hidden copy for sizing. Changing its position can alter the reported scroll width without revealing any more of the selected text. Keep the copy intact. Check the visible label and the choices in the open menu.
+
+**Retest** after an app or installer update. Compare Date format and New link format in a narrow pane, then change the language in a disposable vault and repeat. Check whether the host now exposes a wrapping label or another way to show the full choice while closed.
+
+## Saved font family names
+
+**Confirmed on 28 December 2026.** In an isolated Obsidian 1.16.2 vault on macOS, the saved interface override `Skepvox JetBrains Mono` produced a warning even though the bundled fallback rendered. The registered family `skepvox Mono` cleared it. In the folded Duo test, all three font rows used the default and showed no warning.
+
+CSS supplies the font family. Obsidian owns the saved override and its warning. Keep the warning available for genuinely missing fonts. In Appearance, open the affected font setting and remove only the old `Skepvox JetBrains Mono` entry to use the theme default. To select the bundled family explicitly, enter `skepvox Mono`.
+
+**Retest** with no override, the old name, the registered name and an unrelated unavailable font. Check each font row separately.
+
 ## The iOS drawer exposes drag state
 
 In the [skepvox 1.0.5 device test](./TESTING.md#side-panes) on a portrait iPhone 15 Pro, the native drawer moved while the web view's coordinates stayed fixed. The theme could detect dragging and release. It could not track the finger's position through a reversal. The [mobile rules](../src/mobile.css) use timed transitions.

@@ -1,6 +1,17 @@
 # Settings UI polish
 
-**Review Interface next.** Start with the desktop zoom control. Keep its reset icon, percentage and slider aligned at narrow and wide widths. On the phone, check the navigation and toolbar controls that appear in that version of Obsidian. Finish one pane on both platforms before moving down the list.
+## 2026-12-28 | Settings and core plugins
+
+Use the [shared palette](../src/palette.css) and keep sizes local to [Settings](../src/settings.css). The following decisions apply across the index, Options and native plugin panes. See the [test results](./TESTING.md#settings-and-core-plugins) for device coverage.
+
+- **Surfaces.** In Light, use cream note paper for groups. Mix three parts secondary background with one part current file for the page. In Dark, put raised groups on dark note paper. Use secondary for the desktop sidebar. Keep the current file wash for location, the selected file wash for a press and the search match color for the matched words.
+- **Type.** Keep the 16 px title and 14 px section roles distinct. Use mixed case in Appearance and Font. Scale phone titles down to the section size when space runs short. Use 14 px phone labels with 13 px help and values before system scaling. Preserve 13 px desktop labels and 12 px help. Note headings and user font choices are independent.
+- **Controls.** Keep a single fill behind the paired chevrons, including on tinted Appearance pickers. Ordinary choices use smaller corners than pill actions. Standalone tools have round faces. Switches keep a fixed track within each scheme at normal contrast. The thumb moves right and turns teal when enabled. The Dark slider uses the same near-black as the off thumb, with a fine rim over the unfilled track.
+- **Interaction.** Leave the native row indicator in place. Tab again to outline the individual switch or stepper half. Give only a single-action switch row the extra wash. Preserve error edges, disabled states and system contrast modes. A loading button retains its label for size and accessibility while the spinner is visible.
+- **Fit.** Follow the pane width through Obsidian's 400 px breakpoint. Keep the short action pair together while it fits. Stack a long value with its status and chevron when the label needs a full line. Keep the circular plugin gear's entire 44 px square available for taps.
+- **New Tab.** Match the [Files extension badges](../src/tree.css) in both schemes. On macOS the Command symbol and key share a tighter gap, leaving more space on both ends at the existing text size.
+
+The earlier Appearance notes below describe the first pass. The current rules above take precedence where the two differ.
 
 ## 2026-12-26 | Appearance
 

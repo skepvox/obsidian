@@ -51,7 +51,10 @@ test('Build is current and portable',()=>{
     ':has(> .tree-item-self.is-active, > .tree-item-self.is-selected)',
     ':has(> .nav-folder-children)',
     ':has(+ [data-section="options"], + [data-section="core-plugins"])',
-    ':has(> .setting-items > .mod-stepper)',
+    ':has( > button:not(.clickable-icon, .mod-icon, .combobox-button) + button:not(.clickable-icon, .mod-icon, .combobox-button) )',
+    ':has(> .setting-item-control > :is(button, select.dropdown, input, textarea))',
+    ':has(+ .setting-item-status)',
+    ':has(> .setting-item-control > .setting-item-value)',
     ':has(> .setting-item-control > .checkbox-container:only-child:focus-visible)',
     ':has(> .setting-item-info :is(a[href], button, [tabindex]))',
     ':has(> .stepper-button:focus-visible)',
@@ -66,14 +69,14 @@ test('Build is current and portable',()=>{
   });
   // Only Appearance and the community theme browser read the stored accent. The global aliases stay fixed.
   assert.deepEqual(accentReaders,[['--sk-appearance-accent',
-    ['body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"])','body .mod-community-theme']]]);
+    ['body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"])','body .modal.mod-community-theme','body .modal.mod-settings .mod-community-theme']]]);
   assert.doesNotMatch(css,/var\(--(?:color-accent|interactive-accent-hsl|sk-accent)\b/);
   assert.doesNotMatch(css,/--sk-file-color|font-style:\s*(italic|oblique)/);
   // Only the inline quote and list offsets and the native header spacer.
   assert.deepEqual(overrides,['padding-inline-start','text-indent','text-indent','padding-inline-start','margin-block-end']);
 });
 
-test('The 1.0.1 type scale stays intact in notes, Files and Settings',()=>{
+test('Note and Files scales stay independent of local Settings sizes',()=>{
   const values=prop=>{
     const out=[];
     root.walkDecls(prop,d=>out.push(d.value));
@@ -87,7 +90,13 @@ test('The 1.0.1 type scale stays intact in notes, Files and Settings',()=>{
   assert.deepEqual(values('--metadata-label-font-size'),['calc(var(--sk-size) * 0.95)']);
   assert.deepEqual(values('--metadata-input-font-size'),['var(--metadata-label-font-size)']);
   postcss.parse(read('src/settings.css')).walkDecls(d=>{
-    assert.doesNotMatch(d.prop,/^(?:font|font-size|--font-ui-.*|--.*-font-size|--h[1-6]-size)$/);
+    assert.doesNotMatch(d.prop,/^(?:font|--font-ui-.*|--.*-font-size|--h[1-6]-size|--font-text-size)$/);
+    if(d.prop==='font-size') {
+      assert.match(d.value,/^var\(--(?:font-ui-(?:small|smaller|medium|large)|sk-(?:help|field|label|title-size))\)$/);
+      let scope=d.parent;
+      while(scope.parent.type!=='root')scope=scope.parent;
+      assert.match(scope.selector,/\.mod-(?:settings|community-modal)/);
+    }
   });
 });
 

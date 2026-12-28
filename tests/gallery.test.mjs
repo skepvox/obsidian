@@ -12,7 +12,7 @@ const files = dir => readdirSync(new URL('docs/images/'+dir+'/',root))
   .filter(file => file.endsWith('.png')).map(file => dir+'/'+file);
 
 test('The README embeds each scene once in a single scrolling column', () => {
-  const headings = ['iPhone Duo','Mobile','Desktop','Installation'].map(h => readme.indexOf('\n## '+h+'\n'));
+  const headings = ['iPhone Duo','Mobile','Desktop','Credits'].map(h => readme.indexOf('\n## '+h+'\n'));
   assert.ok(headings.every((pos,i) => pos >= 0 && (!i || pos > headings[i-1])));
   assert.equal(captures.length, readme.match(/!\[/g).length);
   assert.equal(new Set(names).size,names.length);
@@ -104,7 +104,7 @@ test('Gallery files decode at capture resolution without private metadata', () =
 });
 
 test('README and documentation links resolve locally, including section jumps', () => {
-  for (const file of ['README.md','docs/SCREENSHOTS.md','docs/TESTING.md','docs/RELEASE.md','docs/UI-POLISH.md']) {
+  for (const file of ['README.md','docs/SCREENSHOTS.md','docs/TESTING.md','docs/OBSIDIAN-LIMITATIONS.md','docs/RELEASE.md','docs/UI-POLISH.md']) {
     const doc = new URL(file,root);
     for (const [,href] of read(doc).matchAll(/\]\(([^)]+)\)/g)) {
       if (href.startsWith('https://')) continue;

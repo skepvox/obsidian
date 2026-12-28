@@ -195,7 +195,7 @@ export async function themeBrowser(page,css,classes,pixels=true){
       }
       for(const [h,w,font,radius,ink,fill] of props.buttons){
         assert.ok(h>=44&&w>=44&&radius>=h/2,'pill target '+desc);
-        assert.ok(Math.abs(font-12*scale)<.01,'label size '+desc);
+        assert.ok(Math.abs(font-14*scale)<.01,'label size '+desc);
         assert.notEqual(ink,fill,desc);
       }
       if(scale===11/12){

@@ -1,16 +1,105 @@
-/* Keep the native type scale in Settings and the community browser.
-   Size the space around each control, including in separate windows. */
+/* One page behind the native groups, in a window or a phone sheet.
+   Bind type at the controls, where Obsidian has already resolved its aliases. */
 body .modal:is(.mod-settings, .mod-community-modal) {
   --sk-control-height: 32px;
+  --sk-label: var(--font-ui-small);
+  --sk-help: var(--font-ui-smaller);
+  --sk-field: var(--font-ui-small);
+  --sk-control-edge: inset 0 0 0 1px var(--sk-control-border);
+  --settings-background: var(--sk-settings-page);
+  --setting-items-background: var(--sk-settings-group);
+  --setting-items-divider-color: var(--color-base-30);
+  --setting-items-radius: 16px;
+  --setting-group-heading-color: var(--sk-title);
+  --setting-group-heading-size: var(--font-ui-medium);
+  --setting-item-name-color: var(--text-normal);
+  --setting-item-name-size: var(--sk-label);
+  --setting-item-name-weight: 500;
   --input-height: var(--sk-control-height);
-  --button-radius: var(--radius-m);
+  --input-radius: 5px;
+  --button-radius: 999px;
+  --button-corner-shape: round;
+  --modal-sidebar-background: var(--background-secondary);
 
   color: var(--text-normal);
 
+  & :is(.setting-group-heading, .setting-item-heading .setting-item-name, .vertical-tab-header-group-title, .community-modal-info-name) {
+    color: var(--sk-title);
+    font-weight: 600;
+  }
+
+  & .setting-group .setting-item-heading {
+    padding-inline: var(--setting-items-padding-x, 20px);
+  }
+
+  & .setting-item:not(.setting-item-heading) {
+    padding-block: 14px;
+  }
+
+  & :is(.setting-item-name, .setting-item-description, .setting-item-value, .setting-item-error, .form-field-error) {
+    overflow-wrap: anywhere;
+  }
+
+  & .setting-item:not(.setting-item-heading) .setting-item-name {
+    font-size: var(--sk-label);
+    line-height: var(--line-height-tight);
+  }
+
+  & :is(.setting-item-description, .setting-item-error, .form-field-error) {
+    font-size: var(--sk-help);
+    line-height: 1.4;
+  }
+
+  & .setting-item-description {
+    --link-color: var(--sk-link);
+    --link-color-hover: var(--sk-link-hover);
+
+    & a:not(.mod-warning, .mod-destructive) {
+      text-decoration-line: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+  }
+
+  & :is(.setting-item-value, .stepper-value, .slider-value) {
+    font-size: var(--sk-field);
+    line-height: var(--line-height-tight);
+  }
+
+  & .setting-item-value {
+    white-space: normal;
+    color: var(--text-normal);
+  }
+
+  & :is(.slider-value, .stepper-value, .setting-item-value:only-child) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  & :is(.setting-item-chevron, .setting-item-status, .stepper-value, .clickable-icon) {
+    flex-shrink: 0;
+  }
+
+  & :is(.community-modal-info-author, .community-item-author, .community-modal-info-version, .community-item-downloads) {
+    color: var(--text-muted);
+  }
+
+  & .community-modal-info-name {
+    font-weight: 700;
+  }
+
   & .vertical-tab-nav-item {
     min-block-size: var(--sk-control-height);
-    padding: 0.4em 0.7em;
+    padding: 0.4em 8px;
+    align-items: center;
     color: var(--text-normal);
+    font-size: var(--sk-label);
+    font-weight: 400;
+  }
+
+  & .vertical-tab-nav-item-title {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   & :is(.vertical-tab-nav-item.is-active, .community-item.is-selected) {
@@ -19,26 +108,33 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     font-weight: 600;
   }
 
-  & :is(.setting-group-heading, .setting-item-heading .setting-item-name, .vertical-tab-header-group-title) {
+  & .setting-search-results :is(.setting-search-result-tab-label, .setting-search-result-tab-sublabel) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: var(--sk-label);
+  }
+
+  & .setting-search-results .setting-search-result-tab-sublabel {
+    font-size: var(--sk-help);
+  }
+
+  & .setting-search-results :is(mark, .suggestion-highlight) {
     color: var(--sk-title);
-    font-weight: 600;
+    background-color: var(--sk-match);
   }
 
-  & .setting-item:not(.setting-item-heading) {
-    padding-block: 1em;
+  @media (hover: hover) {
+    & :is(.vertical-tab-nav-item, .setting-item.mod-navigable, .setting-item.mod-action):hover:not(.is-disabled, .mod-disabled, .mod-blocked, .is-active, [aria-disabled="true"]) {
+      background-color: var(--sk-tree-hover);
+    }
   }
 
-  & :is(.setting-item-name, .community-item-name) {
-    color: var(--text-normal);
-  }
+  & :is(.vertical-tab-nav-item, .setting-item.mod-navigable, .setting-item.mod-action):is(.mobile-tap, :active):not(.is-disabled, .mod-disabled, .mod-blocked, [aria-disabled="true"]) {
+    background-color: var(--sk-tree-selected);
 
-  & :is(.setting-item-description, .community-modal-info-author, .community-item-author, .community-item-downloads) {
-    color: var(--text-muted);
-  }
-
-  & .community-modal-info-name {
-    color: var(--sk-title);
-    font-weight: 700;
+    & :is(.setting-item-chevron, .vertical-tab-nav-item-chevron) {
+      color: var(--sk-title);
+    }
   }
 
   & .community-modal-button-container {
@@ -61,77 +157,204 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     }
   }
 
+  & .setting-item-control > :is(input[type="text"], input[type="number"], input[type="password"], textarea, .combobox-button) {
+    border-radius: var(--input-radius);
+    font-size: var(--sk-field);
+    color: var(--text-normal);
+    min-inline-size: 0;
+
+    &:not(.mod-error, .is-invalid, [aria-invalid="true"]) {
+      background-color: var(--background-modifier-form-field);
+      box-shadow: var(--sk-control-edge);
+    }
+
+    &::placeholder {
+      color: var(--text-faint);
+    }
+  }
+
+  & .setting-item-control > select.dropdown:not(.is-measuring) {
+    --dropdown-icon-background: transparent;
+
+    font-size: var(--sk-label);
+    font-weight: 500;
+    border-radius: var(--input-radius);
+    background-color: var(--sk-wash);
+    color: var(--text-normal);
+    box-shadow: var(--sk-control-edge);
+  }
+
+  & .search-input-container input[type="search"] {
+    border-radius: 999px;
+    background-color: var(--sk-wash);
+    box-shadow: var(--sk-control-edge);
+    color: var(--text-normal);
+  }
+
+  & .setting-item-control > :is(.clickable-icon, .extra-setting-button, .setting-add-hotkey-button, .setting-restore-hotkey-button) {
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--sk-control-height);
+    block-size: var(--sk-control-height);
+    padding: 0;
+    border-radius: 50%;
+    corner-shape: round;
+  }
+
+  & .setting-item-control > :is(.setting-add-hotkey-button, .setting-restore-hotkey-button) {
+    display: flex;
+    flex: none;
+  }
+
   & :is(.setting-item-control, .community-modal-button-container) {
     min-inline-size: 0;
     max-inline-size: 100%;
   }
 
-  & :is(.setting-item-control, .community-modal-button-container) button:not(.clickable-icon, .stepper-button, .mod-icon),
-  & .community-modal-toolbar-button {
+  & :is(.dropdown:not(.is-measuring), .search-input-container input) {
+    min-block-size: var(--sk-control-height);
+    max-inline-size: 100%;
+  }
+
+  & .feedback-banner-content button,
+  & .community-modal-toolbar-button,
+  & :is(.community-modal-button-container, .setting-item-control, :where(.vertical-tab-content) > .modal-button-container) > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button) {
     box-sizing: border-box;
     min-block-size: var(--sk-control-height);
     block-size: auto;
     max-inline-size: 100%;
-    padding: 0.45em 0.9em;
+    padding: 0.45em 14px;
+    font-size: var(--sk-label);
     font-weight: 500;
     line-height: 1.35;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
+    border-radius: 999px;
+    corner-shape: round;
+    background-color: var(--sk-wash-hover);
+    color: var(--sk-title);
+    box-shadow: var(--sk-control-edge);
+
+    &:is(.is-active, .mod-cta) {
+      background-color: var(--sk-action);
+      color: var(--text-on-accent);
+      font-weight: 600;
+      box-shadow: none;
+
+      &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading, .mod-warning, .mod-destructive) {
+        background-color: var(--sk-action-hover);
+      }
+    }
+
+    &:where(.feedback-banner-content button, .community-modal-button-container > button + button):not(.mod-cta, .mod-warning, .mod-destructive) {
+      background-color: transparent;
+    }
+
+    &:is(.mod-destructive, .mod-warning) {
+      color: var(--text-error);
+      background-color: color-mix(in srgb, var(--text-error) 8%, var(--setting-items-background));
+      box-shadow: inset 0 0 0 1px currentcolor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sk-signal);
+      outline-offset: -4px;
+
+      &:is(.mod-cta, .is-active, .mod-warning, .mod-destructive) {
+        outline-color: currentcolor;
+      }
+    }
   }
 
-  & :is(.dropdown, .search-input-container input) {
-    min-block-size: var(--sk-control-height);
-    max-inline-size: 100%;
+  & :is(.community-modal-button-container, .setting-item-control, .feedback-banner-content, :where(.vertical-tab-content) > .modal-button-container)
+    > :is(button, select.dropdown):not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button, .is-measuring),
+  & .community-modal-toolbar-button {
+    &:hover:enabled:not(.mod-cta, .mod-warning, .mod-destructive, .is-active, .mod-loading, [aria-disabled="true"], .is-disabled, .mod-disabled) {
+      box-shadow: inset 0 0 0 1px var(--text-muted);
+    }
+
+    &:is(:active, .mobile-tap):enabled:not(.mod-loading, [aria-disabled="true"], .is-disabled, .mod-disabled) {
+      box-shadow: inset 0 0 0 2px currentcolor;
+    }
   }
 
-  & :is(button, .vertical-tab-nav-item, .community-item, .dropdown):focus-visible {
+  & :is(.vertical-tab-nav-item, .community-item, .setting-item-control > :is(.clickable-icon, .setting-add-hotkey-button, .setting-restore-hotkey-button, input[type="color"])):focus-visible {
     outline: 2px solid var(--sk-signal);
     outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  & :is(.setting-item-control > :is(input:not([type="range"], [type="color"]), textarea, select, .combobox-button), .search-input-container input):focus-visible {
+    outline: 2px solid var(--sk-signal);
+    outline-offset: 2px;
+  }
+
+  & .stepper {
+    --stepper-height: var(--sk-control-height);
+    --stepper-radius: calc(var(--stepper-height) / 2);
+    --stepper-background: var(--sk-wash-hover);
+    --stepper-background-hover: var(--sk-selected);
+    --stepper-divider-color: var(--sk-control-border);
+    --input-shadow: var(--sk-control-edge);
+  }
+
+  & :where(.mod-stepper) > .setting-item-control {
+    gap: 0;
+  }
+
+  & .stepper-value {
+    --sk-reset-inset: (var(--sk-control-height) - var(--icon-size, 16px)) / 2;
+
+    margin-inline: max(0px, 16px - var(--sk-reset-inset)) 16px;
+    text-align: center;
   }
 }
 
 body.is-mobile .modal:is(.mod-settings, .mod-community-modal) {
   --sk-control-height: max(44px, var(--touch-size-m, 44px));
+  --sk-label: var(--font-ui-medium);
+  --sk-field: calc((var(--font-ui-small) + var(--font-ui-medium)) / 2);
+  --sk-help: var(--sk-field);
 }
 
-@media (width <= 600px) {
-  .modal:is(.mod-settings, .mod-community-modal) {
-    & .setting-item:not(.mod-toggle, .mod-navigable, .mod-stepper, .mod-action, .setting-item-heading) {
-      flex-wrap: wrap;
-      row-gap: 0.6em;
-    }
+body .modal.mod-settings {
+  & :is(.modal-title, .setting-page-titlebar .setting-page-title) {
+    color: var(--sk-title);
+    font-size: var(--font-ui-large);
+    font-weight: 600;
+  }
 
-    & .setting-item-control {
-      flex-wrap: wrap;
-    }
+  & .setting-item-control .setting-hotkey {
+    flex: none;
+    white-space: nowrap;
+  }
 
-    & .community-modal-button-container > button {
-      flex: 1 1 auto;
-    }
+  & .setting-group.mod-hotkeys {
+    --setting-item-name-weight: 400;
   }
 }
 
-/* The folded screen and Split View share the phone layout. Keep native
-   chrome, search, safe insets and type scaling under Obsidian's control. */
-body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
-  --settings-background: var(--sk-settings-page);
-  --setting-items-background: var(--sk-raised);
-  --setting-items-divider-color: var(--sk-rule);
+/* Phone rows retain the host's insets and navigation. Use the available
+   text column, including in a sheet with a leading or trailing rail. */
+body.is-phone .modal:is(.mod-settings, .mod-community-modal) {
   --setting-items-radius: 20px;
-  --setting-group-heading-color: var(--text-muted);
   --input-radius: 12px;
 
   & .vertical-tab-nav-item {
     block-size: auto;
-    min-block-size: max(var(--sk-control-height), var(--touch-size-l, 48px));
+    min-block-size: max(52px, var(--sk-control-height));
     padding-block: 0;
   }
 
   & .vertical-tab-nav-item-title {
-    min-inline-size: 0;
     padding-block: 0.65em;
-    overflow-wrap: anywhere;
+    font-weight: 400;
+  }
+
+  & .vertical-tab-header-group-title {
+    padding-inline-start: 20px;
+    font-size: var(--font-ui-medium);
   }
 
   & .setting-item:not(.setting-item-heading) {
@@ -139,14 +362,24 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     row-gap: 10px;
   }
 
-  & .setting-item:not(.setting-item-heading) .setting-item-name {
-    color: var(--sk-title);
-    font-weight: 500;
-  }
-
   & .setting-item-control {
     flex-wrap: wrap;
     gap: 8px;
+
+    &:where(.mod-stepper *) {
+      gap: 0;
+    }
+  }
+
+  /* Keep the full hit box at the corners of the round gear. */
+  & .setting-item-control > .extra-setting-button {
+    position: relative;
+  }
+
+  & .setting-item-control > .extra-setting-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 
   & .setting-item-control > input[type="color"] {
@@ -191,43 +424,6 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     }
   }
 
-  & :is(.community-modal-button-container, .setting-item-control) > button:not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button),
-  & .community-modal-toolbar-button {
-    background-color: var(--sk-wash-hover);
-    color: var(--sk-title);
-    box-shadow: none;
-
-    --button-corner-shape: round;
-
-    border-radius: 999px;
-
-    /* Keep the second plain action distinct in the community browser. */
-    &:where(.community-modal-button-container > button + button):not(.mod-cta, .mod-warning, .mod-destructive) {
-      background-color: transparent;
-      box-shadow: inset 0 0 0 1px var(--sk-guide);
-    }
-
-    &:is(.is-active, .mod-cta) {
-      background-color: var(--sk-action);
-      color: var(--background-primary);
-      font-weight: 600;
-    }
-
-    &:is(.mod-destructive, .mod-warning) {
-      color: var(--text-error);
-      background-color: color-mix(in srgb, var(--text-error) 8%, var(--sk-raised));
-    }
-
-    &:is(:active, .mobile-tap):enabled {
-      box-shadow: inset 0 0 0 2px currentcolor;
-    }
-
-    &:focus-visible {
-      outline-color: currentcolor;
-      outline-offset: -4px;
-    }
-  }
-
   & .community-modal-toolbar-button {
     min-inline-size: var(--sk-control-height);
   }
@@ -244,28 +440,61 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
     }
   }
 
-  & .setting-item.mod-navigable > .setting-item-control {
-    max-inline-size: 46%;
+  & .feedback-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+    overflow-wrap: anywhere;
   }
 
-  /* A switch, its reset button and a disclosure value need their full
-     intrinsic width. Let the explanatory text wrap in the other column. */
-  & :is(.setting-item.mod-toggle, .setting-item.mod-stepper, .setting-item.mod-navigable, .setting-group.mod-list .setting-item) {
+  & .feedback-banner-title {
+    font-size: var(--sk-label);
+    margin: 0;
+  }
+
+  & .feedback-banner-dismiss-button {
+    position: static;
+    display: flex;
     align-items: center;
-    flex-wrap: nowrap;
+    grid-area: 1 / 2;
+    min-block-size: var(--sk-control-height);
+    font-size: var(--sk-help);
+  }
+
+  & .feedback-banner-content {
+    grid-column: 1 / -1;
+    font-size: var(--sk-label);
+  }
+
+  /* Value and warning stay together. Leave the whole next line available
+     when the two columns would be too narrow at the chosen text size. */
+  & :is(.setting-item.mod-toggle, .setting-item.mod-stepper, .setting-item.mod-navigable, .setting-group:where(.mod-list) .setting-item) {
+    align-items: center;
+    flex-flow: row wrap;
+    column-gap: 16px;
+
+    & > .setting-item-info {
+      flex: 1 1 10em;
+      margin-inline-end: 0;
+    }
 
     & > .setting-item-control {
       flex: 0 0 auto;
+      inline-size: auto;
+      margin-inline-start: auto;
       flex-wrap: nowrap;
     }
+  }
+
+  & .setting-item.mod-navigable > .setting-item-control {
+    max-inline-size: 48%;
   }
 
   /* Transparent edges extend the native 32px pill's touch area without
      covering the central divider or changing the value and reset. */
   & .setting-item.mod-stepper .stepper {
-    --stepper-height: var(--sk-control-height);
-    --stepper-radius: calc(var(--stepper-height) / 2);
-
     & .stepper-button {
       box-sizing: border-box;
       border-block: 6px solid transparent;
@@ -278,31 +507,112 @@ body.is-ios.is-phone .modal:is(.mod-settings, .mod-community-modal) {
   }
 }
 
-/* The desktop sidebar stretches the title box to fill a row, leaving
-   its first line above the centered icon. Align the line itself instead. */
-body:not(.is-mobile) .modal.mod-settings {
-  & .vertical-tab-header-group-items > .vertical-tab-nav-item {
-    align-items: center;
-    padding-inline: var(--size-4-2, 8px);
+body.is-phone .modal.mod-settings.mod-sidebar-layout {
+  /* The heading is centered in the sheet even with a rail on just one side. */
+  --sk-title-room: calc(100vw - 2 * max(var(--safe-area-inset-left, 0px), var(--safe-area-inset-right, 0px)) - 16px);
+  --sk-title-size: clamp(var(--font-ui-medium), min(6.25vw, var(--sk-title-room) / 11), var(--font-ui-large));
 
-    & > .vertical-tab-nav-item-title {
-      min-inline-size: 0;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
+  & :is(.modal-title, .setting-screen-title .setting-page-title, .setting-page-titlebar .setting-page-title) {
+    color: var(--sk-title);
+    font-size: var(--sk-title-size);
+    max-inline-size: min(70vw, var(--sk-title-room), 100%);
+  }
+
+  & .vertical-tab-nav-item-icon {
+    color: var(--text-normal);
+  }
+
+  & .vertical-tab-nav-item-chevron {
+    color: var(--text-faint);
+  }
+}
+
+body:not(.is-mobile) .modal.mod-settings {
+  & .vertical-tab-header {
+    background-color: var(--background-secondary);
+  }
+
+  & .vertical-tab-content {
+    background-color: var(--settings-background);
   }
 
   & .vertical-tab-header-group-title:has(+ [data-section="options"], + [data-section="core-plugins"]) {
+    font-size: var(--font-ui-smaller);
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+
+  & .stepper {
+    /* Reserve room for reset, the value and both optical gaps. */
+    --stepper-button-width: clamp(32px, 50cqi - 64px, 52px);
+  }
+
+  & .setting-group.mod-hotkeys .setting-item-control {
+    flex: 0 0 auto;
+    max-inline-size: 55%;
+    gap: 4px;
+
+    & .setting-command-hotkeys {
+      justify-content: flex-end;
+      min-inline-size: 0;
+    }
+  }
+
+  & .setting-group.mod-hotkeys .setting-group-filters {
+    flex-wrap: wrap;
+  }
+
+  & :is(.vertical-tab-content > .modal-button-container, .setting-items > .setting-item > .setting-item-control) > button:not(.combobox-button, .stepper-button, .clickable-icon, .mod-icon) {
+    inline-size: max-content;
+
+    /* A percentage would measure against the shrink-to-fit action itself. */
+    min-inline-size: min(104px, 100cqi - 2 * var(--setting-items-padding-x, 20px));
+    flex: none;
+  }
+
+  & .setting-items > .setting-item > .setting-item-control:has(
+    > button:not(.clickable-icon, .mod-icon, .combobox-button) + button:not(.clickable-icon, .mod-icon, .combobox-button)
+  ) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    min-inline-size: min(100%, 216px);
+  }
+}
+
+/* Match Obsidian's pane query. Below this boundary the host stacks
+   fields. A row with two short actions needs room for both, even at 401. */
+@container (width > 400px) {
+  body:not(.is-mobile) .modal.mod-settings .setting-group:not(.mod-list) > .setting-items > .setting-item:where(:not(.mod-action, .mod-toggle, .mod-stepper, .mod-navigable, .is-invalid)):has(> .setting-item-control > :is(button, select.dropdown, input, textarea)) {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 12px 16px;
+
+    & > .setting-item-info {
+      flex: 1 1 calc(17 * var(--sk-label));
+      margin-inline-end: 0;
+    }
+
+    & > .setting-item-control {
+      flex: 0 0 auto;
+      inline-size: max-content;
+      margin-inline-start: auto;
+      flex-wrap: wrap;
+    }
+
+    & > .setting-item-control > select.dropdown:not(.is-measuring) {
+      flex: none;
+      max-inline-size: 100%;
+    }
   }
 }
 
 /* Appearance has no pane ID in the iOS sheet. Match the built-in light
    scheme and accent well together, independently of language or row order. */
 body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"]),
-body .mod-community-theme {
-  --sk-control-edge: inset 0 0 0 1px var(--sk-guide);
+body .modal.mod-community-theme,
+body .modal.mod-settings .mod-community-theme {
+  --sk-control-edge: inset 0 0 0 1px var(--text-muted);
   --sk-appearance-width: 104px;
   --sk-appearance-gap: 8px;
 
@@ -362,15 +672,9 @@ body .mod-community-theme {
     --input-corner-shape: round;
     --toggle-radius: 999px;
     --toggle-thumb-radius: 999px;
-    --setting-items-radius: 16px;
     --sk-appearance-picker: color-mix(in srgb, var(--sk-appearance-accent) 5%, var(--sk-wash));
 
-    & .setting-group:has(> .setting-items > .mod-stepper) > .setting-item-heading > .setting-item-name {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    & .setting-items > .setting-item {
+    & .setting-items > .setting-item:where(:not(.setting-item-heading)) {
       flex-flow: row wrap;
       align-items: center;
       gap: 12px 16px;
@@ -410,12 +714,20 @@ body .mod-community-theme {
       }
     }
 
+    & .mod-stepper > .setting-item-control {
+      gap: 0;
+    }
+
     & .mod-navigable > .setting-item-control {
-      max-inline-size: 46%;
+      max-inline-size: 48%;
     }
 
     & .setting-item-value {
-      white-space: normal;
+      color: var(--text-muted);
+    }
+
+    & .setting-item-value:has(+ .setting-item-status) {
+      color: var(--text-normal);
     }
 
     & :is(.setting-item-chevron, .setting-item-status, .stepper-value) {
@@ -439,23 +751,26 @@ body .mod-community-theme {
       --swatch-radius: 50%;
       --swatch-shadow: 0 0 0 2px var(--setting-items-background), 0 0 0 3px var(--sk-guide);
 
+      &:focus-visible {
+        outline-offset: 5px;
+      }
+
       /* Chromium stretches the swatch to the wrapper's full width. */
       &::-webkit-color-swatch-wrapper {
         padding: max(0px, (var(--sk-control-height) - var(--swatch-height)) / 2);
       }
     }
 
-    & .setting-item-control > :is(select.dropdown, button:not(.clickable-icon, .stepper-button)) {
+    & .setting-item-control > :is(select.dropdown:not(.is-measuring), button:not(.clickable-icon, .stepper-button)) {
       flex: none;
     }
 
     & .setting-item-control > select.dropdown:not(.is-measuring) {
       inline-size: max(var(--sk-appearance-width), var(--dropdown-fitted-width, 0px) + var(--sk-appearance-gap));
       min-inline-size: 0;
-      background-color: var(--sk-appearance-picker);
     }
 
-    & .setting-item-control > button:not(.clickable-icon, .stepper-button) {
+    & .setting-item-control > button:not(.clickable-icon, .stepper-button, .mod-icon) {
       inline-size: max-content;
       min-inline-size: var(--sk-appearance-width);
       padding: 5px 14px;
@@ -465,28 +780,8 @@ body .mod-community-theme {
 
     & .stepper {
       --stepper-background: var(--sk-appearance-secondary);
-      --stepper-background-hover: var(--sk-selected);
-      --stepper-divider-color: var(--sk-control-border);
+      --stepper-divider-color: var(--text-muted);
       --input-shadow: var(--sk-control-edge);
-
-      /* The theme supplies one focus cue for each half. */
-      & .stepper-button:focus-visible {
-        box-shadow: none;
-      }
-    }
-
-    /* The reset glyph sits inside a larger hit area. Count its trailing
-       inset as part of the gap on the start side of the number. */
-    & .mod-stepper > .setting-item-control {
-      gap: 0;
-    }
-
-    & .stepper-value {
-      --sk-reset-inset: (var(--sk-control-height) - var(--icon-size, 16px)) / 2;
-
-      margin-inline: max(0px, 16px - var(--sk-reset-inset)) 16px;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
     }
 
     &:where(body:not(.is-mobile) *) {
@@ -495,33 +790,20 @@ body .mod-community-theme {
       /* Update actions start with a text button. The theme and app icon
          rows start with a picker or an extra icon. Span both columns
          under the picker and Manage, including the gap between them. */
-      & .setting-item-control > :is(button:first-child, button + button) {
+      & .setting-item-control > :is(button:first-child, button + button):not(.clickable-icon, .stepper-button) {
         inline-size: calc(2 * var(--sk-appearance-width) + var(--sk-appearance-gap));
-      }
-
-      & .stepper {
-        --stepper-height: var(--sk-control-height);
-        --stepper-radius: calc(var(--stepper-height) / 2);
-        --stepper-button-width: calc(var(--sk-appearance-width) / 2);
       }
     }
 
     /* Let each phone action fill its line. The picker gets the larger
        share beside Manage. At large text sizes both can take a full line. */
     &:where(.is-phone *) {
-      --setting-items-radius: 20px;
-
-      & > .setting-screen-title > .setting-page-title {
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-
-      & .setting-items > .setting-item {
+      & .setting-items > .setting-item:where(:not(.setting-item-heading)) {
         padding-block: 12px;
         row-gap: 8px;
       }
 
-      & .setting-item:not(.mod-toggle, .mod-navigable, .mod-stepper) {
+      & .setting-items > .setting-item:where(:not(.mod-toggle, .mod-navigable, .mod-stepper)) {
         flex-flow: column nowrap;
         align-items: stretch;
 
@@ -551,8 +833,8 @@ body .mod-community-theme {
   /* One treatment for the pane and theme details. Keep the native
      geometry of steppers, reset icons and destructive actions. */
   & :is(
-    .setting-item-control > select.dropdown,
-    .setting-item-control > button:not(.clickable-icon, .stepper-button),
+    .setting-item-control > select.dropdown:not(.is-measuring),
+    .setting-item-control > button:not(.clickable-icon, .stepper-button, .mod-icon, .mod-warning, .mod-destructive),
     .community-modal-button-container > button:not(.mod-warning, .mod-destructive),
     .community-modal-toolbar-button
   ) {
@@ -564,19 +846,23 @@ body .mod-community-theme {
     background-color: var(--sk-appearance-secondary);
     box-shadow: var(--sk-control-edge);
 
-    &:hover:enabled {
+    &:is(select.dropdown) {
+      background-color: var(--sk-appearance-picker);
+    }
+
+    &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
       box-shadow: inset 0 0 0 1px var(--text-muted);
     }
 
-    &:is(:active, .mobile-tap):enabled {
+    &:is(:active, .mobile-tap):enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
       box-shadow: inset 0 0 0 2px currentcolor;
     }
   }
 
   /* A hidden measuring select can sit between the picker and Manage. */
   & :is(
-    .setting-item-control > select.dropdown ~ button,
-    .community-modal-button-container > button.mod-cta,
+    .setting-item-control > select.dropdown ~ button:not(.mod-warning, .mod-destructive),
+    .community-modal-button-container > button.mod-cta:not(.mod-warning, .mod-destructive),
     .community-modal-toolbar-button.is-active
   ) {
     background-color: var(--sk-appearance-primary);
@@ -584,12 +870,12 @@ body .mod-community-theme {
     font-weight: 600;
     box-shadow: none;
 
-    &:hover:enabled {
+    &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
       background-color: color-mix(in srgb, var(--sk-appearance-primary) 80%, var(--sk-title));
     }
   }
 
-  & :is(.setting-item-control, .community-modal-button-container) :is(button:not(.stepper-button), select, input[type="color"], .clickable-icon):focus-visible,
+  & :is(.setting-item-control, .community-modal-button-container) button:not(.stepper-button, .clickable-icon):focus-visible,
   & .community-modal-toolbar-button:focus-visible {
     outline: 2px solid currentcolor;
     outline-offset: -4px;
@@ -602,50 +888,85 @@ body .mod-community-theme {
   }
 }
 
-/* Retain the host's thumb motion, pressed state and disabled opacity. */
-.modal.mod-settings .setting-item-control > .checkbox-container {
-  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+/* The switch track stays put. Direction and the thumb carry the state. */
+@media (prefers-contrast: no-preference) and (forced-colors: none) {
+  body .modal.mod-settings .setting-item-control > .checkbox-container {
+    --toggle-background: var(--sk-toggle-track);
+    --toggle-background-enabled: var(--sk-toggle-track);
     --toggle-thumb-color: var(--sk-toggle-off);
+
+    box-shadow: var(--sk-toggle-edge);
 
     &.is-enabled {
       --toggle-thumb-color: var(--sk-toggle-on);
     }
   }
-
-  &:focus-visible {
-    outline: 2px solid var(--text-normal);
-    outline-offset: 2px;
-  }
 }
 
-/* Restrict the row wash to a single switch. When the row has two
-   buttons, only one half should carry the keyboard focus. */
 body .modal.mod-settings .setting-item {
+  & .checkbox-container:focus-visible {
+    outline: 2px solid var(--sk-signal);
+    outline-offset: 2px;
+  }
+
+  & .setting-item-control .stepper .stepper-button:focus-visible {
+    outline: 2px solid var(--sk-signal);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  /* Some rows are themselves keyboard stops. Let Obsidian draw that
+     indicator. Only wash a switch row with no other actionable target. */
   @media (prefers-contrast: no-preference) and (forced-colors: none) {
     &.mod-toggle:has(> .setting-item-control > .checkbox-container:only-child:focus-visible):not(
+      .mod-blocked, .is-disabled, [aria-disabled="true"],
       :has(> .setting-item-info :is(a[href], button, [tabindex]))
     ) {
       background-color: var(--sk-tree-selected);
-      border-radius: var(--nav-item-radius);
-
-      & > .setting-item-control > .checkbox-container:focus-visible {
-        outline: none;
-      }
     }
 
     & .stepper:has(> .stepper-button:focus-visible) > .stepper-button {
       background-color: var(--background-primary-alt);
 
-      &:focus-visible {
+      &:focus-visible:not(:disabled, [aria-disabled="true"], .is-disabled, .mod-disabled) {
         background-color: var(--sk-tree-selected);
         color: var(--sk-title);
-        outline: none;
-        box-shadow: none;
       }
 
-      &:not(:focus-visible, :disabled, [aria-disabled="true"]) {
+      &:not(:focus-visible, :disabled, [aria-disabled="true"], .is-disabled, .mod-disabled) {
         color: var(--text-muted);
       }
+    }
+  }
+}
+
+/* Keep the original button label for layout and the accessible name.
+   The spinner has its own ink while the operation is in progress. */
+body .modal:is(.mod-settings, .mod-community-modal)
+  :is(.setting-item-control, .community-modal-button-container, .feedback-banner-content, :where(.vertical-tab-content) > .modal-button-container)
+  > button.mod-loading {
+  --text-color: currentcolor;
+
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* A narrow sheet or large system text can leave a value barely a word
+   wide. The pane is Obsidian's own inline-size container. */
+@container (width < 24em) {
+  body:not(.is-mobile) .modal.mod-settings .setting-group:is(.mod-hotkeys, .mod-list) > .setting-items > .setting-item,
+  body .modal.mod-settings .setting-tab-screen .setting-group .setting-items > .setting-item:is(.mod-navigable:has(> .setting-item-control > .setting-item-value), .mod-stepper) {
+    flex-wrap: wrap;
+
+    & > .setting-item-info {
+      flex-basis: 100%;
+      margin-inline-end: 0;
+    }
+
+    & > .setting-item-control {
+      flex: 1 1 100%;
+      max-inline-size: 100%;
+      justify-content: flex-end;
     }
   }
 }

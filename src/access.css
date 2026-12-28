@@ -56,6 +56,10 @@ body .workspace .nav-files-container :is(
     --sk-property-punctuation: var(--text-normal);
   }
 
+  body .modal:is(.mod-settings, .mod-community-modal) {
+    --setting-items-divider-color: var(--sk-rule);
+  }
+
   body .checkbox-container {
     --toggle-background: var(--background-primary);
     --toggle-thumb-color: var(--text-normal);
@@ -77,6 +81,24 @@ body .workspace .nav-files-container :is(
 }
 
 @media (forced-colors: active) {
+  /* Inset shadows disappear in forced colors. Keep each stop visible,
+     including the switch row before its individual control. */
+  body .modal:is(.mod-settings, .mod-community-modal) {
+    & :is(.setting-item, .vertical-tab-nav-item, .community-item):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    & :is(.setting-item-control, .community-modal-button-container) > :is(button, select, input, textarea):not(.is-measuring) {
+      border: 1px solid ButtonText;
+    }
+
+    & :is(.vertical-tab-nav-item.is-active, .community-item.is-selected) {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
   body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap),
   body .suggestion-item.is-selected:not(.is-disabled) {
     color: HighlightText;

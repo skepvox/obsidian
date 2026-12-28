@@ -1,5 +1,6 @@
 import {themeBrowser} from './theme-browser.mjs';
 import {appearance} from './appearance.mjs';
+import {settingsControls} from './settings.mjs';
 import {contrast} from './contrast.mjs';
 import {passages,selection,settings} from './reading.mjs';
 import {frontmatter,headingSpacing} from './frontmatter.mjs';
@@ -352,6 +353,7 @@ for(const engine of [chromium,webkit]){
     await page.setContent(host);
     await page.addStyleTag({content:css});
     await contrast(page,pixels);
+    await settingsControls(page,css);
     const appearanceChecks=await appearance(page,css);
     console.log(engine.name(),appearanceChecks+' Appearance layouts');
     const themes=await themeBrowser(page,css,bodyClasses,pixels);

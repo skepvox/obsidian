@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.0.8 · 28 December 2026
+
+- Settings now uses the same warm paper as your notes in Light. In Dark, soft violet panels stand out more clearly against the page.
+- Long labels wrap more naturally in narrow windows. On phones, descriptions are easier to read and small controls are easier to tap.
+- A touch of teal shows which switches are on. A clearer outline shows where you are as you move through Settings with the keyboard.
+- On desktop, shortcuts in New Tab have more breathing room and match the colors of the file type labels in Files.
+
 ## 1.0.7 · 27 December 2026
 
 - Separate quotes keep their spacing when you switch between Live Preview and Reading view partway down a note. Headings wrap more consistently, and headings inside quotes keep their colors.

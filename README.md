@@ -1,8 +1,14 @@
 # skepvox
 
-A reading theme for Obsidian, designed around iPhone Duo. Switch between a dark page and cream paper without changing text size or spacing.
+*A reading theme for Obsidian, shaped by an obsessive attention to detail.*
 
-[Get skepvox](https://community.obsidian.md/themes/skepvox) · [Mobile](#mobile) · [Desktop](#desktop) · [Setup](#installation)
+Warm cream paper in Light. Deep, quiet shades in Dark. Carefully chosen typography, subtle highlights and small visual cues help you find your way through your notes.
+
+Move between reading and writing while keeping your place on the page.
+
+Designed around iPhone Duo, with the same care brought to mobile and desktop.
+
+[iPhone Duo](#iphone-duo) · [Mobile](#mobile) · [Desktop](#desktop)
 
 ## iPhone Duo
 
@@ -14,7 +20,7 @@ Follow *Jetty*, a field note from the fictional Tide Atlas notebook.
 
 ### Front screen
 
-Use the three dots on the rail to switch between reading and editing. The note softens behind Files and Backlinks on the front screen and on either side of Split View. Pin a pane beside the note on the unfolded display to keep both sharp.
+On the front screen, the note softens behind Files or Backlinks so you can focus on the list in front of you.
 
 **Reading**
 
@@ -48,6 +54,8 @@ Use the three dots on the rail to switch between reading and editing. The note s
 
 ### Unfolded
 
+Unfold the screen and there's room to read *Jetty* alongside the notes that mention it. Both stay in focus.
+
 **Reading**
 
 ![Jetty on the full unfolded display, with the path, heading and lighthouse aligned. Dark mode.](./docs/images/duo/wide-reading-dark.png)
@@ -74,11 +82,11 @@ Use the three dots on the rail to switch between reading and editing. The note s
 
 ### Files pinned
 
-The three *Jetty* icons distinguish the PDF, the note and the illustration.
+Three files share the name *Jetty*. Their icons tell the note, the PDF and the illustration apart.
 
 ![Files pinned beside the selected Jetty note on the unfolded Duo in Light.](./docs/images/duo/wide-tree-light.png)
 
-Three marks trace the selected note through *Workshop → Native → 03 Lists and tasks*.
+Small marks line up beside the selected note, one for each folder along the way.
 
 ![The unfolded Duo shows three aligned marks beside Lists in Files and guides beneath bullets, numbers and checkboxes in the note.](./docs/images/duo/wide-path-dark.png)
 
@@ -96,7 +104,7 @@ Three marks trace the selected note through *Workshop → Native → 03 Lists an
 
 ### Split View
 
-Move Obsidian across the divider. The numbers follow the outside edge and the writing column keeps its width.
+On either side of Split View, line numbers follow the outside edge of the screen. The writing column keeps its width.
 
 **Reading on the left**
 
@@ -136,7 +144,7 @@ Move Obsidian across the divider. The numbers follow the outside edge and the wr
 
 ## Mobile
 
-On a portrait iPhone, the note softens as you drag Files or Backlinks into view. Close the pane to bring the note back into focus. Turn on Reduce Motion to keep it sharp throughout.
+On iPhone, the note comes back into focus as you close Files or Backlinks. With Reduce Motion on, it stays sharp throughout.
 
 ### File tree
 
@@ -176,7 +184,7 @@ The two marks beside *Jetty* trace the note back through *Lantern Point* and *Wa
 
 ### Folders and file icons
 
-Follow *Walks → Lantern Point* to find the note, PDF and illustration named *Jetty*.
+The marks beside *Jetty* show where it belongs, inside *Lantern Point* in the *Walks* folder.
 
 ![Close view of the expanded Tide Atlas tree in Dark. The Jetty note is selected and both folder guides mark its row.](./docs/images/desktop/tree-dark.png)
 
@@ -184,19 +192,19 @@ Follow *Walks → Lantern Point* to find the note, PDF and illustration named *J
 
 ![Desktop Files pane at full height. The expanded Sources and Walks folders show different file types. The Jetty note is selected.](./docs/images/desktop/files-dark.png)
 
-Select the PDF and both marks move with it.
+Both marks move with the selection, here from the note to the PDF.
 
 ![Light mode with the Jetty PDF selected. The mark on the Lantern Point guide sits beside the PDF icon.](./docs/images/desktop/pdf-light.png)
 
 ![Three aligned marks beside Bullet lists trace the selected note through Workshop, Native and Lists and tasks.](./docs/images/desktop/path-dark.png)
 
-An outlined back marks an empty folder.
+An outline helps you spot empty folders.
 
 ![Light desktop file tree detail with three folder shapes and the guide connecting the folders in Workshop.](./docs/images/desktop/folder-states-light.png)
 
 ### Reading and writing
 
-Reading view on the left, Live Preview on the right. Compare the edges of the lighthouse and the highlighted phrase.
+Reading view is on the left and Live Preview on the right. The lighthouse, highlighted passage and checklist stay in place.
 
 ![Two desktop panes in Dark at the same scale and position. The heading, illustration, highlighted passage and tasks line up across Reading view and Live Preview.](./docs/images/desktop/note-dark-pair.png)
 
@@ -210,7 +218,7 @@ Reading view on the left, Live Preview on the right. Compare the edges of the li
 
 ### Properties
 
-The date and link label in Reading view line up with their YAML in Live Preview.
+Your note keeps its shape as you move between reading and writing. Even when the date and link look different, the first heading stays in place.
 
 ![Light desktop comparison. The Jetty title, three fields, two delimiters and first heading align in Reading view on the left and Live Preview on the right.](./docs/images/desktop/metadata-light-pair.png)
 
@@ -220,7 +228,7 @@ The date and link label in Reading view line up with their YAML in Live Preview.
 
 ### Quotes
 
-Quotes line up with list guides and use the same short mark at each new level. The next line keeps its indent without another marker.
+A fine line follows each quote. A short mark shows where a quote within it begins.
 
 ![Dark Reading view with three levels of quotes, a continuation line and a heading inside a quote.](./docs/images/desktop/quotes-reading.png)
 
@@ -228,7 +236,7 @@ Quotes line up with list guides and use the same short mark at each new level. T
 
 ### Tags and highlights
 
-The same 28 tags in a narrow pane and a wide one.
+Tags and highlights remain easy to follow, even when space is limited.
 
 ![Dark desktop detail of a narrow note with amber and green highlights, eleven rows of tags and links to North Steps and West Reef.](./docs/images/desktop/tags-narrow.png)
 
@@ -236,7 +244,7 @@ The same 28 tags in a narrow pane and a wide one.
 
 ### Lists and tasks
 
-Each guide starts with a short mark under the parent bullet, number or checkbox. A completed task leaves its unfinished children readable.
+Fine lines connect each task to the steps beneath it. When you check off a task, unfinished steps stay easy to read.
 
 ![Reading view on the left and Live Preview on the right in Dark. The three nested lists have guides aligned with the parent markers.](./docs/images/desktop/lists-dark-pair.png)
 
@@ -256,35 +264,10 @@ Fainter points mark notes still to be written.
 
 ![Desktop graph in Light. Slate points mark existing notes and the fainter points show missing destinations.](./docs/images/desktop/graph-light.png)
 
-[iPhone Duo](#iphone-duo) · [Mobile](#mobile) · [Desktop](#desktop)
+## Credits
 
-## Installation
+Theme and lighthouse illustration by skepvox. The notes are set in JetBrains Mono.
 
-In Obsidian **1.16.2 or later**, open **Settings → Appearance → Themes → Manage**. Search for **skepvox** and select **Install and use**. Both schemes, fonts and icons work offline without plugins or snippets.
-
-For manual installation, put `manifest.json` and `theme.css` from the [same release](https://github.com/skepvox/obsidian/releases/latest) in `.obsidian/themes/skepvox/`. Select **skepvox** in Appearance.
-
-For updates, choose **Check for updates** under **Current community themes**. To switch back, select **Stop using this theme**.
-
-## Settings
-
-- **Appearance** controls the color scheme and font size. Your accent adds a subtle tint to controls in Appearance and the community theme browser. The reading palette stays the same. The wide desktop examples use 14 px text and the narrow panes use 16 px.
-- **Editor** controls readable line length, line numbers and indentation guides.
-- **Properties in document** offers Visible, Hidden and Source. Choose Source to see YAML while editing.
-- **Files and links → Show all file types** reveals spreadsheets and other files that may need another app to open.
-
-## Troubleshooting
-
-If the note looks different, check font overrides and try disabling CSS snippets. On Duo, scroll to the end of Files to move the last row above the floating button.
-
-[Report an issue](https://github.com/skepvox/obsidian/issues/new) with your Obsidian version, device, screen position and view. Remove private details from screenshots.
-
-## Development
-
-[Build and test](./docs/TESTING.md#local-checks) · [Capture notes](./docs/SCREENSHOTS.md) · [File icons](./src/icons.mjs) · [Release procedure](./docs/RELEASE.md) · [Release notes](./CHANGELOG.md)
-
-## Credits and license
-
-Created by [skepvox](https://community.obsidian.md/users/skepvox). The theme code and lighthouse illustration are available under the [MIT license](./LICENSE). [JetBrains Mono and the file symbols](./THIRD-PARTY-NOTICES.md) retain their own licenses. The [Split View screenshots](./THIRD-PARTY-NOTICES.md#split-view-screenshots) include the iOS wallpaper and app icons.
+[MIT license](./LICENSE) · [Font, icon and wallpaper credits](./THIRD-PARTY-NOTICES.md)
 
 [Back to top](#skepvox)

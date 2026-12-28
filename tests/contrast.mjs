@@ -9,6 +9,8 @@ const surfaces = `
     .is-warning { color:var(--text-error) }
     .workspace-leaf.mod-active .tree-item-self.has-focus { box-shadow:0 0 0 2px blue }
     .tree-item-self.is-being-dragged { background:var(--interactive-accent) }
+    .checkbox-container { background:var(--toggle-background) }
+    .checkbox-container.is-enabled { background:var(--toggle-background-enabled,var(--interactive-accent)) }
     .checkbox-container::after { content:""; background:var(--toggle-thumb-color) }
     .checkbox-container:focus-visible { outline:3px solid blue }
     .canvas-group-label { color:var(--text-on-accent); background:var(--canvas-color) }
@@ -77,9 +79,15 @@ async function controls(page, light) {
   });
   assert.deepEqual(await style('.mod-toggle', 'backgroundColor'), [clear], 'a separate help link also precludes a row wash');
   assert.deepEqual(await style('.checkbox-container', 'outlineStyle'), ['solid']);
-  assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), [light ? 'rgb(80, 73, 92)' : 'rgb(255, 255, 255)']);
+  const track = light ? 'rgb(195, 189, 195)' : 'rgb(164, 177, 196)';
+  const edge = await style('.checkbox-container', 'boxShadow');
+  assert.equal(edge[0] === 'none', !light);
+  assert.deepEqual(await style('.checkbox-container', 'backgroundColor'), [track]);
+  assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), [light ? 'rgb(80, 73, 92)' : 'rgb(14, 12, 19)']);
   await page.locator('.checkbox-container').evaluate(e => e.classList.add('is-enabled'));
-  assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), [light ? 'rgb(255, 255, 255)' : 'rgb(14, 12, 19)']);
+  assert.deepEqual(await style('.checkbox-container', 'backgroundColor'), [track]);
+  assert.deepEqual(await style('.checkbox-container', 'boxShadow'), edge);
+  assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), [light ? 'rgb(20, 94, 96)' : 'rgb(15, 80, 77)']);
   await page.emulateMedia({contrast:'more'});
   if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) {
     assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), await style('body', 'backgroundColor'));

@@ -2,6 +2,42 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.8
+
+### Settings and core plugins
+
+On 28 December 2026 we checked the [Settings changes](./UI-POLISH.md) on desktop and on the Duo. The release stylesheet differs from the device preview only in its version comment. The current desktop Tide Atlas matched the saved 27 December inventories from both phones across 473 files and 68 folders. We did not collect new phone inventories for this release.
+
+#### Desktop Obsidian
+
+- In an isolated macOS vault with Obsidian 1.16.2, open all 21 destinations in Light and Dark with all 29 core plugins enabled. The Hotkeys list had 230 commands. Sync showed the signed-out actions. No production accounts or secrets were needed.
+- Open General in the separate Settings window at 471, 663, 664, 665, 734 and 1080 px. Open, Log in and Sign up each measured 104 × 32 px in both schemes. At 734 px, the date picker occupied 237 px on a second line. The weekday picker stayed beside its description at 167 px. See the [narrow picker limit](./OBSIDIAN-LIMITATIONS.md#long-choices-in-narrow-settings-panes).
+- Move from minus to plus to the Quick font size adjustment row and then its switch. The stepper halves had a 2 px inset outline. The row retained the native inset indicator. The switch had a 2 px outline with a 2 px offset. At 471 px, the reset, value and both halves stayed within the form insets.
+- On New Tab, Command-N and Command-O retained 13 px type with about 8 px on each end of the badge. Check that their fills and labels match the file extension badges.
+- In a note with repeated headings and three short lines after each, compare the fifth heading in Reading and Live Preview at offsets 0, 325 and 440 px. Its top differed by less than 0.1 px at 1080 and 475 px in both schemes.
+
+#### Folded Duo
+
+The physical device used Light. The test applied temporary CSS to Obsidian's own Settings sheet and previewed Dark by changing the sheet's theme class. The app's theme and preferences stayed in place. We restored the stylesheet and class after each run.
+
+- The 466 × 678 viewport opened a 450 × 670 sheet. The index had 18 visible entries. We measured 16 panes and the Navigation, Editor toolbar and Editor commands screens. We skipped the personal Keychain and Sync panes. The groups measured 358 px wide with 318 px available inside. All 18 visible pickers across the 16 panes had a transparent chevron background.
+- The Core plugins gear measured 44 × 44 px, with 8 px before the 63 × 28 switch. A nine-point hit test included the corners and three separate points on the switch. Each stepper half measured 47 × 44 px. Neither the switch position nor the scheme changed the control dimensions.
+- Scroll to the end of the index, General, Appearance, Editor and Core plugins. The final row ended at least 100 px above the bottom in each case. The title stayed at the same height.
+
+#### Unfolded Duo
+
+On the same physical device, the 951 × 669 app window had an 84 px trailing inset. Settings opened in its own 653 × 661 sheet with no horizontal safe area insets. Use the sheet width when checking the layout. A second rail allowance would shift everything to the left.
+
+- In Light and a temporary Dark preview, we checked 157 rows across the index and 16 panes, plus Navigation, Editor toolbar and Editor commands. The groups had equal 16 px outer margins. The 581 px field area held a 384 px theme picker, an 8 px gap and a 189 px Manage button. All 18 visible pickers kept the field fill behind the arrows. We found no clipped labels, overlapping controls or horizontal pane overflow.
+- The Core plugins gear passed all nine hit tests, including the corners. Three points on the neighboring switch still reached the switch. The 44 px gear, 8 px gap and 47 × 44 px stepper halves matched the folded layout.
+- On the index, General, Appearance, Editor and Core plugins, compare the top, 180 px down and the end. The title stayed centered and at the same height. At the end, the index left 190 px below the last row. The four panes each left 100 px.
+
+Both Duo runs used the existing system text scale. The Dark preview covered the web content. We restored Light and the installed stylesheet, then closed the test sheet. The device checks excluded personal Keychain and Sync screens, live account and update operations, gesture cancellation, the software keyboard, larger system text and Split View.
+
+#### Browser fixtures
+
+Chromium and WebKit exercise [Settings controls](../tests/settings.mjs), [Appearance](../tests/appearance.mjs) and [contrast](../tests/contrast.mjs). Check both sides of the 400 px pane breakpoint, the fixed track, individual focus stops, a disabled stepper limit, a busy action, an invalid folder, a long font name with a warning, a right-to-left pane and double text at 320 px. Forced colors are checked in Chromium. The 38 Appearance layouts per engine include short and translated actions and both measured Duo sheet sizes at the device's 11/12 text scale. The lowest sampled Appearance label contrast was 6.10 to 1.
+
 ## 1.0.7
 
 ### Color and interaction checks
@@ -136,7 +172,7 @@ On macOS, Obsidian 1.16.2 loaded the packaged stylesheet in an isolated local va
 
 ### Automated checks
 
-Run `npm run check` with the [development setup](../README.md#development). The build verifies metadata, original icon paths, all 23 masks, embedded fonts, attribution and color contrast. The Chromium and WebKit fixtures block network requests.
+Run `npm run check` after following the [local setup instructions](#local-checks). The build verifies metadata, original icon paths, all 23 masks, embedded fonts, attribution and color contrast. The Chromium and WebKit fixtures block network requests.
 
 Each engine checks 45 layout frames, six guide layouts, 24 text sizing cases and 12 tree renders. The fixtures also test the first word of a task, a heading after an invisible node, compact sizing with and without explicit font sizes, five-digit numbers, header insets, and raw and rendered field sizes. A 469 px split pane with a simulated 84 px leading rail places Reading and Live Preview at x = 124 with a 327 px column, with and without line numbers. The trailing pane keeps x = 18.
 

@@ -21,7 +21,8 @@ body.theme-dark {
   --background-secondary: #131019;
   --background-secondary-alt: #070609;
   --sk-raised: #1c1825;
-  --sk-settings-page: #0e0c13;
+  --sk-settings-page: var(--background-primary);
+  --sk-settings-group: var(--sk-raised);
   --sk-code: #17131f;
   --sk-shadow: #070609;
   --sk-rule: #272232;
@@ -51,8 +52,10 @@ body.theme-dark {
   --sk-mark-bold: var(--sk-emphasis);
   --sk-mark-muted: #afb9c8;
   --sk-link-on-tint: var(--sk-link);
-  --sk-toggle-off: #fff;
-  --sk-toggle-on: var(--background-primary);
+  --sk-toggle-track: var(--text-muted);
+  --sk-toggle-edge: none;
+  --sk-toggle-off: var(--background-primary);
+  --sk-toggle-on: #0f504d;
   --sk-notice-action: var(--text-accent);
   --sk-notice-progress: var(--interactive-accent);
   --sk-notice-hover: var(--text-accent-hover);
@@ -105,7 +108,8 @@ body.theme-light {
   --background-secondary: #efe9da;
   --background-secondary-alt: #f2ece0;
   --sk-raised: #fffdf8;
-  --sk-settings-page: #efe9da;
+  --sk-settings-page: color-mix(in srgb, var(--background-secondary) 75%, var(--sk-tree-current));
+  --sk-settings-group: var(--background-primary);
   --sk-code: #efe9da;
   --sk-shadow: #d6d5ce;
   --sk-rule: #e1ded6;
@@ -135,8 +139,10 @@ body.theme-light {
   --sk-mark-bold: #564228;
   --sk-mark-muted: #474153;
   --sk-link-on-tint: #134e51;
+  --sk-toggle-track: var(--sk-guide);
+  --sk-toggle-edge: inset 0 0 0 1px var(--text-normal);
   --sk-toggle-off: var(--text-muted);
-  --sk-toggle-on: #fff;
+  --sk-toggle-on: var(--sk-link);
   --sk-notice-action: var(--notice-color);
   --sk-notice-progress: var(--notice-color);
   --sk-notice-hover: var(--notice-color);
@@ -275,4 +281,13 @@ body:is(.theme-dark, .theme-light) {
   --sk-tick-edge: calc(50% - var(--sk-tick-radius));
   --sk-tick-bar: linear-gradient(90deg, transparent var(--sk-tick-edge), currentcolor 0 calc(100% - var(--sk-tick-edge)), transparent 0);
   --sk-tick-cap: radial-gradient(circle closest-side, currentcolor 80%, transparent);
+}
+
+/* The dark thumb needs a fine rim where it crosses unfilled track. */
+@media (prefers-contrast: no-preference) and (forced-colors: none) {
+  body.theme-dark .modal.mod-settings input[type="range"] {
+    --slider-thumb-background: var(--background-primary);
+    --slider-thumb-shadow: inset 0 0 0 1px var(--text-muted);
+    --slider-thumb-shadow-active: var(--slider-thumb-shadow);
+  }
 }

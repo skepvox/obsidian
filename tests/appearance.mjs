@@ -31,6 +31,7 @@ const host=`<!doctype html><style>
   * {box-sizing:border-box}
   body {margin:0;font:var(--font-ui-small)/1.36 var(--font-interface-theme)}
   .vertical-tab-content {container-type:inline-size}
+  .is-native-sheet .vertical-tab-content {padding-inline:16px max(16px,var(--safe-area-inset-right))}
   .vertical-tab-nav-item {display:flex}
   .vertical-tab-nav-item-icon {display:flex;align-items:center;margin-inline-end:8px;flex:none}
   .vertical-tab-nav-item-title {white-space:pre;overflow:hidden}
@@ -56,7 +57,7 @@ const host=`<!doctype html><style>
     .setting-item:not(.mod-navigable,.mod-toggle,.mod-stepper) {flex-direction:column}
     .setting-item-control,.setting-item-control > button,.setting-item-control select {width:100%}
   }
-  </style><body><main class="modal mod-settings"></main></body>`;
+  </style><body><main class="modal mod-settings mod-sidebar-layout"></main></body>`;
 
 export async function appearance(page,css) {
   await page.setContent(host);
@@ -64,14 +65,28 @@ export async function appearance(page,css) {
   await sidebar(page);
   await page.keyboard.press('Tab');
   let count=0;
+  // The native sheet uses its own viewport. Only the folded sheet reserves
+  // space inside it for the trailing rail.
+  const duoSheets={
+    450:{height:670,right:76,field:318},
+    653:{height:661,right:0,field:581}
+  };
   for(const phone of [false,true]) {
     // Desktop dimensions are pane widths after the sidebar and margins.
-    for(const width of phone?[320,393,852]:[361,455,529,596,685]) {
-      await page.setViewportSize({width,height:900});
-      for(const mode of ['light','dark']) for(const scale of [1,1.5]) {
-        const issues=await page.evaluate(async ({phone,mode,scale,pane})=>{
+    for(const width of phone?[320,393,450,653,852]:[361,455,529,596,685]) {
+      const sheet=duoSheets[width];
+      const scales=sheet?[11/12]:width===320?[1,1.5,2]:[1,1.5];
+      await page.setViewportSize({width,height:sheet?.height??900});
+      for(const mode of ['light','dark']) for(const scale of scales) {
+        const issues=await page.evaluate(async ({phone,mode,scale,pane,sheet})=>{
           const q=s=>document.querySelector(s),box=e=>e.getBoundingClientRect(),style=e=>getComputedStyle(e);
           document.body.className='theme-'+mode+(phone?' is-mobile is-phone is-ios':' mod-macos');
+          if(sheet){
+            document.body.classList.add('is-native-sheet','has-trailing-rail');
+            if(!sheet.right)document.body.classList.add('is-fold-open');
+            document.body.style.setProperty('--safe-area-inset-right',sheet.right+'px');
+          }else document.body.style.removeProperty('--safe-area-inset-right');
+          document.body.style.setProperty('--preferred-text-scale',scale);
           document.body.style.setProperty('--font-ui-small',(phone?12:13)*scale+'px');
           q('main').innerHTML=pane+'<div class="setting-tab-screen"><div class="setting-screen-title"><div class="setting-page-title">Editor</div></div><div class="vertical-tab-content"><div class="setting-item-control"><button id="other">Manage</button></div></div></div>';
           q('#scheme select').selectedIndex=mode==='light'?1:0;
@@ -81,8 +96,18 @@ export async function appearance(page,css) {
           }
           await document.fonts.ready;
           const fail=[],min=phone?44:32;
-          if(q('.setting-item-heading .setting-item-name').innerText!=='FONT')fail.push('font heading');
-          if(q('.setting-page-title').innerText!==(phone?'APPEARANCE':'Appearance')||
+          for(const picker of document.querySelectorAll('select:not(.is-measuring)')){
+            if(style(picker).getPropertyValue('--dropdown-icon-background').trim()!=='transparent')fail.push('picker disc');
+          }
+          if(phone&&innerWidth===320&&scale>1){
+            if(parseFloat(style(q('.setting-page-title')).fontSize)!==14*scale)fail.push('title fallback');
+            const value=q('#font .setting-item-value');
+            if(box(value).width<140||box(value).height>220||box(value).top<box(q('#font .setting-item-info')).bottom)
+              fail.push('font and warning');
+            if(box(q('#size .setting-item-control')).top<box(q('#size .setting-item-info')).bottom)fail.push('stack stepper');
+          }
+          if(q('.setting-item-heading .setting-item-name').innerText!=='Font')fail.push('font heading');
+          if(q('.setting-page-title').innerText!=='Appearance'||
              q('.setting-tab-screen:last-child .setting-page-title').innerText!=='Editor')fail.push('screen title');
           const manage=q('#themes button'),range=document.createRange();
           range.selectNodeContents(manage);
@@ -102,18 +127,29 @@ export async function appearance(page,css) {
           const rest=mode==='light'?'rgb(242, 236, 224)':'rgb(19, 16, 25)';
           const toggle=q('#quick .checkbox-container');
           toggle.focus({preventScroll:true});
-          if(style(q('#quick')).backgroundColor!==wash||style(toggle).outlineStyle!=='none')fail.push('switch focus');
+          if(style(q('#quick')).backgroundColor!==wash||style(toggle).outlineStyle!=='solid'||style(toggle).outlineOffset!=='2px')fail.push('switch focus');
           toggle.blur();
           if(style(q('#quick')).backgroundColor===wash)fail.push('switch blur');
           for(const button of [minus,plus]){
             const before=box(button);
             button.focus({preventScroll:true});
             const s=style(button);
-            if(!button.matches(':focus-visible')||s.boxShadow!=='none'||s.outlineStyle!=='none'||
+            if(!button.matches(':focus-visible')||s.boxShadow!=='none'||s.outlineStyle!=='solid'||s.outlineOffset!=='-2px'||
                s.backgroundColor!==wash||style(button===minus?plus:minus).backgroundColor!==rest)fail.push('stepper focus');
             if(box(button).width!==before.width||box(button).height!==before.height)fail.push('stepper resize');
             button.blur();
           }
+          minus.setAttribute('aria-disabled','true');
+          minus.focus({preventScroll:true});
+          if(style(minus).outlineWidth!=='2px'||style(minus).backgroundColor===wash)fail.push('bound stepper');
+          minus.blur();
+          minus.removeAttribute('aria-disabled');
+          const update=q('#updates button'),idle=style(update).boxShadow;
+          update.setAttribute('aria-disabled','true');
+          update.classList.add('mobile-tap');
+          if(style(update).boxShadow!==idle)fail.push('disabled press');
+          update.removeAttribute('aria-disabled');
+          update.classList.remove('mobile-tap');
           for(const group of document.querySelectorAll('.setting-items .setting-item-control')){
             const info=box(group.previousElementSibling),r=box(group),row=box(group.parentElement);
             if(r.top<info.bottom-1&&r.left<info.right+7)fail.push('label '+group.parentElement.id);
@@ -133,14 +169,15 @@ export async function appearance(page,css) {
             }
             if(update.width!==216||update.left!==picker.left||update.right!==box(manage).right)fail.push('two columns');
           }
-          if(phone&&scale===1) {
-            const scheme=box(q('#scheme select')),update=box(q('#updates button'));
-            if(Math.abs(update.width-(innerWidth-40))>1||update.x!==scheme.x||update.width!==scheme.width)fail.push('full width');
-            if(box(q('#themes select')).left!==scheme.left||box(manage).right!==scheme.right)fail.push('picker edges');
-            if(innerWidth===393&&box(q('#themes select')).y!==box(manage).y)fail.push('picker pair');
+          if(phone&&scale<=1) {
+            const scheme=box(q('#scheme select')),update=box(q('#updates button')),picker=box(q('#themes select'));
+            if(Math.abs(update.width-(sheet?.field??innerWidth-40))>1||update.x!==scheme.x||update.width!==scheme.width)fail.push('full width');
+            if(picker.left!==scheme.left||box(manage).right!==scheme.right)fail.push('picker edges');
+            if(innerWidth>=393&&(picker.y!==box(manage).y||Math.abs(box(manage).left-picker.right-8)>0.5))fail.push('picker pair');
+            if(sheet&&(scheme.left!==36||box(minus).width!==47||box(plus).width!==47))fail.push('Duo geometry');
           }
           return fail;
-        },{phone,mode,scale,pane:appearancePane(phone)});
+        },{phone,mode,scale,pane:appearancePane(phone),sheet});
         assert.deepEqual(issues,[],[phone?'phone':'desktop',width,mode,scale,issues].join(' '));
         count++;
       }

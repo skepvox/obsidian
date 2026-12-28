@@ -155,7 +155,7 @@ export async function settings(page,phoneClasses){
       const m=await page.evaluate(async ({width,scale,mode,phoneClasses})=>{
         document.body.className='theme-'+mode+(width<600?' '+phoneClasses:'');
         document.body.style.cssText='--preferred-text-scale:'+scale;
-        // Give each control the host's type scale. Only the space around the label should change.
+        // Apply Settings sizes over native defaults, preserving the system scale.
         document.body.innerHTML='<style>.modal{padding:16px;font-size:var(--font-ui-medium)}.vertical-tab-nav-item,.setting-item,.setting-item-control{display:flex;align-items:center}'+
           'button,.vertical-tab-nav-item,.setting-item-name{font-size:var(--font-ui-small)}.setting-item-description{font-size:var(--font-ui-smaller)}'+
           '.community-modal-info-name{font-size:1.12em}button{white-space:nowrap;height:56px}</style>'+
@@ -173,8 +173,8 @@ export async function settings(page,phoneClasses){
         })};
       },{width,scale,mode,phoneClasses});
       assert.equal(m.extra,0,'settings overflow');
-      const small=(width<600?12:13)*scale;
-      for(const [i,target] of [small,(width<600?11:12)*scale,14*1.12*scale].entries()){
+      const small=(width<600?14:13)*scale;
+      for(const [i,target] of [small,(width<600?13:12)*scale,14*1.12*scale].entries()){
         assert.ok(Math.abs(m.labels[i]-target)<0.02,'native label size '+m.labels[i]+' vs '+target);
       }
       for(const [height,font,x,y] of m.buttons){
