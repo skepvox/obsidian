@@ -1,12 +1,14 @@
 # skepvox
 
-*A reading theme for Obsidian, shaped by an obsessive attention to detail.*
+*A reading theme for Obsidian, shaped by special attention to detail.*
 
 Warm cream paper in Light. Deep, quiet shades in Dark. Carefully chosen typography, subtle highlights and small visual cues help you find your way through your notes.
 
 Move between reading and writing while keeping your place on the page.
 
 Designed around iPhone Duo, with the same care brought to mobile and desktop.
+
+The optional [skepvox plugin](https://github.com/skepvox/obsidian-plugin-releases) lets you choose a font family for your vault and set separate color palettes for light and dark modes.
 
 [iPhone Duo](#iphone-duo) · [Mobile](#mobile) · [Desktop](#desktop)
 
