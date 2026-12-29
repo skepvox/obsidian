@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.11 · 29 December 2026
+
+- Kanban cards are easier to scan, and Bases controls have more room on phones. Embedded passages stand apart from quotes, and lists and quotes keep their place when you switch between reading and editing.
+
 ## 1.0.10 · 29 December 2026
 
 - Buttons look slimmer and keep the same tap area. Fields and keyboard focus are easier to see. In Files, a short line marks the note whose menu is open.

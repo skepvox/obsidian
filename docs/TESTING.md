@@ -2,7 +2,31 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
-## Mobile drawer blur
+## 1.0.11
+
+### Bases and embedded passages
+
+On 29 December 2026, we tested Table, Cards, List and Kanban in a disposable Obsidian 1.16.2 vault on macOS. All four views kept twelve records in both standalone schemes and across seven palette choices with five fonts. We opened a card from the keyboard, collapsed and reopened a group, followed a passage to its source and returned, and typed and undid text beside a quoted embed.
+
+Compare the same words in Reading view and Live Preview after the fonts settle. Start with the caret away from the passage. Include a three-level quote inside a block embed, an embed inside a three-level quote and a quote around an embedded quote. Compare the surrounding paragraphs and the starts of bullet, number and task text. Shrink the text while the note is open to catch a stale block height. In the compact Properties form, check the opening and closing dashes, colons, keys and values against Source mode.
+
+The [browser checks](../tests/native.mjs) cover grouped and ungrouped List headers, card corners, touch targets, nested guides and the distinction between a block and a whole section. Chromium and WebKit also check all 44 vertical pixels of a toolbar target at rest and the scroll boundary below a fixed file path. When a Base ends a mobile note, the theme limits the extra bottom space to 24 px on the Duo. On iPhones with floating controls and no side rail, it reserves the app's bottom spacing and keeps the Base clear of the line numbers. Check that adding a paragraph after the Base restores the native end space and removing it brings back the shorter gap.
+
+On physical devices running Obsidian 1.16.2, scripted checks in the test vault compared 36 text positions in light and dark. Line wrapping and horizontal positions matched between Reading view and Live Preview. The maximum vertical difference was 0.37 CSS px on the iPhone 15 Pro and 0.1 CSS px on the Duo. The seven palettes matched across Reading, Live Preview and Source for the compact properties.
+
+The Duo ran with Files pinned and closed at 951 × 669 and on the 466 × 678 front screen. The last card and New remained reachable. In the unfolded USB frame, the first letter of the vault name and all six root folder icons started at pixel 62. The toolbar gap measured about 8 px for List and Table, and 14 px for Cards and Kanban.
+
+We replayed a 220 CSS px scroll on a note ending in a twelve-row embedded table. Both Reading and Live Preview stopped at 74 px with Files pinned, 4 px with Files closed and 65 px on the folded front screen. The path background remained transparent, the toolbar stayed fully visible and the final row cleared the bottom by about 51 px. These distances describe this fixture. Larger tables and notes with material below the embed still need vertical scrolling.
+
+On the 393 × 852 iPhone 15 Pro, the same 220 px scroll stopped at 57 px in both views. The table started at the text edge, 40 px from the left. The selector cleared the line numbers and retained all 44 vertical pixels of its hit area. Check the final row against the floating buttons in a full device capture. The app's web view alone omits those buttons.
+
+In standalone Kanban and Cards, compare the leading edge of the selector with the first column or card at the start of horizontal scrolling. On the 15 Pro both began at 12 CSS px across all seven palettes. The gap below the selector stayed at 14.2 px. In the dark Kanban capture, the two painted edges both started at image pixel 36. Grouped List kept its 16 px inset. The selector in an embedded Table and the table itself started at 40 CSS px in both views. Chromium and WebKit checked both writing directions and the separate spacing in embedded views. The physical Duo checks preceded the final selector adjustments.
+
+The packaged theme loaded in fresh macOS vaults on its own and with the companion plugin. The leading edges matched in Kanban, Cards and the embedded Table. The release stylesheet differs from the final 15 Pro test copy only in the version comment. Stylelint reported 47 warnings and no errors. The warnings cover 36 relational selectors, seven inline style overrides and four browser compatibility checks for text decoration, hanging punctuation and columns.
+
+Manual checks still include taps, swipes, drag cancellation, keyboard dismissal and folding during an edit. Also check a separate Split View sidebar, Android, assistive technology and the system print dialog.
+
+### Mobile drawer blur
 
 **The drawer and the exposed part of the note should look like one continuous surface.** Blur softens the note behind the drawer. Judge the result by how hard it is to see the join. Keep the drawer text, icons and controls sharp.
 
@@ -280,17 +304,17 @@ npx --no-install playwright-core install chromium webkit
 npm run check
 ```
 
-Edit the [palette](../src/palette.css), [file tree](../src/tree.css), [note styles](../src/notes.css), [Settings and theme browser](../src/settings.css), [desktop controls](../src/desktop.css) or [mobile layout](../src/mobile.css) and run `npm run build` to regenerate `theme.css`. Set `SKEPVOX_CHROMIUM` and `SKEPVOX_WEBKIT` to use existing browser executables. Run `npm run package` to prepare the two release files.
+Edit the [palette](../src/palette.css), [file tree](../src/tree.css), [note styles](../src/notes.css), [Bases views](../src/bases.css), [Settings and theme browser](../src/settings.css), [desktop controls](../src/desktop.css) or [mobile layout](../src/mobile.css) and run `npm run build` to regenerate `theme.css`. Set `SKEPVOX_CHROMIUM` and `SKEPVOX_WEBKIT` to use existing browser executables. Run `npm run package` to prepare the two release files.
 
 The gallery tests check the order of the [README](../README.md), descriptive alternative text, local links, full device frames, missing images and PNG metadata. Each desktop comparison has a matching close view. The browser tests also open a synthetic nested Workshop tree with empty and populated folders, a long folder name and 240 readings. They check four layouts in each engine for indentation, icon alignment, horizontal overflow and access to the last row.
 
 ### Tide Atlas after the move
 
-Tide Atlas contains 473 files, including 446 notes. The desktop checks opened one example from each of the 18 native sections, the Workshop index, the survey hub, a six-node Canvas, three Bases and a PDF. The table of stations showed 12 records. The survey hub resolved 77 links and kept eight deliberately missing destinations. The file tree still distinguishes a closed folder from an open empty one.
+Tide Atlas now contains 477 files, including 448 Markdown notes. The original desktop checks opened one example from each of the 18 native sections, the Workshop index, the survey hub, a six-node Canvas, three Bases and a PDF. The table of stations showed 12 records. The survey hub resolved 77 links and kept eight deliberately missing destinations. The file tree still distinguishes a closed folder from an open empty one.
 
 In 15 comparisons of Reading view and Live Preview, the largest observed difference at selected text positions was 0.2421875 CSS px. The checks used Jetty, Lists and Measure, including 14, 16 and 20 px text and a narrow window. They measure matched words after layout settles.
 
-The desktop and both wired phone inventories matched across all 473 files and 68 folders, including empty folders. To repeat the check, collect a fresh read-only inventory from each phone over USB and keep both outside this repository. From the repository root run the following command.
+The 29 December desktop comparison matched all 477 files and 68 folders on the 15 Pro. The Duo comparison used the 27 December inventory of 473 files and the four additional file digests collected over USB on 29 December. To repeat the check, collect a fresh read-only inventory from each phone over USB and keep both outside this repository. From the repository root run the following command.
 
 ```sh
 npm run test:atlas -- "/path/to/Tide Atlas" mobile.json duo.json

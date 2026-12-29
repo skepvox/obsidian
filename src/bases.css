@@ -1,0 +1,184 @@
+body:is(.theme-dark, .theme-light) {
+  --bases-table-header-background: var(--background-secondary);
+  --bases-table-header-color: var(--sk-title);
+  --bases-table-row-background-hover: var(--sk-hover);
+  --bases-table-border-color: var(--sk-rule);
+  --bases-table-group-background: var(--sk-wash);
+  --bases-kanban-column-background: var(--sk-wash);
+  --bases-kanban-column-header-background: var(--sk-wash);
+  --bases-kanban-column-radius: calc(var(--sk-command-radius) + 8px);
+  --bases-kanban-card-background: var(--background-primary);
+  --bases-kanban-card-radius: var(--sk-command-radius);
+  --bases-kanban-card-corner-shape: round;
+  --bases-kanban-card-shadow: 0 0 0 1px var(--sk-rule);
+  --bases-kanban-card-shadow-hover: 0 0 0 1px var(--sk-guide);
+  --bases-kanban-card-shadow-focus: 0 0 0 2px var(--sk-signal);
+  --bases-cards-background: var(--background-primary);
+  --bases-cards-radius: var(--sk-command-radius);
+  --bases-cards-corner-shape: round;
+  --bases-cards-shadow: var(--bases-kanban-card-shadow);
+  --bases-cards-shadow-hover: var(--bases-kanban-card-shadow-hover);
+  --sk-card-heading: color-mix(in srgb, var(--sk-selected) 85%, var(--background-primary));
+}
+
+.bases-kanban-column-footer .text-icon-button,
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button {
+  border-radius: var(--sk-command-radius);
+  corner-shape: round;
+
+  &:not(.is-disabled, [aria-disabled="true"]) {
+    background-color: var(--sk-action-fill, var(--sk-tree-current));
+    color: var(--sk-action-ink, var(--sk-title));
+
+    &:is(:hover, :active, .mobile-tap) {
+      background-color: var(--sk-selected);
+    }
+  }
+}
+
+.bases-kanban-column-footer {
+  --sk-action-ink: var(--text-normal);
+  --sk-action-fill: color-mix(in srgb, var(--background-primary) 68%, transparent);
+}
+
+.bases-group-heading .bases-group-value,
+.bases-table-group-summary-row.bases-tr .summary-function-value {
+  color: var(--sk-title);
+}
+
+.bases-kanban-column,
+.bases-kanban-placeholder {
+  corner-shape: round;
+}
+
+.bases-kanban-column .bases-kanban-column-count {
+  color: var(--text-normal);
+  background-color: var(--background-primary);
+  padding-inline: 5px;
+  border-radius: calc(var(--sk-command-radius) / 2);
+}
+
+:is(.bases-kanban-card-property, .bases-cards-property).mod-title {
+  --link-color: var(--sk-title);
+  --link-unresolved-color: var(--sk-title);
+
+  color: var(--sk-title);
+  background-color: var(--sk-card-heading);
+  box-shadow: 0 -8px var(--sk-card-heading), 0 2px var(--sk-card-heading);
+}
+
+:is(.bases-kanban-card, .bases-cards-item):is(.is-selected, [aria-selected="true"]) {
+  --text-muted: var(--text-normal);
+  --sk-card-heading: var(--sk-selected);
+  --link-color: var(--text-normal);
+  --link-decoration: underline;
+
+  background-color: var(--sk-selected);
+  box-shadow: 0 0 0 1px var(--sk-signal);
+
+  & a {
+    color: var(--text-normal);
+    text-decoration: underline;
+  }
+}
+
+.bases-view :is(.bases-kanban-card, .bases-cards-item):focus-visible {
+  box-shadow: var(--bases-kanban-card-shadow-focus);
+}
+
+@media (forced-colors: active) {
+  .bases-view :is(.bases-kanban-card, .bases-cards-item):is(:focus-visible, .is-selected, [aria-selected="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+.bases-view .bases-kanban-card-drop-placeholder {
+  border-radius: var(--sk-command-radius);
+  background-color: var(--sk-hover);
+  border-block-start: 2px solid var(--sk-signal);
+}
+
+.bases-kanban-column-create:focus-visible,
+.bases-kanban-column-footer .text-icon-button:focus-visible,
+.bases-toolbar .text-icon-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--sk-signal);
+  outline-offset: -2px;
+}
+
+/* Only Table and List need extra space below the toolbar. */
+body .bases-header:has(~ .bases-view:is([data-view-type="table"], [data-view-type="list"])) {
+  min-block-size: calc(var(--bases-header-height, 40px) + 6px);
+  padding-block-end: 6px;
+}
+
+body .bases-header:has(~ .bases-view[data-view-type="kanban"]) {
+  border-bottom-color: transparent;
+}
+
+/* Standalone Cards and Kanban share a gutter. */
+.view-content > .bases-header:has(~ .bases-view:is([data-view-type="cards"], [data-view-type="kanban"])) {
+  padding-inline-start: var(--size-4-3, 12px);
+}
+
+body .bases-header:has(~ .bases-view.is-grouped[data-view-type="list"]) {
+  border-bottom-color: transparent;
+  padding-inline-start: var(--size-4-4, 16px);
+}
+
+:is(.bases-embed, .block-language-base) .bases-header:has(~ .bases-view:is([data-view-type="table"], .is-grouped[data-view-type="list"])) {
+  padding-inline-start: 0;
+}
+
+.bases-list-group .bases-group-heading {
+  background-color: var(--sk-wash);
+  border-radius: calc(var(--sk-command-radius) / 2);
+  padding-inline-start: 6px;
+}
+
+.bases-query-container .filter-row :is(.filter-property-select, .filter-operator):focus-within {
+  block-size: auto;
+  flex-shrink: 0;
+
+  & .combobox-button-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+body.is-mobile {
+  --bases-header-height: 48px;
+
+  /* The direct child check triggers WebKit updates after a trailing Base. */
+  & :where(.markdown-reading-view > .markdown-preview-view) > .markdown-preview-sizer:has(> .el-p):has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child),
+  & .markdown-source-view.is-live-preview [class~="cm-content"]:has(> .bases-embed:nth-last-child(1 of :not([class~="HyperMD-empty-line"]))) {
+    padding-block-end: var(--sk-base-end, 24px) !important;
+  }
+
+  & .bases-view[data-view-type="kanban"] {
+    scrollbar-color: var(--sk-guide) transparent;
+  }
+
+  & .bases-kanban-column-header .bases-kanban-column-create:not(.is-disabled, [aria-disabled="true"]) {
+    opacity: 1;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    margin-block: -8px;
+    margin-inline-end: -4px;
+    border-radius: var(--sk-command-radius);
+    corner-shape: round;
+  }
+
+  & .bases-kanban-column-footer .text-icon-button,
+  & .bases-toolbar :is(.bases-toolbar-views-menu, .bases-toolbar-display-menu) .text-icon-button {
+    min-block-size: 44px;
+  }
+
+  &.is-phone .bases-toolbar .bases-toolbar-item .text-icon-button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    border-radius: var(--sk-command-radius);
+    corner-shape: round;
+  }
+}

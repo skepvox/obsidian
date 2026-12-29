@@ -57,6 +57,7 @@ body .workspace .nav-files-container :is(
     --h6-color: var(--sk-title);
     --sk-marker: var(--text-normal);
     --sk-property-key: var(--text-normal);
+    --sk-property-fence: var(--text-normal);
     --sk-property-value: var(--text-normal);
     --sk-property-punctuation: var(--text-normal);
   }
@@ -163,6 +164,7 @@ body .workspace .nav-files-container :is(
     --sk-control-border: #555;
     --sk-marker: #222;
     --sk-property-key: #222;
+    --sk-property-fence: #222;
     --sk-property-value: #222;
     --sk-property-punctuation: #222;
     --text-success: #154425;

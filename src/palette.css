@@ -61,6 +61,7 @@ body.theme-dark {
   --sk-notice-hover: var(--text-accent-hover);
   --sk-notice-decoration: none;
   --sk-property-key: #adc2a5;
+  --sk-property-fence: #91c4bf;
   --sk-property-punctuation: #c29490;
   --sk-property-value: #b8c5d1;
   --sk-marker: #a4b1c4;
@@ -148,6 +149,7 @@ body.theme-light {
   --sk-notice-hover: var(--notice-color);
   --sk-notice-decoration: underline;
   --sk-property-key: #435f48;
+  --sk-property-fence: #286360;
   --sk-property-punctuation: #85514f;
   --sk-property-value: #40566b;
   --sk-marker: #50495c;

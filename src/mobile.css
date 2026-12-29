@@ -57,12 +57,7 @@ body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-con
   --sk-tree-shift: 5px;
 }
 
-/* The unfolded, pinned vault switcher starts 8px closer to the edge. */
-body.is-ios.is-phone.has-native-chrome:where(.is-fold-open) .workspace-drawer.mod-left.is-pinned .nav-files-container {
-  --sk-tree-shift: -3px;
-}
-
-/* Split View uses the pinned title inset in a separate sidebar web view.
+/* Only Split View has a narrower title inset in a separate sidebar web view.
    Each half is 469px wide. The 466px front screen keeps its own inset. */
 @media (width > 466px) and (orientation: portrait) {
   body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:where(.has-leading-rail, .has-trailing-rail)
@@ -239,8 +234,11 @@ body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav:not(.has-leading-r
   }
 
   & .workspace-leaf-content[data-type="markdown"] {
-    /* Reserve the same space opposite the line numbers in both orientations. */
+    /* Keep the Base out of the number gutter and above the floating buttons. */
     --sk-number-space: max(40px, var(--font-ui-smaller) * 3.6);
+    --bases-embed-width: calc(100% + var(--file-margins-x, 0px));
+    --bases-embed-transform: none;
+    --sk-base-end: var(--view-bottom-spacing, 86px);
 
     & > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
     & > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
@@ -512,18 +510,23 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
-  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content[data-type="markdown"] {
-  /* With an inline title the phone hides the breadcrumb. */
-  --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
-
-  &:not(.show-inline-title) {
-    /* The native top inset runs through the breadcrumb. Leave a small gap
-       below the path and expand it with larger interface text. */
-    --sk-header-space: max(
-      var(--native-header-top, 24px) + var(--view-header-height, 44px) / 2 + 6px,
-      var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + max(8px, var(--font-ui-medium, 14px) - 6px)
+  .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"]) {
+  /* Keep the fixed path outside the scrollport. The native fade lets
+     moving text show through and the path catches the top of the toolbar. */
+  &:is([data-type="bases"], :not(.show-inline-title)) > .view-content {
+    margin-block-start: max(
+      var(--native-header-top, 24px) + var(--view-header-height, 44px) / 2 + 10px,
+      var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + max(12px, var(--font-ui-medium, 14px) - 2px)
     );
+    mask-image: none;
+  }
 
+  /* With an inline title the phone hides the breadcrumb. */
+  &[data-type="markdown"].show-inline-title {
+    --sk-header-space: max(var(--native-header-top, 24px), var(--safe-area-inset-top, 0px) + 12px);
+  }
+
+  &[data-type="markdown"]:not(.show-inline-title) {
     /* The rail owns these actions. Their invisible placeholders still
        reserve enough width to clip even a short path in Split View. */
     & > .view-header {
@@ -559,8 +562,8 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-
 
   & > .view-content > .markdown-reading-view > .markdown-preview-view,
   & > .view-content > .markdown-source-view > .cm-editor > .cm-scroller {
-    padding-block-start: var(--sk-header-space);
-    scroll-padding-block-start: var(--sk-header-space);
+    padding-block-start: var(--sk-header-space, 0);
+    scroll-padding-block-start: var(--sk-header-space, 0);
   }
 
   /* The host writes a negative inline margin for its taller header. */

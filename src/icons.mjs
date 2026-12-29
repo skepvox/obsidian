@@ -34,10 +34,13 @@ export function icons() {
     '  --sk-icon-'+key+': url("data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'");'
   );
   const groups = Object.entries(extensions).map(([key,types])=>{
-    const selectors = types.split(' ').flatMap(ext=>[
-      '.nav-file-title[data-path$=".'+ext+'" i]',
-      '.tree-item[data-path$=".'+ext+'" i] > .bookmark > .tree-item-icon > svg.lucide-file'
-    ]);
+    // Group equal-specificity suffixes to keep the offline stylesheet small.
+    const suffixes = types.split(' ').map(ext=>'[data-path$=".'+ext+'" i]');
+    const match = suffixes.length===1 ? suffixes[0] : ':is('+suffixes.join(', ')+')';
+    const selectors = [
+      '.nav-file-title'+match,
+      '.tree-item'+match+' > .bookmark > .tree-item-icon > svg.lucide-file'
+    ];
     return selectors.join(',\n')+' {\n  --sk-file: var(--sk-icon-'+key+');\n  --sk-bookmark-ink: currentcolor;\n}';
   });
   return 'body {\n'+defs.join('\n')+'\n}\n\n'+groups.join('\n\n');

@@ -9,9 +9,11 @@ export async function documentLayout(page,classes) {
   await page.setViewportSize({width:469,height:669});
   await page.evaluate(()=>{
     const q=s=>document.querySelector(s);
-    // On the phone the path floats over both views. A top inset alone
-    // cannot establish that the first line clears the last visible label.
-    q('[data-type="markdown"]').insertAdjacentHTML('afterbegin','<div class="view-header" style="top:calc(var(--safe-area-inset-top) + 12px);height:var(--view-header-height)"><span class="view-header-title-parent" style="font-size:var(--font-ui-small)">Walks /</span><span class="view-header-title" style="font-size:var(--font-ui-medium)"> Jetty</span></div>');
+    // The phone stacks the content in a flex column under a fixed path.
+    // Normal block flow would collapse the content margin into the leaf.
+    const leaf=q('[data-type="markdown"]');
+    leaf.style.cssText='display:flex;flex-direction:column';
+    leaf.insertAdjacentHTML('afterbegin','<div class="view-header" style="top:calc(var(--safe-area-inset-top) + 12px);height:var(--view-header-height)"><span class="view-header-title-parent" style="font-size:var(--font-ui-small)">Walks /</span><span class="view-header-title" style="font-size:var(--font-ui-medium)"> Jetty</span></div>');
     const head=`<div class="inline-title">Notes</div><div class="metadata-container" data-property-count="1">
       <div class="metadata-properties-heading"><div class="metadata-properties-title">Properties</div></div>
       <div class="metadata-content" style="display:block"><div class="metadata-properties"><div class="metadata-property">
@@ -288,7 +290,7 @@ async function navigationEdges(page,classes,pixels) {
     [466,678,'has-trailing-rail',28,[64,20]],
     [469,669,'has-leading-rail',20,[64,20]],
     [469,669,'has-trailing-rail',20,[64,20]],
-    [951,669,'has-trailing-rail',20,[36,36],true],
+    [951,669,'has-trailing-rail',28,[36,36],true],
     [678,477,'has-trailing-rail',28,[64,20]]
   ]){
     await page.setViewportSize({width,height});

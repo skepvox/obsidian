@@ -1,3 +1,4 @@
+import {nativeViews} from './native.mjs';
 import {themeBrowser} from './theme-browser.mjs';
 import {appearance} from './appearance.mjs';
 import {settingsControls} from './settings.mjs';
@@ -357,7 +358,8 @@ for(const engine of [chromium,webkit]){
     const appearanceChecks=await appearance(page,css);
     console.log(engine.name(),appearanceChecks+' Appearance layouts');
     const themes=await themeBrowser(page,css,bodyClasses,pixels);
+    await nativeViews(page,css,bodyClasses);
     assert.deepEqual(requests,[]);
-    console.log(engine.name(),browser.version(),pixels?'including pixel checks':'without screenshots',count+' layout frames, '+listChecks+' list checks, '+sizeChecks+' text size checks, 12 tree palettes, 4 Workshop layouts, '+quotes+' quote accent checks, folder transitions, metadata, tag gaps, highlights, title and task positions, graph and drawer geometry, desktop controls, quote continuations, moving tree ticks, settings, '+themes+' phone theme browser transitions, no requests');
+    console.log(engine.name(),browser.version(),pixels?'including pixel checks':'without screenshots',count+' layout frames, '+listChecks+' list checks, '+sizeChecks+' text size checks, 12 tree palettes, 4 Workshop layouts, '+quotes+' quote accent checks, folder transitions, metadata, tag gaps, highlights, title and task positions, graph and drawer geometry, desktop controls, Bases, embeds, quote continuations, moving tree ticks, settings, '+themes+' phone theme browser transitions, no requests');
   } finally {await browser.close()}
 }

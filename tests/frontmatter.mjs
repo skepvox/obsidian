@@ -22,7 +22,7 @@ export async function frontmatter(page,phoneClasses) {
         fields.map(([key,,value])=>'<div class="metadata-property"><div class="metadata-property-key"><input class="metadata-property-key-input" value="'+key+'"></div><div class="metadata-property-value">'+value+'</div></div>').join('')+
         '<div class="metadata-add-button"></div></div>';
       const token=(s,cls='')=>'<span class="cm-hmd-frontmatter '+cls+'">'+s+'</span>';
-      const fence=token('---','cm-meta');
+      const fence=token('---','cm-def');
       const yaml=[fence,...fields.map(([k,v])=>token(k,'cm-propertyName')+token(':','cm-meta')+token(' '+v)),fence]
         .map(s=>'<div class="cm-line HyperMD-frontmatter">'+s+'</div>').join('');
       const blank='<div class="cm-line HyperMD-empty-line"><br></div>';
@@ -57,11 +57,12 @@ export async function frontmatter(page,phoneClasses) {
           return [value.x-rect(range).x,rect(row).y-rect(read).y-rect(source).y+start];
         });
         const color=(el,pseudo)=>getComputedStyle(el,pseudo).color;
-        const punctuation=[color(read.querySelector('.metadata-properties-heading'),'::before'),
-          color(read.querySelector('.metadata-add-button'),'::before'),color(read.querySelector('.metadata-property-key'),'::after'),
+        const fences=[color(read.querySelector('.metadata-properties-heading'),'::before'),
+          color(read.querySelector('.metadata-add-button'),'::before'),...[...text.querySelectorAll('.cm-def')].map(e=>color(e))];
+        const punctuation=[color(read.querySelector('.metadata-property-key'),'::after'),
           ...[...text.querySelectorAll('.cm-meta')].map(e=>color(e))];
         const keys=[color(read.querySelector('.metadata-property-key-input')),...[...text.querySelectorAll('.cm-propertyName')].map(e=>color(e))];
-        results.push({raw,count,offsets,line,punctuation,keys,edit:first.y-start,read:rect(q('#body-start')).y-rect(read).y,
+        results.push({raw,count,offsets,line,fences,punctuation,keys,edit:first.y-start,read:rect(q('#body-start')).y-rect(read).y,
           inner:rect(text.lastChild).y-first.bottom});
       }
       return results;
@@ -73,7 +74,9 @@ export async function frontmatter(page,phoneClasses) {
       if(c.count<=1)assert.ok(Math.abs(c.edit-c.read)<.1,'body shifted '+JSON.stringify({rail,size,scale,...c}));
       near(c.edit,c.read+Math.max(0,c.count-1)*c.inner,'editor respects real blanks');
       near(c.inner,separator,'ordinary blank line');
-      assert.equal(new Set(c.punctuation).size,1,'matching delimiters and colons');
+      assert.equal(new Set(c.fences).size,1,'matching source and form delimiters');
+      assert.equal(new Set(c.punctuation).size,1,'matching source and form colons');
+      assert.notEqual(c.fences[0],c.punctuation[0]);
       assert.equal(new Set(c.keys).size,1,'matching source and form labels');
       assert.notEqual(c.keys[0],c.punctuation[0]);
       for (const [dx,dy] of c.offsets) {

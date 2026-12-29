@@ -62,10 +62,12 @@ body:is(.theme-dark, .theme-light) {
   --graph-text: var(--text-normal);
   --canvas-background: var(--background-primary);
   --canvas-dot-pattern: var(--sk-guide);
-  --bases-table-header-background: var(--background-secondary);
-  --bases-table-header-color: var(--text-muted);
-  --bases-table-row-background-hover: var(--sk-hover);
-  --bases-table-border-color: var(--sk-rule);
+}
+
+.empty-state-action .empty-state-hotkey {
+  --hotkey-radius: calc(var(--sk-command-radius) / 2);
+
+  corner-shape: round;
 }
 
 body:not(.is-mobile) {

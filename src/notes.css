@@ -301,8 +301,43 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
+/* A passage starts one step in, on the same axis as a quoted line. Only
+   quotes have a tick. Keep media, Canvas and Bases embeds independent. */
+:where(.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view, .markdown-source-view.is-live-preview))
+  .markdown-embed.inline-embed.is-loaded:where(.internal-embed) {
+  --embed-padding: 0;
+
+  border-inline-start: 0;
+  padding-inline-start: var(--sk-step);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--sk-axis) - 1px);
+    border-inline-start: 2px solid var(--sk-command-border, var(--sk-control-border));
+    pointer-events: none;
+  }
+
+  /* A single rendered block can retain its old inline minimum after the
+     text size shrinks. Keep the virtual height of whole notes intact. */
+  &[data-type="block"] > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer {
+    min-height: 0 !important;
+  }
+
+  /* Give the source arrow a local exclusion. Subsequent lines can use
+     the full measure, including in a deeply nested quotation. */
+  &:has(> .markdown-embed-link) > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer::before {
+    content: "";
+    float: inline-end;
+    inline-size: calc(var(--icon-s, 16px) + 16px);
+    block-size: calc(var(--icon-s, 16px) + 12px);
+    pointer-events: none;
+  }
+}
+
 /* Use the list axis and text column at every quote depth. */
-.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *) {
+:is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-rendered blockquote:not(.callout, .callout *) {
   position: relative;
   border-inline-start: 0;
   padding-inline: var(--sk-step) 0;
@@ -364,6 +399,16 @@ body:is(.theme-dark, .theme-light) {
     white-space: normal;
   }
 
+  /* A block between the editor's two buffers otherwise leaves an empty
+     line at either end. Keep the active Markdown syntax editable. */
+  &:not(.cm-active) > .cm-formatting-quote + [class~="cm-widgetBuffer"]
+    + .internal-embed.markdown-embed.inline-embed.is-loaded:nth-last-child(2) {
+    display: inline-block;
+    vertical-align: top;
+    inline-size: 100%;
+    text-indent: 0;
+  }
+
   &[class~="HyperMD-quote-lazy"] {
     --sk-quote-hang: 0px;
 
@@ -380,7 +425,7 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::before,
+:is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-rendered blockquote:not(.callout, .callout *)::before,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"]::before {
   content: "";
   position: absolute;
@@ -391,9 +436,14 @@ body:is(.theme-dark, .theme-light) {
   color: var(--blockquote-border-color);
   background: var(--sk-guide-stroke);
   pointer-events: none;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
 }
 
-.markdown-reading-view .markdown-rendered blockquote:not(.callout, .callout *)::after,
+:is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-rendered blockquote:not(.callout, .callout *)::after,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-quote"]:not([class~="HyperMD-quote-lazy"], [class~="HyperMD-quote"] + *)::after {
   content: "";
@@ -405,6 +455,11 @@ body:is(.theme-dark, .theme-light) {
   color: var(--sk-marker);
   background: var(--sk-tick-paint);
   pointer-events: none;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
 }
 
 /* Only newly opened levels get a starting mark. */
@@ -416,6 +471,13 @@ body:is(.theme-dark, .theme-light) {
     color: var(--sk-marker);
     background: var(--sk-quote-start, none),
       linear-gradient(90deg, transparent var(--sk-guide-edge), var(--blockquote-border-color) 0 calc(100% - var(--sk-guide-edge)), transparent 0);
+
+    @media (forced-colors: active) {
+      --blockquote-border-color: CanvasText;
+
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
   }
 
   &:not([class~="HyperMD-quote"] + *) > .cm-blockquote-border,
@@ -534,11 +596,15 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     font-variant-ligatures: none;
   }
 
-  & .cm-hmd-frontmatter:is(.cm-meta, .cm-hr, .cm-def) {
+  & > [class~="HyperMD-frontmatter"] .cm-hmd-frontmatter.cm-meta {
     color: var(--sk-property-punctuation);
   }
 
-  & .cm-hmd-frontmatter:is([class~="cm-propertyName"], .cm-atom:first-of-type) {
+  & > [class~="HyperMD-frontmatter"] .cm-hmd-frontmatter:is(.cm-def, .cm-hr) {
+    color: var(--sk-property-fence);
+  }
+
+  & > [class~="HyperMD-frontmatter"] .cm-hmd-frontmatter:is([class~="cm-propertyName"], .cm-atom:first-of-type) {
     color: var(--sk-property-key);
   }
 
@@ -645,7 +711,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     flex: none;
     margin-inline-end: 1ch;
     font: inherit;
-    color: var(--sk-property-punctuation);
+    color: var(--sk-property-fence);
   }
 
   & .metadata-properties-title {
@@ -1012,7 +1078,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   /* The formatted task token is followed by one literal source space.
      Keep the checkbox and all continuation lines on their original axes. */
   &[class~="HyperMD-task-line"] > .task-list-label {
-    margin-inline-end: calc(var(--sk-step) - var(--checkbox-size) - 1ch - var(--sk-tracking));
+    margin-inline-end: calc(var(--sk-step) - var(--checkbox-size) - var(--sk-source-space, 1ch) - var(--sk-tracking));
   }
 
   & > :is(.cm-list-1, .cm-list-2, .cm-list-3):not(.cm-formatting, .cm-hmd-list-indent, .cm-inline-code, [contenteditable="false"]) {
@@ -1023,13 +1089,21 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     margin-inline: 0;
   }
 
+  /* A number, period and space have different advances in proportional
+     fonts. Give the marker the same column as its continuation. */
   & > :is(.cm-formatting-list-ul, .cm-formatting-list-ol) {
+    display: inline-block;
+    inline-size: var(--sk-step);
+    text-indent: 0;
+    white-space: pre;
     padding-inline-start: 0;
   }
 
   & > .cm-formatting-list-ol .list-number {
-    position: relative;
-    inset-inline-start: calc(0.5 * var(--checkbox-size) - 0.5ch);
+    /* Count the leading offset in the marker width. Leave a small gap
+       after the period when a second or third digit needs more room. */
+    display: inline-block;
+    margin-inline: calc(0.5 * var(--checkbox-size) - 0.5ch) calc(0.26em - var(--sk-source-space, 1ch));
     letter-spacing: -0.06em;
   }
 
@@ -1037,7 +1111,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
     --sk-link-start: var(--sk-bullet-start);
 
     inset-inline-start: 0;
-    margin-inline-end: calc(var(--sk-step) - 2ch - var(--sk-tracking));
   }
 
   & > .cm-formatting-list-ul .list-bullet {
@@ -1048,7 +1121,8 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   & > .cm-formatting-list-ol {
     --sk-link-start: var(--sk-number-start);
 
-    margin-inline-end: calc(var(--sk-step) - 2.7ch);
+    inline-size: max-content;
+    min-inline-size: var(--sk-step);
   }
 }
 
@@ -1074,7 +1148,7 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 @media screen {
   /* Reading collapses source blanks. Keep section labels close to the
      text they introduce and let ordinary paragraphs keep their margins. */
-  .markdown-reading-view .markdown-preview-sizer {
+  :is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-preview-sizer {
     & > :is(.el-h2, .el-h3, .el-h4, .el-h5, .el-h6) {
       & > :is(h2, h3, h4, h5, h6) {
         margin-block: 0;
