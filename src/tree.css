@@ -133,7 +133,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   margin-inline: calc(-1 * var(--sk-wash-start)) calc(-100% - 7px);
   margin-block: calc(-1px - var(--sk-row-pad));
   border-radius: var(--nav-item-radius);
-  background-color: var(--sk-row-fill, transparent);
+  background-color: var(--sk-row-focus, var(--sk-row-fill, transparent));
   z-index: -1;
   pointer-events: none;
 }
@@ -158,7 +158,18 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 .nav-files-container .nav-file-title.is-active {
   --sk-row-fill: var(--sk-tree-current);
 
+  &:is(.is-selected, .nav-file.is-selected > *) {
+    --sk-row-fill: var(--sk-tree-selected);
+  }
+
   font-weight: 600;
+}
+
+/* Obsidian owns this class for the lifetime of the file's context menu.
+   Draw inside the existing wash, independent of the active note and focus. */
+.nav-files-container .nav-file-title.has-active-menu::after {
+  box-sizing: border-box;
+  border-inline-start: 2px solid var(--sk-signal);
 }
 
 /* Keep the dragged title on the same inset layer as the other washes.

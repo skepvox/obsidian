@@ -179,7 +179,7 @@ export async function themeBrowser(page,css,classes,pixels=true){
         assert.equal(row.gap,i?8:0,desc);
         assert.equal(row.corner.trim(),'round',desc);
         if(row.shape)assert.equal(row.shape,'round',desc);
-        assert.ok(parseFloat(row.radius)>=props.buttons[i][0]/2,desc);
+        assert.equal(parseFloat(row.radius),12,desc);
         if(scale<=1)assert.equal(props.buttons[i][0],44,'native button height '+desc);
       }
       assert.deepEqual(props.crop,[],desc);
@@ -194,7 +194,7 @@ export async function themeBrowser(page,css,classes,pixels=true){
         assert.equal(props.actions[2],props.actions[3],'pair short actions '+desc);
       }
       for(const [h,w,font,radius,ink,fill] of props.buttons){
-        assert.ok(h>=44&&w>=44&&radius>=h/2,'pill target '+desc);
+        assert.ok(h>=44&&w>=44&&radius===12,'command target '+desc);
         assert.ok(Math.abs(font-14*scale)<.01,'label size '+desc);
         assert.notEqual(ink,fill,desc);
       }

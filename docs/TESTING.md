@@ -12,6 +12,14 @@ When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-
 
 This check covers overlay drawers. On the unfolded Duo, keep a pinned pane and the note sharp. See the [separate Split View checks](#side-panes).
 
+## 1.0.10
+
+On 29 December 2026 we compared the previous and new styles in a disposable Obsidian 1.16.2 vault at 393 and 1080 px in Light and Dark. We switched between Reading view, Live Preview and Source at the top, middle and end of a note. All 60 comparisons retained the same scroll positions, document heights and coordinates for 1,285 sampled words. The comparison checks for changes within each view. Obsidian can still move the page when switching views.
+
+With the companion plugin, we opened and dismissed a file menu in each palette. Only the targeted file showed the leading line, and the filename stayed in place. The chapter buttons matched the edges and sampled background of Reading Notes in both views at two widths across all seven palettes.
+
+Chromium and WebKit covered phone and Duo layouts, enlarged text, touch targets and keyboard controls. The desktop Tide Atlas matched the two saved inventories across 473 files and 68 folders. No physical phone, Duo or Android tap, keyboard or gesture checks were run for this version.
+
 ## 1.0.9
 
 On 28 December 2026, two builds from a clean copy produced the same stylesheet. The desktop tests in Obsidian 1.16.2 covered the five font choices, including the native app fonts, in a temporary vault and a detached Settings window. Chromium and WebKit checked the seven palettes and both drawer edges at 393 and 466 px. The 36 Stylelint warnings match 1.0.8.

@@ -297,14 +297,26 @@ async function navigationEdges(page,classes,pixels) {
       const q=s=>document.querySelector(s);
       q('.workspace-drawer.mod-left').classList.toggle('is-pinned',pinned);
       const box=q('.nav-files-container').getBoundingClientRect(),row=q('.nav-file-title').getBoundingClientRect();
+      const file=q('.nav-file-title'),title=q('.nav-file-title-content');
+      const state=()=>[getComputedStyle(file,'::after').borderInlineStartWidth,title.getBoundingClientRect().left];
+      const menu=[state()];
+      file.classList.add('is-selected','has-focus');
+      menu.push(state());
+      file.classList.add('has-active-menu');
+      menu.push(state());
+      file.classList.remove('has-active-menu');
+      menu.push(state());
+      file.classList.remove('is-selected','has-focus');
       return {
-        axis:q('.nav-folder-title-content').getBoundingClientRect().left-box.left,
+        menu,axis:q('.nav-folder-title-content').getBoundingClientRect().left-box.left,
         left:box.left,right:box.right,mid:row.y+row.height/2,
         wash:getComputedStyle(document.body).getPropertyValue('--sk-tree-current').trim(),
         insets:Array.from(document.querySelectorAll('.workspace-drawer-inner'),n=>parseFloat(getComputedStyle(n).paddingTop))
       };
     },{rail,classes,pinned});
     const label=width+' '+rail;
+    assert.deepEqual(result.menu.map(r=>r[0]),['0px','0px','2px','0px'],label+' menu target only');
+    assert.equal(new Set(result.menu.map(r=>r[1])).size,1,label+' stable file title');
     near(result.axis,axis,label+' folder axis');
     assert.deepEqual(result.insets,insets,label+' drawer clearance');
     if(!pixels)continue;

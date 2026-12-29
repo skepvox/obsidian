@@ -219,6 +219,10 @@ body .suggestion-item.is-selected:not(.is-disabled) {
 /* The host applies its hover fill even when the keyboard moves the row. */
 body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
   background-color: var(--sk-tree-selected);
+
+  &.is-warning {
+    color: var(--sk-menu-warning, var(--text-error));
+  }
 }
 
 /* Notices keep a dark background in both schemes. */

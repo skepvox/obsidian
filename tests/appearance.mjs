@@ -114,7 +114,7 @@ export async function appearance(page,css) {
           if(range.getClientRects().length!==1)fail.push('split action');
           if(style(q('#other')).getPropertyValue('--sk-appearance-primary'))fail.push('other pane');
           for(const e of document.querySelectorAll('.setting-items :is(button:not(.stepper-button),select:not(.is-measuring))')){
-            if(parseFloat(style(e).borderRadius)<box(e).height/2||box(e).height<min-0.5)fail.push('pill '+e.closest('.setting-item').id);
+            if(parseFloat(style(e).borderRadius)!==(phone?12:8)||box(e).height<min-0.5)fail.push('command '+e.closest('.setting-item').id);
           }
           const step=q('.stepper'),[minus,plus]=step.children;
           const number=box(q('.stepper-value')),reset=box(q('#size svg'));
@@ -146,8 +146,10 @@ export async function appearance(page,css) {
           minus.removeAttribute('aria-disabled');
           const update=q('#updates button'),idle=style(update).boxShadow;
           update.setAttribute('aria-disabled','true');
+          const disabled=style(update).boxShadow;
+          if(disabled===idle)fail.push('disabled edge');
           update.classList.add('mobile-tap');
-          if(style(update).boxShadow!==idle)fail.push('disabled press');
+          if(style(update).boxShadow!==disabled)fail.push('disabled press');
           update.removeAttribute('aria-disabled');
           update.classList.remove('mobile-tap');
           for(const group of document.querySelectorAll('.setting-items .setting-item-control')){
@@ -216,7 +218,7 @@ async function themeActions(page) {
           b.classList.add('mobile-tap');
           const pressed=s.boxShadow;
           b.classList.remove('mobile-tap');
-          return {paint,pressed,round:parseFloat(s.borderRadius)>=box.height/2,
+          return {paint,pressed,corners:parseFloat(s.borderRadius)===(phone?12:8),
             width:box.width,height:box.height,top:box.top,bottom:box.bottom,
             fits:b.scrollWidth<=b.clientWidth+1&&box.left>=parent.left-1&&box.right<=parent.right+1};
         });
@@ -231,7 +233,7 @@ async function themeActions(page) {
       const [stop,remove,install]=result.rows;
       assert.deepEqual(result.rows.map(r=>r.width),phone?[321,321,321]:[216,104,216],label);
       for(const row of result.rows){
-        assert.ok(row.fits&&row.round,label);
+        assert.ok(row.fits&&row.corners,label);
         assert.equal(row.height,phone?44:32,label);
         assert.notEqual(row.pressed,row.paint[2],'press '+label);
       }

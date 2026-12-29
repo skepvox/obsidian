@@ -151,7 +151,7 @@ async function panes(page){
         assert.equal(data.buttons.length,4);
         for(const [x,h,face] of data.buttons){
           near(x,center,id+' button');
-          assert.ok(h>=44&&face>=34,id+' action size');
+          assert.ok(h>=44&&face===h-6,id+' action size');
         }
       }
       count++;

@@ -1,4 +1,4 @@
-/* skepvox 1.0.9 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.10 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1790,6 +1790,10 @@ body .suggestion-item.is-selected:not(.is-disabled) {
 /* The host applies its hover fill even when the keyboard moves the row. */
 body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
   background-color: var(--sk-tree-selected);
+
+  &.is-warning {
+    color: var(--sk-menu-warning, var(--text-error));
+  }
 }
 
 /* Notices keep a dark background in both schemes. */
@@ -2035,10 +2039,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   .empty-state-action-list > .empty-state-action:not(.mod-warning, .mod-destructive, .is-disabled, [aria-disabled="true"]) {
   background-color: var(--sk-selected);
   border-color: transparent;
+  border-radius: var(--sk-command-radius);
   color: var(--text-normal);
 
   &:hover {
     background-color: var(--sk-match);
+    color: var(--sk-match-ink, var(--text-normal));
   }
 
   &:active {
@@ -2196,7 +2202,7 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   margin-inline: calc(-1 * var(--sk-wash-start)) calc(-100% - 7px);
   margin-block: calc(-1px - var(--sk-row-pad));
   border-radius: var(--nav-item-radius);
-  background-color: var(--sk-row-fill, transparent);
+  background-color: var(--sk-row-focus, var(--sk-row-fill, transparent));
   z-index: -1;
   pointer-events: none;
 }
@@ -2221,7 +2227,18 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
 .nav-files-container .nav-file-title.is-active {
   --sk-row-fill: var(--sk-tree-current);
 
+  &:is(.is-selected, .nav-file.is-selected > *) {
+    --sk-row-fill: var(--sk-tree-selected);
+  }
+
   font-weight: 600;
+}
+
+/* Obsidian owns this class for the lifetime of the file's context menu.
+   Draw inside the existing wash, independent of the active note and focus. */
+.nav-files-container .nav-file-title.has-active-menu::after {
+  box-sizing: border-box;
+  border-inline-start: 2px solid var(--sk-signal);
 }
 
 /* Keep the dragged title on the same inset layer as the other washes.
@@ -2396,7 +2413,7 @@ body:is(.theme-dark, .theme-light) {
   --tag-background: var(--sk-wash);
   --tag-background-hover: var(--sk-wash-hover);
   --tag-color: var(--sk-signal);
-  --tag-color-hover: var(--sk-signal);
+  --tag-color-hover: var(--sk-tag-hover, var(--sk-signal));
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -2578,9 +2595,13 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view.mod-cm6 .cm-highlight:is(.cm-highlight-red, .cm-highlight-orange, .cm-highlight-yellow, .cm-highlight-green, .cm-highlight-blue, .cm-highlight-purple):not(.cm-formatting) {
   --bold-color: var(--sk-mark-bold);
   --italic-color: var(--sk-mark-muted);
-  --link-color: var(--sk-link-on-tint);
-  --link-external-color: var(--sk-link-on-tint);
+  --link-color: var(--sk-mark-link, var(--sk-link-on-tint));
+  --link-external-color: var(--link-color);
   --link-unresolved-color: var(--sk-mark-muted);
+
+  &:where(mark, .cm-highlight:not(.cm-em, .cm-strong, .cm-hmd-internal-link, .cm-link, .cm-url)) {
+    color: var(--sk-mark-ink, var(--text-normal));
+  }
 
   &.cm-strong,
   & :is(strong, b) {
@@ -3810,9 +3831,10 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
     & .empty-state-action {
       box-sizing: border-box;
       min-height: max(44px, var(--touch-size-m, 44px));
-      padding: 5px 16px;
-      border: 5px solid transparent;
-      border-radius: 999px;
+      padding: 7px 16px;
+      border: solid transparent;
+      border-width: 3px 5px;
+      border-radius: calc(var(--sk-command-radius) + 5px) / calc(var(--sk-command-radius) + 3px);
       background: var(--sk-selected) padding-box;
       color: var(--text-normal);
       box-shadow: none;
@@ -4011,6 +4033,18 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-
   }
 }
 
+/* Commands share the field corners. Keep the transparent top and bottom
+   inside a touch target so neither the label nor the row moves. */
+body:is(.theme-dark, .theme-light) {
+  --sk-command-radius: 8px;
+  --sk-face-inset: 0px;
+}
+
+body.is-mobile {
+  --sk-command-radius: 12px;
+  --sk-face-inset: 3px;
+}
+
 /* One page behind the native groups, in a window or a phone sheet.
    Bind type at the controls, where Obsidian has already resolved its aliases. */
 body .modal:is(.mod-settings, .mod-community-modal) {
@@ -4021,7 +4055,7 @@ body .modal:is(.mod-settings, .mod-community-modal) {
   --sk-control-edge: inset 0 0 0 1px var(--sk-control-border);
   --settings-background: var(--sk-settings-page);
   --setting-items-background: var(--sk-settings-group);
-  --setting-items-divider-color: var(--color-base-30);
+  --setting-items-divider-color: var(--sk-rule);
   --setting-items-radius: 16px;
   --setting-group-heading-color: var(--sk-title);
   --setting-group-heading-size: var(--font-ui-medium);
@@ -4029,8 +4063,8 @@ body .modal:is(.mod-settings, .mod-community-modal) {
   --setting-item-name-size: var(--sk-label);
   --setting-item-name-weight: 500;
   --input-height: var(--sk-control-height);
-  --input-radius: 5px;
-  --button-radius: 999px;
+  --input-radius: var(--sk-command-radius);
+  --button-radius: var(--sk-command-radius);
   --button-corner-shape: round;
   --modal-sidebar-background: var(--background-secondary);
 
@@ -4204,6 +4238,12 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     color: var(--text-normal);
   }
 
+  @media (hover: hover) {
+    & :is(.setting-item-control > :is(input[type="text"], input[type="number"], input[type="password"], textarea, .combobox-button), .search-input-container input[type="search"]):hover:not(:disabled, [readonly], [aria-disabled="true"], .is-disabled, .mod-disabled, .mod-error, .is-invalid, [aria-invalid="true"]) {
+      box-shadow: inset 0 0 0 1px var(--text-muted);
+    }
+  }
+
   & .setting-item-control > :is(.clickable-icon, .extra-setting-button, .setting-add-hotkey-button, .setting-restore-hotkey-button) {
     align-items: center;
     justify-content: center;
@@ -4236,18 +4276,20 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     min-block-size: var(--sk-control-height);
     block-size: auto;
     max-inline-size: 100%;
-    padding: 0.45em 14px;
+    border-block: var(--sk-face-inset) solid transparent;
+    padding: calc(0.45em - var(--sk-face-inset)) 14px;
     font-size: var(--sk-label);
     font-weight: 500;
     line-height: 1.35;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
-    border-radius: 999px;
+    border-radius: var(--sk-command-radius) / calc(var(--sk-command-radius) + var(--sk-face-inset));
     corner-shape: round;
-    background-color: var(--sk-wash-hover);
+    background-clip: padding-box;
+    background-color: color-mix(in srgb, var(--text-normal) 6%, var(--sk-settings-group));
     color: var(--sk-title);
-    box-shadow: var(--sk-control-edge);
+    box-shadow: inset 0 0 0 1px var(--sk-command-border, var(--sk-control-border));
 
     &:is(.is-active, .mod-cta) {
       background-color: var(--sk-action);
@@ -4255,8 +4297,10 @@ body .modal:is(.mod-settings, .mod-community-modal) {
       font-weight: 600;
       box-shadow: none;
 
-      &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading, .mod-warning, .mod-destructive) {
-        background-color: var(--sk-action-hover);
+      @media (hover: hover) {
+        &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading, .mod-warning, .mod-destructive) {
+          background-color: color-mix(in srgb, var(--sk-title) 20%, var(--sk-action));
+        }
       }
     }
 
@@ -4272,7 +4316,7 @@ body .modal:is(.mod-settings, .mod-community-modal) {
 
     &:focus-visible {
       outline: 2px solid var(--sk-signal);
-      outline-offset: -4px;
+      outline-offset: calc(-5px - var(--sk-face-inset));
 
       &:is(.mod-cta, .is-active, .mod-warning, .mod-destructive) {
         outline-color: currentcolor;
@@ -4283,13 +4327,31 @@ body .modal:is(.mod-settings, .mod-community-modal) {
   & :is(.community-modal-button-container, .setting-item-control, .feedback-banner-content, :where(.vertical-tab-content) > .modal-button-container)
     > :is(button, select.dropdown):not(.clickable-icon, .stepper-button, .mod-icon, .combobox-button, .is-measuring),
   & .community-modal-toolbar-button {
-    &:hover:enabled:not(.mod-cta, .mod-warning, .mod-destructive, .is-active, .mod-loading, [aria-disabled="true"], .is-disabled, .mod-disabled) {
-      box-shadow: inset 0 0 0 1px var(--text-muted);
+    @media (hover: hover) {
+      &:hover:enabled:not(.mod-cta, .mod-warning, .mod-destructive, .is-active, .mod-loading, [aria-disabled="true"], .is-disabled, .mod-disabled, .is-invalid, .mod-error, [aria-invalid="true"]) {
+        box-shadow: inset 0 0 0 1px var(--text-muted);
+
+        &:where(button) {
+          background-color: var(--sk-wash-hover);
+        }
+      }
     }
 
     &:is(:active, .mobile-tap):enabled:not(.mod-loading, [aria-disabled="true"], .is-disabled, .mod-disabled) {
       box-shadow: inset 0 0 0 2px currentcolor;
     }
+  }
+
+  /* Loading keeps the original button colors and its own spinner. */
+  & :is(
+    .setting-item-control, .community-modal-button-container, .feedback-banner-content,
+    :where(.vertical-tab-content) > .modal-button-container
+  ) > button:is(:disabled, [aria-disabled="true"], .is-disabled, .mod-disabled):not(.stepper-button, .clickable-icon, .mod-icon, .combobox-button, .mod-loading),
+  & .community-modal-toolbar-button:is(:disabled, [aria-disabled="true"], .is-disabled, .mod-disabled):where(:not(.mod-loading)) {
+    color: var(--text-muted);
+    background-color: var(--sk-settings-group);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-normal) 22%, var(--sk-settings-group));
+    opacity: 1;
   }
 
   & :is(.vertical-tab-nav-item, .community-item, .setting-item-control > :is(.clickable-icon, .setting-add-hotkey-button, .setting-restore-hotkey-button, input[type="color"])):focus-visible {
@@ -4308,7 +4370,7 @@ body .modal:is(.mod-settings, .mod-community-modal) {
     --stepper-radius: calc(var(--stepper-height) / 2);
     --stepper-background: var(--sk-wash-hover);
     --stepper-background-hover: var(--sk-selected);
-    --stepper-divider-color: var(--sk-control-border);
+    --stepper-divider-color: var(--text-muted);
     --input-shadow: var(--sk-control-edge);
   }
 
@@ -4352,7 +4414,6 @@ body .modal.mod-settings {
    text column, including in a sheet with a leading or trailing rail. */
 body.is-phone .modal:is(.mod-settings, .mod-community-modal) {
   --setting-items-radius: 20px;
-  --input-radius: 12px;
 
   & .vertical-tab-nav-item {
     block-size: auto;
@@ -4632,7 +4693,7 @@ body .modal.mod-settings .mod-community-theme {
   /* Keep the selected hue. Limit the tint before blending so even neon
      accents stay quiet. The actual color well and text keep their colors. */
   --sk-appearance-accent: hsl(var(--accent-h, 258) min(var(--accent-s, 88%), 38%) clamp(35%, var(--accent-l, 66%), 65%));
-  --sk-appearance-primary: color-mix(in srgb, var(--sk-appearance-accent) 32%, var(--text-normal));
+  --sk-appearance-primary: color-mix(in srgb, var(--sk-appearance-accent) var(--sk-appearance-share, 32%), var(--text-normal));
   --sk-appearance-secondary: color-mix(in srgb, var(--sk-appearance-accent) 8%, var(--sk-wash-hover));
 
   /* Read the listing on the same paper as a note. Only the metadata
@@ -4786,7 +4847,7 @@ body .modal.mod-settings .mod-community-theme {
     & .setting-item-control > button:not(.clickable-icon, .stepper-button, .mod-icon) {
       inline-size: max-content;
       min-inline-size: var(--sk-appearance-width);
-      padding: 5px 14px;
+      padding: calc(5px - var(--sk-face-inset)) 14px;
       overflow-wrap: break-word;
       text-wrap: balance;
     }
@@ -4850,10 +4911,9 @@ body .modal.mod-settings .mod-community-theme {
     .setting-item-control > button:not(.clickable-icon, .stepper-button, .mod-icon, .mod-warning, .mod-destructive),
     .community-modal-button-container > button:not(.mod-warning, .mod-destructive),
     .community-modal-toolbar-button
-  ) {
+  ):where(:not(:disabled, .is-disabled, .mod-disabled, [aria-disabled="true"]), .mod-loading) {
     --button-corner-shape: round;
 
-    border-radius: 999px;
     corner-shape: round;
     color: var(--text-normal);
     background-color: var(--sk-appearance-secondary);
@@ -4863,8 +4923,10 @@ body .modal.mod-settings .mod-community-theme {
       background-color: var(--sk-appearance-picker);
     }
 
-    &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
-      box-shadow: inset 0 0 0 1px var(--text-muted);
+    @media (hover: hover) {
+      &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading, .is-invalid, .mod-error, [aria-invalid="true"]) {
+        box-shadow: inset 0 0 0 1px var(--text-muted);
+      }
     }
 
     &:is(:active, .mobile-tap):enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
@@ -4877,21 +4939,27 @@ body .modal.mod-settings .mod-community-theme {
     .setting-item-control > select.dropdown ~ button:not(.mod-warning, .mod-destructive),
     .community-modal-button-container > button.mod-cta:not(.mod-warning, .mod-destructive),
     .community-modal-toolbar-button.is-active
-  ) {
+  ):where(:not(:disabled, .is-disabled, .mod-disabled, [aria-disabled="true"]), .mod-loading) {
     background-color: var(--sk-appearance-primary);
     color: var(--background-primary);
     font-weight: 600;
     box-shadow: none;
 
-    &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
-      background-color: color-mix(in srgb, var(--sk-appearance-primary) 80%, var(--sk-title));
+    @media (hover: hover) {
+      &:hover:enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
+        background-color: color-mix(in srgb, var(--sk-appearance-primary) 80%, var(--sk-title));
+      }
+    }
+
+    &:is(:active, .mobile-tap):enabled:not([aria-disabled="true"], .is-disabled, .mod-disabled, .mod-loading) {
+      box-shadow: inset 0 0 0 2px currentcolor;
     }
   }
 
   & :is(.setting-item-control, .community-modal-button-container) button:not(.stepper-button, .clickable-icon):focus-visible,
   & .community-modal-toolbar-button:focus-visible {
     outline: 2px solid currentcolor;
-    outline-offset: -4px;
+    outline-offset: calc(-5px - var(--sk-face-inset));
   }
 
   /* Obsidian 1.16 gives Stop using and Uninstall plain buttons. Keep
@@ -5081,7 +5149,12 @@ body .workspace .nav-files-container :is(
   .tree-item.is-focused > .tree-item-self
 ):not(.is-being-renamed, .is-being-dragged) {
   @media (prefers-contrast: no-preference) and (forced-colors: none) {
-    --sk-row-fill: var(--sk-tree-focus);
+    --sk-row-focus: var(--sk-tree-focus);
+
+    &:not(.has-active-menu)::after {
+      outline: var(--sk-tree-outline, none);
+      outline-offset: -2px;
+    }
 
     color: var(--text-normal);
     box-shadow: none;

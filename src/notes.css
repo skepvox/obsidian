@@ -81,7 +81,7 @@ body:is(.theme-dark, .theme-light) {
   --tag-background: var(--sk-wash);
   --tag-background-hover: var(--sk-wash-hover);
   --tag-color: var(--sk-signal);
-  --tag-color-hover: var(--sk-signal);
+  --tag-color-hover: var(--sk-tag-hover, var(--sk-signal));
   --tag-border-width: 0;
   --tag-radius: 4px;
   --tag-size: 0.9em;
@@ -263,9 +263,13 @@ body:is(.theme-dark, .theme-light) {
 .markdown-source-view.mod-cm6 .cm-highlight:is(.cm-highlight-red, .cm-highlight-orange, .cm-highlight-yellow, .cm-highlight-green, .cm-highlight-blue, .cm-highlight-purple):not(.cm-formatting) {
   --bold-color: var(--sk-mark-bold);
   --italic-color: var(--sk-mark-muted);
-  --link-color: var(--sk-link-on-tint);
-  --link-external-color: var(--sk-link-on-tint);
+  --link-color: var(--sk-mark-link, var(--sk-link-on-tint));
+  --link-external-color: var(--link-color);
   --link-unresolved-color: var(--sk-mark-muted);
+
+  &:where(mark, .cm-highlight:not(.cm-em, .cm-strong, .cm-hmd-internal-link, .cm-link, .cm-url)) {
+    color: var(--sk-mark-ink, var(--text-normal));
+  }
 
   &.cm-strong,
   & :is(strong, b) {

@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.10 · 29 December 2026
+
+- Buttons look slimmer and keep the same tap area. Fields and keyboard focus are easier to see. In Files, a short line marks the note whose menu is open.
+
 ## 1.0.9 · 28 December 2026
 
 - The Obsidian and Obsidian Mono choices in the skepvox plugin now use the app’s own fonts. The theme keeps skepvox Mono as its default.

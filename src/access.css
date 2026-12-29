@@ -11,7 +11,12 @@ body .workspace .nav-files-container :is(
   .tree-item.is-focused > .tree-item-self
 ):not(.is-being-renamed, .is-being-dragged) {
   @media (prefers-contrast: no-preference) and (forced-colors: none) {
-    --sk-row-fill: var(--sk-tree-focus);
+    --sk-row-focus: var(--sk-tree-focus);
+
+    &:not(.has-active-menu)::after {
+      outline: var(--sk-tree-outline, none);
+      outline-offset: -2px;
+    }
 
     color: var(--text-normal);
     box-shadow: none;

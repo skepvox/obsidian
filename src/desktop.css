@@ -188,10 +188,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   .empty-state-action-list > .empty-state-action:not(.mod-warning, .mod-destructive, .is-disabled, [aria-disabled="true"]) {
   background-color: var(--sk-selected);
   border-color: transparent;
+  border-radius: var(--sk-command-radius);
   color: var(--text-normal);
 
   &:hover {
     background-color: var(--sk-match);
+    color: var(--sk-match-ink, var(--text-normal));
   }
 
   &:active {
