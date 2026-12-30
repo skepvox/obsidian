@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.12 · 30 December 2026
+
+- Links now have a 0.5 px underline across all palettes in Reading view and Live Preview. A dotted line marks a missing note. External links keep their arrow.
+
 ## 1.0.11 · 29 December 2026
 
 - Kanban cards are easier to scan, and Bases controls have more room on phones. Embedded passages stand apart from quotes, and lists and quotes keep their place when you switch between reading and editing.

@@ -71,14 +71,13 @@ body:is(.theme-dark, .theme-light) {
   --text-muted: var(--text-normal);
   --sk-card-heading: var(--sk-selected);
   --link-color: var(--text-normal);
-  --link-decoration: underline;
 
   background-color: var(--sk-selected);
   box-shadow: 0 0 0 1px var(--sk-signal);
 
   & a {
     color: var(--text-normal);
-    text-decoration: underline;
+    text-decoration-line: underline;
   }
 }
 

@@ -230,7 +230,7 @@ async function files(page){
         const [ink,fill,hover]=['color','background','background-hover'].map(paint);
         tag.style.color='';
         tag.innerHTML='<a class="tag" style="background:var(--tag-background)"></a>'+
-          '<a class="internal-link" style="color:var(--link-color);text-decoration:var(--link-decoration)"></a>'+
+          '<a class="internal-link" style="color:var(--link-color);text-decoration-line:var(--link-decoration)"></a>'+
           '<a class="internal-link is-unresolved" style="color:var(--link-unresolved-color)"></a>'+
           '<div class="workspace-leaf-content" data-type="backlink"><span class="search-result-file-matched-text"></span></div>'+
           '<div class="workspace-leaf-content" data-type="outline"><div class="tree-item-self is-active"></div></div>';
@@ -279,7 +279,7 @@ async function files(page){
       assert.ok(Math.abs(mark-b)>Math.abs(luminance(tree.fill)-b),'backlink stronger than tag');
       assert.deepEqual(tree.links.slice(0,2),tree.expected,'resolved and missing note colors');
       assert.notEqual(tree.links[0],tree.links[1]);
-      assert.deepEqual(tree.links.slice(2),['none','underline','dotted']);
+      assert.deepEqual(tree.links.slice(2),['underline','underline','dotted']);
       for(const fill of [tree.fill,tree.hover]){
         const x=luminance(tree.ink),y=luminance(fill);
         assert.ok((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'tag contrast '+mode+' '+accent);

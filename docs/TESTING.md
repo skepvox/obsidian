@@ -2,6 +2,12 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.12
+
+Chromium and WebKit checked resolved, missing and external links in Reading view and Live Preview in Light and Dark. The tests include hover and links inside highlights. The theme sets a 0.5 CSS px underline on the anchor or editor label. Missing notes keep a dotted underline, including on hover.
+
+This release used browser fixtures for mobile layouts. No physical phone was attached for a fresh Tide Atlas comparison. The earlier phone captures predate the change. Check the painted line as well as the computed style on each device. Browser rounding can make 0.5 px and 1 px look identical. Verify the dotted pattern and trailing external icon.
+
 ## 1.0.11
 
 ### Bases and embedded passages

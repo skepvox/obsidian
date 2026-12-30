@@ -1,4 +1,4 @@
-/* skepvox 1.0.11 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.12 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -2297,9 +2297,10 @@ body:is(.theme-dark, .theme-light) {
   --code-size: 0.91em;
   --code-radius: 4px;
   --link-weight: 600;
-  --link-decoration: none;
-  --link-decoration-hover: none;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
   --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
   --link-unresolved-decoration: underline;
   --link-unresolved-decoration-style: dotted;
   --tag-background: var(--sk-wash);
@@ -2369,16 +2370,22 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-/* The editor nests the label inside a resolution marker. */
-.markdown-rendered a.internal-link.is-unresolved,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link .is-unresolved .cm-underline {
-  text-decoration: underline dotted;
+body :is(a, .external-link),
+.markdown-source-view.mod-cm6 .cm-underline {
+  text-decoration-thickness: 0.5px;
 }
 
-/* Reading uses the resolved link's hover settings even for missing notes. */
-.markdown-rendered a.internal-link.is-unresolved {
-  --link-decoration-hover: var(--link-unresolved-decoration);
+body a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 .cm-underline {
+  text-decoration-line: underline;
+}
+
+/* Live Preview nests the label inside the resolution marker. */
+body a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --link-color-hover: var(--link-unresolved-color);
+
+  text-decoration-style: dotted;
 }
 
 /* Keep short names together but allow a long tag to wrap inside a pane. */
@@ -3500,14 +3507,13 @@ body:is(.theme-dark, .theme-light) {
   --text-muted: var(--text-normal);
   --sk-card-heading: var(--sk-selected);
   --link-color: var(--text-normal);
-  --link-decoration: underline;
 
   background-color: var(--sk-selected);
   box-shadow: 0 0 0 1px var(--sk-signal);
 
   & a {
     color: var(--text-normal);
-    text-decoration: underline;
+    text-decoration-line: underline;
   }
 }
 

@@ -6,6 +6,8 @@ Warm cream paper in Light. Deep, quiet shades in Dark. Carefully chosen typograp
 
 Move between reading and writing while keeping your place on the page.
 
+A fine solid line marks a link. Dots mean the note does not exist yet. An arrow marks an external destination. These cues stay the same in every palette.
+
 Designed around iPhone Duo, with the same care brought to mobile and desktop.
 
 The optional [skepvox plugin](https://github.com/skepvox/obsidian-plugin-releases) lets you choose a font family for your vault and set separate color palettes for light and dark modes.

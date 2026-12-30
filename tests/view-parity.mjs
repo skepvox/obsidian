@@ -101,18 +101,33 @@ export async function linkStates(page) {
         <div class="markdown-reading-view"><div class="markdown-rendered">
           <a href="#" class="internal-link is-unresolved" id="missing">West Reef</a>
           <a href="#" class="internal-link" id="plain">Study</a>
+          <a href="#" class="external-link" id="external">Web</a>
           <mark data-highlight=""><a href="#" class="internal-link" id="marked">Study</a></mark>
           <mark data-highlight=""><a href="#" class="internal-link is-unresolved" id="marked-missing">West Reef</a></mark>
           ${named.map(color => '<mark data-highlight="' + color + '"><a href="#" class="internal-link named">Study</a></mark>').join(' ')}
-        </div></div>`;
+        </div></div>
+        <div class="markdown-source-view mod-cm6 is-live-preview">
+          <span class="cm-hmd-internal-link"><span class="cm-underline" id="live">Study</span></span>
+          <span class="cm-hmd-internal-link"><span class="is-unresolved"><span class="cm-underline" id="live-missing">West Reef</span></span></span>
+          <span class="cm-link"><span class="cm-underline" id="live-external">Web</span></span>
+        </div>`;
     }, scheme);
     const state = id => page.locator(id).evaluate(el => {
       const s = getComputedStyle(el);
-      return [s.color, s.textDecorationLine, s.textDecorationStyle, s.textDecorationColor];
+      return [s.color, s.textDecorationLine, s.textDecorationStyle, s.textDecorationColor, s.textDecorationThickness];
     });
     await page.mouse.move(10, 200);
     const plain = await state('#plain'), missing = await state('#missing');
-    assert.deepEqual(missing.slice(1, 3), ['underline', 'dotted']);
+    for (const id of ['#plain', '#missing', '#external', '#live', '#live-external', '#live-missing']) {
+      const check = async () => {
+        const [, line, style, , thickness] = await state(id);
+        assert.deepEqual([line, style, thickness], ['underline', id.endsWith('missing') ? 'dotted' : 'solid', '0.5px'], id);
+      };
+      await check();
+      await page.locator(id).hover();
+      await check();
+      await page.mouse.move(10, 200);
+    }
     assert.notEqual(missing[0], plain[0]);
     assert.deepEqual(await state('#marked'), plain);
     const named = await page.locator('.named').evaluateAll(links => links.map(el => getComputedStyle(el).color));
