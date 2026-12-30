@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.13 · 30 December 2026
+
+- Reading view now keeps the usual paragraph gap after a heading, so switching from Live Preview preserves your place when the paragraph follows one blank line.
+
 ## 1.0.12 · 30 December 2026
 
 - Links now have a 0.5 px underline across all palettes in Reading view and Live Preview. A dotted line marks a missing note. External links keep their arrow.

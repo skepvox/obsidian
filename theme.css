@@ -1,4 +1,4 @@
-/* skepvox 1.0.12 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.13 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -3377,15 +3377,15 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 }
 
 @media screen {
-  /* Reading collapses source blanks. Keep section labels close to the
-     text they introduce and let ordinary paragraphs keep their margins. */
+  /* Reading drops source blanks. Let a paragraph keep its normal gap
+     after a heading, matching one editable blank in Live Preview. */
   :is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-preview-sizer {
     & > :is(.el-h2, .el-h3, .el-h4, .el-h5, .el-h6) {
       & > :is(h2, h3, h4, h5, h6) {
         margin-block: 0;
       }
 
-      & + :is(.el-blockquote, .el-div, .el-p) > :is(blockquote, .callout, p),
+      & + :is(.el-blockquote, .el-div) > :is(blockquote, .callout),
       & + :is(.el-ul, .el-ol) > :is(ul, ol):not(.contains-task-list, :has(> li > :is(ul, ol))) {
         margin-block-start: 0;
       }

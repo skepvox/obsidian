@@ -50,15 +50,22 @@ export async function viewParity(page, phoneClasses) {
       for (let level = 1; level <= 6; level++) {
         const h = 'h' + level;
         const style = 'margin:0;font-size:var(--' + h + '-size);font-weight:var(--' + h + '-weight);line-height:var(--' + h + '-line-height)';
-        read.innerHTML = '<' + h + ' style="' + style + '">' + title + '</' + h + '>';
-        edit.innerHTML = '<div class="cm-line HyperMD-header" style="' + style + '"><span class="cm-header">' + title + '</span></div>';
+        read.innerHTML = '<div class="el-' + h + '"><' + h + ' style="' + style + '">' + title + '</' + h + '></div>' +
+          '<div class="el-p"><p>First paragraph</p></div>';
+        edit.innerHTML = '<div class="cm-line HyperMD-header" style="' + style + '"><span class="cm-header">' + title + '</span></div>' +
+          '<div class="cm-line HyperMD-empty-line"><br></div><div class="cm-line">First paragraph</div>';
+        const rendered = read.firstChild.firstChild;
         const heading = edit.firstChild;
         const widths = classes ? [313, 324] : [349, 351, 355.39, 360, 362, 640];
         await document.fonts.load(getComputedStyle(heading).fontWeight + ' 16px "skepvox Mono"');
         for (const width of widths) {
           read.style.width = edit.style.width = width + 'px';
-          const a = words(read.firstChild), b = words(heading.firstChild);
+          const a = words(rendered), b = words(heading.firstChild);
           if (a.some((y, i) => Math.abs(y - b[i]) > 1)) mismatches.push({level, width, a, b});
+          // A paragraph follows one editable blank, even when the heading wraps.
+          const readingGap = rect(read.lastChild.firstChild).top - rect(rendered).bottom;
+          const liveGap = rect(edit.lastChild).top - rect(heading).bottom;
+          if (liveGap <= 0 || Math.abs(readingGap - liveGap) > 1) mismatches.push({level, width, readingGap, liveGap});
         }
       }
       const whiteSpace = () => getComputedStyle(edit.firstChild).whiteSpace;

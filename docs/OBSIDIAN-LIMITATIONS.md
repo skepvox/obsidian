@@ -45,6 +45,8 @@ With both Default and skepvox, the rendered heading and paragraph had identical 
 
 The same loss of information occurred before a checklist and a nested list. Inside a quote, compare `> ## Alpha` immediately followed by `> Bravo` with the same pair separated by a line containing only `>`. A theme can choose spacing for each structure. It cannot reconstruct different numbers of blanks from identical rendered markup. Preserve the author's editable lines.
 
+**Still limited on 30 December 2026.** Obsidian and installer 1.16.2 on macOS rendered the same heading and paragraph HTML for all three inputs with skepvox 1.0.12. The [spacing change in 1.0.13](./TESTING.md#paragraphs-after-headings) keeps the ordinary paragraph gap in Reading. It matches one blank line after a heading. Live Preview and Source preserve the exact number of typed blanks.
+
 **Retest** by looking for a distinct spacer, class or source position attribute that CSS can use on the rendered blocks. Compare the actual words again. If only one version wraps, check the available width and whitespace rules separately.
 
 ## The active line exposes Markdown

@@ -2,6 +2,16 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.13
+
+### Paragraphs after headings
+
+On 30 December 2026, we compared 1.0.12 with the spacing change in 1.0.13 in disposable Obsidian 1.16.2 vaults on macOS. Put one blank between each heading and its first paragraph. Check all six heading levels at 16 px in Light and Dark, then switch views partway through a note with three sections. Use a wide pane and a narrow one that wraps the first heading. Keep the caret away from the headings.
+
+In 1.0.12 each paragraph after H2 through H6 lost about 25.9 CSS px in Reading. By the third section, the text moved up 77.6 px. With the regular paragraph margin restored, all three paragraph starts stayed within 0.1 CSS px of their Live Preview positions. We repeated the check with Midnight Reading. Live Preview and Source also preserved zero, one and two blanks. [Reading cannot distinguish those inputs](./OBSIDIAN-LIMITATIONS.md#reading-loses-the-number-of-blank-lines).
+
+The [browser checks](../tests/view-parity.mjs) compare the paragraph gap with a real blank line at multiple font sizes, including both phone rail positions. The [compact block checks](../tests/frontmatter.mjs) cover adjacent headings, quotes, callouts and simple lists. Mobile coverage for this change used Chromium and WebKit fixtures. A physical phone was unavailable.
+
 ## 1.0.12
 
 Chromium and WebKit checked resolved, missing and external links in Reading view and Live Preview in Light and Dark. The tests include hover and links inside highlights. The theme sets a 0.5 CSS px underline on the anchor or editor label. Missing notes keep a dotted underline, including on hover.
