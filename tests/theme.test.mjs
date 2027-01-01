@@ -43,6 +43,8 @@ test('Build is current and portable',()=>{
     ':has(> .view-content > .markdown-source-view.is-readable-line-width)',
     ':has(+ blockquote)',
     ':has(> .markdown-embed-link)',
+    ':has(.search-result-file-match.mobile-tap)',
+    ':has(.search-result-file-match:is(.has-focus, .mobile-tap))',
     ':has(~ .bases-view[data-view-type="kanban"])',
     ':has(~ .bases-view:is([data-view-type="cards"], [data-view-type="kanban"]))',
     ':has(~ .bases-view:is([data-view-type="table"], [data-view-type="list"]))',

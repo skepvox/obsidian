@@ -2,6 +2,22 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.14
+
+### Search, PDF thumbnails and reading cues
+
+On 1 January 2027, a disposable Obsidian 1.16.2 vault on macOS loaded the packaged theme and skepvox plugin 0.2.16. With a pointer over the second Search result, the first result kept its active highlight and inset focus ring until the next arrow key. Selecting the second PDF page transferred the reversed number from page 1 to page 2. Check that the thumbnail corners, frame, shadow and focus cues stay unchanged, including during loading.
+
+In a date and time property, focus the minutes and open the calendar. The underline follows the field segment. Move keyboard focus from 1 January to 8 January. Today's mark stays on 1 January. The Footnotes pane uses a short mark for an uncited entry. The open-link button keeps its original position and click area.
+
+Across eight palettes, five font choices and two modes, 23 text starts in a paragraph with two references and the measured controls kept their positions in all 80 comparisons with 1.0.13. The [existing Literata line break](./OBSIDIAN-LIMITATIONS.md#footnote-at-the-end-of-a-line) depends on pane width. Disabling the companion restored the standalone colors in both the main window and a second window.
+
+The [browser checks](../tests/reading-cues.mjs) exercise active Search matches, page labels, citation links, Backlinks beside and below a note, dates and focused field segments in Chromium and WebKit. They include both schemes, enlarged text, right-to-left layout, print and contrast settings. The companion checks the four selected text and background pairs and footnote link contrast in all 40 font and palette combinations per engine.
+
+On an iPhone 15 Pro in Dark, we loaded the packaged CSS in memory in Tide Atlas. Its digest matched the release file. All 110 sampled word positions stayed fixed in each view. In Backlinks below the note, 11 elements changed color and all 53 measured boxes kept their positions and sizes. The read-only USB comparison matched 477 files and 68 folders on desktop. The test restored the original view and Backlinks setting. System pickers and native touch gestures were outside this comparison.
+
+Folded, unfolded and split layouts used 466, 951 and 469 CSS px browser fixtures. We did not repeat the physical Duo comparison or refresh the device gallery for this patch.
+
 ## 1.0.13
 
 ### Paragraphs after headings

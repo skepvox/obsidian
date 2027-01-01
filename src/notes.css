@@ -647,6 +647,40 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   padding-block-start: var(--p-spacing);
 }
 
+@media screen and (forced-colors: none) {
+  @media (prefers-contrast: no-preference) {
+    .markdown-reading-view .footnote-ref,
+    .markdown-source-view.is-live-preview .cm-footref {
+      --footnote-ref-color: var(--sk-link);
+      --footnote-ref-color-hover: var(--sk-link-hover);
+    }
+
+    .markdown-reading-view .footnote-backref:not(:hover) {
+      color: var(--sk-link);
+    }
+
+    .footnotes-view {
+      --footnote-id-color: var(--sk-link);
+    }
+  }
+
+  /* Some palettes share a color for muted and faint text. The unused
+     entry gets a mark in its existing inset, clear of the number. */
+  .footnotes-view .footnote-id.mod-no-occurrences {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -4px;
+      inset-block-start: 0.36em;
+      block-size: 0.9em;
+      border-inline-start: 2px solid currentcolor;
+      pointer-events: none;
+    }
+  }
+}
+
 /* A populated form uses the same lines as the opening and closing YAML
    fences and one line per short property. Keep the native controls alive.
    Leave errors, embedded notes, collapsed panels and sidebars to Obsidian. */
@@ -836,6 +870,14 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 
   & .metadata-property-value > .date-input {
     padding-inline-end: 16px;
+
+    @media screen and (forced-colors: none) {
+      &:not(.mod-native, .is-all-selected, .is-empty, [aria-invalid="true"]) .date-input-segment:focus:not(.is-placeholder, .date-input-placeholder, [aria-invalid="true"]) {
+        color: var(--sk-title);
+        text-decoration: underline 1.5px;
+        text-underline-offset: 0.1em;
+      }
+    }
   }
 
   & :is(.date-input-display, .date-input-segments, .date-input-segment, .date-input-literal, .metadata-link-inner) {

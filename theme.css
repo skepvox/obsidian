@@ -1,4 +1,4 @@
-/* skepvox 1.0.13 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.14 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1163,8 +1163,6 @@ body {
   --sk-bookmark-ink: currentcolor;
 }
 
-/* Dark and cream paper. Titles and folder silhouettes use the
-   opposite page color. Keep the reading surfaces opaque in both modes. */
 body.theme-dark {
   color-scheme: dark;
 
@@ -1450,7 +1448,6 @@ body:is(.theme-dark, .theme-light) {
   --sk-tick-cap: radial-gradient(circle closest-side, currentcolor 80%, transparent);
 }
 
-/* The dark thumb needs a fine rim where it crosses unfilled track. */
 @media (prefers-contrast: no-preference) and (forced-colors: none) {
   body.theme-dark .modal.mod-settings input[type="range"] {
     --slider-thumb-background: var(--background-primary);
@@ -1459,7 +1456,6 @@ body:is(.theme-dark, .theme-light) {
   }
 }
 
-/* Leave the app's native font stacks intact when a reader opts in. */
 body:is(.theme-dark, .theme-light):where(:not(.skepvox-font-obsidian, .skepvox-font-obsidian-mono)) {
   --font-interface-theme: "skepvox Mono", ui-monospace, monospace;
   --font-text-theme: "skepvox Mono", ui-monospace, monospace;
@@ -1568,13 +1564,10 @@ body:not(.is-mobile) .view-header {
   border-block-end: 0;
 }
 
-/* Use the note's measure only when readable line length is enabled. */
 .mod-root .workspace-leaf-content[data-type="markdown"]:has(> .view-content > .markdown-source-view.is-readable-line-width) {
   --sk-readable-width: var(--file-line-width);
 }
 
-/* The navigation buttons stay at the edge. Size their column from the
-   note margins, readable width and the sizer's inner 4% inset. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
   /* Use the same native scrollbar reservation as the scroller below. */
   overflow: hidden;
@@ -1661,6 +1654,53 @@ body:not(.is-mobile) .workspace-ribbon::before {
   }
 }
 
+@media screen and (forced-colors: none) {
+  .workspace-leaf-content .backlink-pane > .tree-item-self:not(.is-collapsed) {
+    --nav-heading-color: var(--sk-title);
+    --nav-heading-color-hover: var(--sk-signal);
+  }
+
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .backlink-pane .search-result-file-matched-text {
+    color: var(--sk-title);
+    background-color: var(--sk-match);
+  }
+
+  /* In a single Search pane, a press wins over keyboard focus and
+     keyboard focus wins over a stationary pointer. Keep the host ring. */
+  .workspace-leaf-content[data-type="search"] {
+    & .search-result-file-match.mobile-tap .search-result-file-matched-text,
+    .workspace-leaf.mod-active &:not(:has(.search-result-file-match.mobile-tap)) .search-result-file-match.has-focus .search-result-file-matched-text {
+      color: var(--background-primary);
+      background-color: var(--sk-signal);
+    }
+
+    @media (hover: hover) {
+      &:not(:has(.search-result-file-match:is(.has-focus, .mobile-tap))) .search-result-file-match:hover .search-result-file-matched-text {
+        color: var(--background-primary);
+        background-color: var(--sk-signal);
+      }
+    }
+  }
+
+  /* Only the number changes. Leave the thumbnail frame and page alone. */
+  .workspace-leaf-content[data-type="pdf"] .pdf-sidebar-container .thumbnail.selected[data-loaded][data-page-label]:not([data-page-label=""])::after {
+    color: var(--background-primary);
+    background-color: var(--sk-signal);
+  }
+
+  .date-picker-popup .date-picker-title {
+    color: var(--sk-title);
+  }
+
+  /* Today can also be selected. Keep the selection fill and focus ring. */
+  .date-picker-popup .date-picker-day.date-picker-day-today {
+    background-image: linear-gradient(currentcolor, currentcolor);
+    background-repeat: no-repeat;
+    background-size: 35% 1.5px;
+    background-position: center bottom 3px;
+  }
+}
+
 .workspace .search-result-file-title {
   color: var(--text-normal);
   font-weight: 500;
@@ -1679,7 +1719,6 @@ body .suggestion-item.is-selected:not(.is-disabled) {
   }
 }
 
-/* The host applies its hover fill even when the keyboard moves the row. */
 body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
   background-color: var(--sk-tree-selected);
 
@@ -1688,7 +1727,6 @@ body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
   }
 }
 
-/* Notices keep a dark background in both schemes. */
 .notice progress[value] {
   --interactive-accent: var(--sk-notice-progress);
 }
@@ -1702,8 +1740,6 @@ body .menu .menu-item:not(.is-label, .is-disabled):is(.selected, .mobile-tap) {
   }
 }
 
-/* The two host foreground classes can choose the wrong ink on custom
-   colors. Older engines get a neutral label with the group color intact. */
 .canvas-node-group.is-themed.mod-canvas-color-custom .canvas-group-label:not([contenteditable="true"]) {
   color: contrast-color(var(--canvas-color));
 
@@ -1741,8 +1777,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="graph"] > .vie
   }
 }
 
-/* Two 40px rows. The outer controls stay next to their respective
-   edges when the app moves them between sidebars and document tabs. */
 body:not(.is-mobile) {
   & .workspace-tab-header-container {
     min-height: 40px;
@@ -1918,7 +1952,6 @@ body.mod-macos.is-hidden-frameless:not(.is-mobile, .is-popout-window)
   padding-inline-start: calc(var(--frame-left-space, 0px) + 4px);
 }
 
-/* Let the two history controls share the note margin in a narrow pane. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header
   > .view-header-left > .view-header-nav-buttons > .clickable-icon {
   flex: 1 1 28px;
@@ -1926,7 +1959,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   padding-inline: 0;
 }
 
-/* Keep the Duo action fill on desktop. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   .empty-state-action-list > .empty-state-action:not(.mod-warning, .mod-destructive, .is-disabled, [aria-disabled="true"]) {
   background-color: var(--sk-selected);
@@ -1963,7 +1995,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   --sk-file: var(--sk-icon-book);
 }
 
-/* The title's outer hit area can grow independently of the icon axis. */
 .nav-files-container {
   --sk-tree-font: 13px;
   --nav-item-size: var(--sk-tree-font);
@@ -1993,8 +2024,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   min-inline-size: 0;
 }
 
-/* Pass one more indentation step to each child list. The vault root
-   has no visible guide and contributes no step. */
 .nav-files-container .nav-folder:not(.mod-root) {
   --sk-child-width: calc(var(--sk-path-width) + var(--sk-tree-step));
 }
@@ -2023,8 +2052,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"]
   pointer-events: none;
 }
 
-/* Repeat one tick per ancestor in the selected title's grid row.
-   The last tile is centered on the nearest guide. */
 :where(.nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children)
   > :is(.nav-file, .nav-folder):where(.is-active, .is-selected, :has(> .tree-item-self.is-active, > .tree-item-self.is-selected))::before {
   content: "";
@@ -2081,10 +2108,6 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   font-weight: 600;
 }
 
-/* In the iOS drawer, container units can resolve against the entire
-   screen when Files reopens. Size the wash from the title's content
-   box instead. The negative margins cancel its flex footprint, keeping
-   the icon and Obsidian's extended tap target in their original places. */
 .nav-files-container :is(.nav-file-title, .nav-folder-title)::after {
   content: "";
   order: -1;
@@ -2126,15 +2149,11 @@ body:not(.is-mobile) .nav-files-container .nav-file-title-content {
   font-weight: 600;
 }
 
-/* Obsidian owns this class for the lifetime of the file's context menu.
-   Draw inside the existing wash, independent of the active note and focus. */
 .nav-files-container .nav-file-title.has-active-menu::after {
   box-sizing: border-box;
   border-inline-start: 2px solid var(--sk-signal);
 }
 
-/* Keep the dragged title on the same inset layer as the other washes.
-   A second fill behind it leaves fragments at both rounded ends. */
 body:not(.is-mobile) .nav-files-container .tree-item-self.is-being-dragged {
   --sk-row-fill: var(--sk-tree-selected);
 
@@ -2157,7 +2176,6 @@ body:not(.is-mobile) .nav-files-container .tree-item-self.is-being-dragged {
   border-radius: var(--radius-s);
 }
 
-/* Keep the native disclosure target. All three shapes share a single box. */
 @supports (mask-image: linear-gradient(#000, #000)) {
   .nav-files-container .nav-folder-title > .collapse-icon {
     position: absolute;
@@ -2212,7 +2230,6 @@ body:not(.is-mobile) .nav-files-container .tree-item-self.is-being-dragged {
   }
 }
 
-/* Only generic bookmark placeholders may be replaced. */
 @supports (mask-image: linear-gradient(#000, #000)) {
   @media (forced-colors: none) {
     .workspace-leaf-content[data-type="bookmarks"] .tree-item[data-path*="."] > .bookmark > .tree-item-icon > svg.lucide-file {
@@ -2380,7 +2397,6 @@ body a:is(.internal-link, .external-link),
   text-decoration-line: underline;
 }
 
-/* Live Preview nests the label inside the resolution marker. */
 body a.internal-link.is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
   --link-color-hover: var(--link-unresolved-color);
@@ -2388,17 +2404,12 @@ body a.internal-link.is-unresolved,
   text-decoration-style: dotted;
 }
 
-/* Keep short names together but allow a long tag to wrap inside a pane. */
 .markdown-reading-view .markdown-rendered a.tag,
 .markdown-source-view.mod-cm6 .cm-line > .cm-hashtag {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-/* Match the vertical gap in the bundled face. A wrapped row starts
-   flush because only the trailing edge of the preceding tag changes.
-   Reserve the same amount at the edge of a wrapped paragraph. This
-   keeps the final background out of the gutter at a close line break. */
 .markdown-reading-view .markdown-rendered :is(p, li):has(> a.tag + a.tag),
 .markdown-source-view.mod-cm6 .cm-line:has(> .cm-hashtag-end + .cm-hashtag-begin) {
   padding-inline-end: clamp(0px, 1ch - var(--sk-tag-gap, 0.255em), 0.42em);
@@ -2409,8 +2420,6 @@ body a.internal-link.is-unresolved,
   margin-inline-end: clamp(-0.42em, var(--sk-tag-gap, 0.255em) - 1ch, 0px);
 }
 
-/* Extend the paint without changing the width of a word. The smaller
-   trailing edge leaves room for punctuation in the bundled typeface. */
 .markdown-reading-view .markdown-rendered mark[data-highlight],
 .markdown-source-view.mod-cm6 .cm-line > .cm-highlight:not(.cm-formatting) {
   --sk-mark-fill: var(--highlight-background, var(--text-highlight-bg));
@@ -2422,7 +2431,6 @@ body a.internal-link.is-unresolved,
   box-decoration-break: clone;
 }
 
-/* An inline image otherwise adds the font descender under the whole row. */
 .markdown-reading-view .markdown-preview-sizer > .el-p > p > .image-embed:only-child img {
   vertical-align: bottom;
 }
@@ -2433,7 +2441,6 @@ body a.internal-link.is-unresolved,
   background-color: color-mix(in srgb, var(--sk-cool) 4%, transparent);
 }
 
-/* Strengthen selected text without changing the selection background. */
 .markdown-reading-view .markdown-rendered h5::selection,
 .markdown-source-view.mod-cm6 .cm-header-5:not(.cm-formatting, .cm-hmd-internal-link, .cm-link, .cm-url)::selection {
   color: var(--sk-h5-selected);
@@ -2444,8 +2451,6 @@ body a.internal-link.is-unresolved,
   color: var(--sk-h6-selected);
 }
 
-/* WebKit composites the active line under a selected link. Keep the
-   hover color, underline and unselected part of the label independent. */
 .markdown-source-view.mod-cm6:where(.is-live-preview) .cm-active > :is(.cm-hmd-internal-link, .cm-link):not(.cm-formatting, .cm-highlight) {
   &::selection,
   & > .cm-underline::selection {
@@ -2453,8 +2458,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* Upright emphasis keeps the same advance as the surrounding text.
-   Preserve the weight of bold emphasis and the ink of nested links. */
 .markdown-rendered,
 .markdown-source-view.mod-cm6 {
   font-synthesis-style: none;
@@ -2481,15 +2484,12 @@ body a.internal-link.is-unresolved,
   color: var(--bold-color);
 }
 
-/* Keep resolved links recognizable on the default highlight. */
 .markdown-rendered :is(strong, em, b, i) a.internal-link:not(.is-unresolved, :hover),
 .markdown-rendered mark[data-highlight=""] a.internal-link:not(.is-unresolved, :hover),
 .markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link:not(.cm-formatting, :hover) {
   color: var(--link-color);
 }
 
-/* Reading nests formatting inside a mark. The editor puts the same
-   roles on each colored span. Leave the fill and its two edges alone. */
 .markdown-rendered mark:is([data-highlight="red"], [data-highlight="orange"], [data-highlight="yellow"], [data-highlight="green"], [data-highlight="blue"], [data-highlight="purple"]),
 .markdown-source-view.mod-cm6 .cm-highlight:is(.cm-highlight-red, .cm-highlight-orange, .cm-highlight-yellow, .cm-highlight-green, .cm-highlight-blue, .cm-highlight-purple):not(.cm-formatting) {
   --bold-color: var(--sk-mark-bold);
@@ -2521,8 +2521,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* Give a partial selection its own contrast against the underlying mark.
-   Include the nested link label, even when the selection starts inside it. */
 .markdown-rendered mark[data-highlight],
 .markdown-source-view.mod-cm6 .cm-line > .cm-highlight:not(.cm-formatting) {
   &::selection,
@@ -2532,8 +2530,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* A passage starts one step in, on the same axis as a quoted line. Only
-   quotes have a tick. Keep media, Canvas and Bases embeds independent. */
 :where(.workspace-leaf-content[data-type="markdown"] :is(.markdown-reading-view, .markdown-source-view.is-live-preview))
   .markdown-embed.inline-embed.is-loaded:where(.internal-embed) {
   --embed-padding: 0;
@@ -2567,7 +2563,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* Use the list axis and text column at every quote depth. */
 :is(.markdown-reading-view, :where(.markdown-source-view.is-live-preview) .markdown-embed) .markdown-rendered blockquote:not(.callout, .callout *) {
   position: relative;
   border-inline-start: 0;
@@ -2583,7 +2578,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* Separate top-level quotes have one editable blank between them. */
 .markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol, .el-blockquote) + .el-blockquote > blockquote {
   margin-block-start: var(--p-spacing);
 }
@@ -2693,7 +2687,6 @@ body a.internal-link.is-unresolved,
   }
 }
 
-/* Only newly opened levels get a starting mark. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-quote"] {
   & > .cm-blockquote-border::before {
     margin-inline-start: var(--sk-guide-x);
@@ -2736,13 +2729,11 @@ body a.internal-link.is-unresolved,
   line-height: var(--sk-line);
 }
 
-/* Give code the same breathing room beside punctuation in both views. */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line .cm-inline-code {
   padding-inline: 0.4em;
 }
 
-/* A rendered callout inside a colored Canvas card has its own tint. */
 .canvas-node.is-themed .canvas-node-content {
   --h6-color: var(--sk-h6-active);
 }
@@ -2792,7 +2783,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* Inherit the effective paragraph size, including mobile text scaling. */
 .markdown-rendered li.task-list-item,
 .markdown-source-view.is-live-preview .cm-content > [class~="HyperMD-task-line"] {
   font-size: inherit;
@@ -2810,7 +2800,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   top: -1px;
 }
 
-/* These tokens occur in the document header. Leave YAML code fences alone. */
 .markdown-source-view.mod-cm6 .cm-content {
   & > [class~="HyperMD-frontmatter"],
   & > .cm-line:where(:not([class~="HyperMD-codeblock"])) .cm-hmd-frontmatter {
@@ -2844,16 +2833,12 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* The Duo uses a shorter paragraph gap than a text line. Match that gap
-   whether the editor has a real blank after the YAML or supplies one. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-frontmatter"]:has(+ .cm-line:not([class~="HyperMD-frontmatter"], [class~="HyperMD-empty-line"])) {
   min-height: calc(var(--sk-line) + var(--p-spacing));
   padding-block-end: var(--p-spacing);
 }
 
-/* WebKit rounds a blank line down at fractional text sizes. Keep only
-   the separator at its full height, leaving any extra blanks editable. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-frontmatter"] + .cm-line[class~="HyperMD-empty-line"],
 .markdown-source-view.mod-cm6.is-live-preview
@@ -2862,8 +2847,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   min-height: var(--p-spacing);
 }
 
-/* A hidden property block has a zero-height placeholder on each surface.
-   Count a real separator once, just as with the visible property form. */
 .markdown-reading-view .markdown-preview-view:not(.show-properties) > .markdown-preview-sizer > .mod-frontmatter,
 .markdown-source-view.is-live-preview:not(.show-properties)
   .metadata-container[data-property-count]:not([data-property-count="0"]) + [class~="cm-contentContainer"]
@@ -2871,9 +2854,40 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   padding-block-start: var(--p-spacing);
 }
 
-/* A populated form uses the same lines as the opening and closing YAML
-   fences and one line per short property. Keep the native controls alive.
-   Leave errors, embedded notes, collapsed panels and sidebars to Obsidian. */
+@media screen and (forced-colors: none) {
+  @media (prefers-contrast: no-preference) {
+    .markdown-reading-view .footnote-ref,
+    .markdown-source-view.is-live-preview .cm-footref {
+      --footnote-ref-color: var(--sk-link);
+      --footnote-ref-color-hover: var(--sk-link-hover);
+    }
+
+    .markdown-reading-view .footnote-backref:not(:hover) {
+      color: var(--sk-link);
+    }
+
+    .footnotes-view {
+      --footnote-id-color: var(--sk-link);
+    }
+  }
+
+  /* Some palettes share a color for muted and faint text. The unused
+     entry gets a mark in its existing inset, clear of the number. */
+  .footnotes-view .footnote-id.mod-no-occurrences {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -4px;
+      inset-block-start: 0.36em;
+      block-size: 0.9em;
+      border-inline-start: 2px solid currentcolor;
+      pointer-events: none;
+    }
+  }
+}
+
 .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
   :is(.markdown-preview-view, .markdown-source-view.is-live-preview)
   .metadata-container[data-property-count]:not([data-property-count="0"], .mod-error, .is-collapsed, .markdown-embed *) {
@@ -3060,6 +3074,14 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 
   & .metadata-property-value > .date-input {
     padding-inline-end: 16px;
+
+    @media screen and (forced-colors: none) {
+      &:not(.mod-native, .is-all-selected, .is-empty, [aria-invalid="true"]) .date-input-segment:focus:not(.is-placeholder, .date-input-placeholder, [aria-invalid="true"]) {
+        color: var(--sk-title);
+        text-decoration: underline 1.5px;
+        text-underline-offset: 0.1em;
+      }
+    }
   }
 
   & :is(.date-input-display, .date-input-segments, .date-input-segment, .date-input-literal, .metadata-link-inner) {
@@ -3136,7 +3158,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* Isolate nested lists from the parent's text decoration. */
 .markdown-reading-view .markdown-preview-sizer > :is(.el-ul, .el-ol) {
   & :is(ol, ul) {
     padding-inline-start: var(--sk-step);
@@ -3211,8 +3232,6 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
   }
 }
 
-/* In 1.16 the editor writes both offsets inline with a tab-size-dependent
-   value. Only override this pair for rendered list markers in Live Preview. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content
   > [class~="HyperMD-list-line"]:not([class~="HyperMD-quote"], [class~="HyperMD-list-line-nobullet"]):is(
     [class~="HyperMD-list-line-1"], [class~="HyperMD-list-line-2"], [class~="HyperMD-list-line-3"], [class~="HyperMD-list-line-4"],
@@ -3358,19 +3377,15 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .
 }
 
 
-/* Hang the separator at a wrap as Reading does. Leave the active
-   heading's editable markers and the whitespace in code and lists alone. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content[class~="cm-lineWrapping"]
   > .cm-line:is(:not([class*="HyperMD-"]), [class~="HyperMD-quote"], [class~="HyperMD-header"]:not(.cm-active)) {
   white-space: pre-wrap;
 }
 
-/* CodeMirror already lays out the author's empty lines. */
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > [class~="HyperMD-header"] {
   padding-block-start: 0;
 }
 
-/* At narrow widths the line-number margin must stay inside the scroller. */
 body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content
   > :is(.markdown-source-view.mod-cm6, .markdown-reading-view) :is(.cm-scroller, .markdown-preview-view):not(.markdown-embed *) {
   padding-inline-start: var(--sk-file-start);
@@ -3542,7 +3557,6 @@ body:is(.theme-dark, .theme-light) {
   outline-offset: -2px;
 }
 
-/* Only Table and List need extra space below the toolbar. */
 body .bases-header:has(~ .bases-view:is([data-view-type="table"], [data-view-type="list"])) {
   min-block-size: calc(var(--bases-header-height, 40px) + 6px);
   padding-block-end: 6px;
@@ -3552,7 +3566,6 @@ body .bases-header:has(~ .bases-view[data-view-type="kanban"]) {
   border-bottom-color: transparent;
 }
 
-/* Standalone Cards and Kanban share a gutter. */
 .view-content > .bases-header:has(~ .bases-view:is([data-view-type="cards"], [data-view-type="kanban"])) {
   padding-inline-start: var(--size-4-3, 12px);
 }
@@ -3666,19 +3679,14 @@ body.is-mobile .workspace-drawer :is(.outline-container, .tag-container, .backli
   line-height: 1.35;
 }
 
-/* Add real end travel in both the main and separate Files web views. */
 body.is-mobile.is-phone.is-floating-nav .nav-files-container {
   --sk-end-space: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
 }
 
-/* Match the first visible pixel of the root icons to the native vault
-   name. The fixed selection edges stay independent of this inset. */
 body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-container {
   --sk-tree-shift: 5px;
 }
 
-/* Only Split View has a narrower title inset in a separate sidebar web view.
-   Each half is 469px wide. The 466px front screen keeps its own inset. */
 @media (width > 466px) and (orientation: portrait) {
   body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:where(.has-leading-rail, .has-trailing-rail)
     .workspace-drawer.mod-left .nav-files-container {
@@ -3686,10 +3694,6 @@ body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-con
   }
 }
 
-/* iOS moves the native sheet outside the web view. The theme can see
-   drag and release, but not travel. Keep text legible during a long drag
-   and only finish the blur if the drawer stays open on release.
-   A single half of Split View uses the same overlay as the front screen. */
 @media screen and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   body.is-ios.is-phone.has-native-chrome.has-sidebar-web-view:not(.is-fold-open) {
     &:not(.is-sidebar-web-view) .workspace:not(.is-left-sidedock-pinned, .is-right-sidedock-pinned) {
@@ -3762,8 +3766,6 @@ body.is-ios.is-phone.has-native-chrome .workspace-drawer.mod-left .nav-files-con
   }
 }
 
-/* Only the left drawer has a native vault switcher. The separate web
-   view otherwise starts Files 28px higher than the pinned drawer. */
 body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:is(.has-leading-rail, .has-trailing-rail) {
   & .workspace-drawer.mod-left .workspace-drawer-inner {
     padding-block-start: calc(var(--safe-area-inset-top, 0px) + var(--view-header-height, 44px) + var(--size-4-2, 8px) + 12px);
@@ -3774,8 +3776,6 @@ body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:is(.has-leading-rail,
   }
 }
 
-/* In landscape the status inset vanishes, but the native buttons and
-   vault switcher still sit 24px below the top of the screen. */
 @media (orientation: landscape) {
   body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:not(.has-leading-rail, .has-trailing-rail) {
     & .workspace-drawer.mod-left .nav-files-container {
@@ -3792,8 +3792,6 @@ body.is-ios.is-phone.has-native-chrome.is-sidebar-web-view:is(.has-leading-rail,
   }
 }
 
-/* Preserve the native vault switcher. The unused web toolbar, its panel
-   and the scroll container otherwise add three successive gaps. */
 body.is-mobile.is-phone.has-native-chrome .workspace-leaf-content:is([data-type="file-explorer"], [data-type="backlink"], [data-type="outgoing-link"], [data-type="outline"], [data-type="tag"], [data-type="bookmarks"]) {
   & > .nav-header.mod-no-buttons {
     padding-block: 0;
@@ -3831,8 +3829,6 @@ body.is-ios.is-mobile.is-tablet {
   }
 }
 
-/* Phones with top controls need a separate path row. The two native
-   button groups occupy different widths on either side of the screen. */
 body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav:not(.has-leading-rail, .has-trailing-rail)):dir(ltr) .mod-root {
   /* The app supplies just the leading safe area in landscape. Leave
      equal room on the other edge, including the line-number reserve. */
@@ -3907,8 +3903,6 @@ body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav.show-view-header:n
   }
 }
 
-/* A marked pane already has a safe area. After a swap the only pane
-   sometimes loses its marker. Repair only that case. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
   > .workspace-tabs:not(.mod-beside-rail):nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split)) {
   & .workspace-leaf-content:not([data-type="markdown"]) {
@@ -3922,8 +3916,6 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr)
   }
 }
 
-/* On a phone without a rail, balance the unequal controls around the
-   midpoint of the page. Keep the native rail and pane rules separate. */
 body.is-ios.is-phone.has-native-chrome:not(.has-leading-rail, .has-trailing-rail) .mod-root
   .workspace-leaf-content[data-type="empty"] > .view-header {
   display: grid;
@@ -4052,7 +4044,6 @@ body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm
   padding-inline: 0;
 }
 
-/* The pinned right drawer owns the rail, so do not charge it to the note too. */
 @media (width >= 800px) {
   body.is-ios.is-phone.is-fold-open.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace {
     & > .workspace-drawer.is-pinned:not(.is-resizing) {
@@ -4089,7 +4080,6 @@ body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm
   }
 }
 
-/* Compact rail layout. Inline reader sizing remains authoritative. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
   --font-text-size: 15px;
   --p-spacing: var(--sk-size);
@@ -4108,8 +4098,6 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   }
 }
 
-/* The native header already reserves the side rail. Balance the hidden
-   control slots inside that available width for the graph title. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail)
   .mod-root .workspace-leaf-content[data-type="graph"] > .view-header {
   & > :is(.view-header-left, .view-actions) {
@@ -4126,7 +4114,6 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   }
 }
 
-/* One root pane and one native rail. Leave the other header layouts alone. */
 body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
@@ -4193,8 +4180,6 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-
   }
 }
 
-/* Commands share the field corners. Keep the transparent top and bottom
-   inside a touch target so neither the label nor the row moves. */
 body:is(.theme-dark, .theme-light) {
   --sk-command-radius: 8px;
   --sk-face-inset: 0px;
@@ -4205,8 +4190,6 @@ body.is-mobile {
   --sk-face-inset: 3px;
 }
 
-/* One page behind the native groups, in a window or a phone sheet.
-   Bind type at the controls, where Obsidian has already resolved its aliases. */
 body .modal:is(.mod-settings, .mod-community-modal) {
   --sk-control-height: 32px;
   --sk-label: var(--font-ui-small);
@@ -4570,8 +4553,6 @@ body .modal.mod-settings {
   }
 }
 
-/* Phone rows retain the host's insets and navigation. Use the available
-   text column, including in a sheet with a leading or trailing rail. */
 body.is-phone .modal:is(.mod-settings, .mod-community-modal) {
   --setting-items-radius: 20px;
 
@@ -4814,8 +4795,6 @@ body:not(.is-mobile) .modal.mod-settings {
   }
 }
 
-/* Match Obsidian's pane query. Below this boundary the host stacks
-   fields. A row with two short actions needs room for both, even at 401. */
 @container (width > 400px) {
   body:not(.is-mobile) .modal.mod-settings .setting-group:not(.mod-list) > .setting-items > .setting-item:where(:not(.mod-action, .mod-toggle, .mod-stepper, .mod-navigable, .is-invalid)):has(> .setting-item-control > :is(button, select.dropdown, input, textarea)) {
     flex-flow: row wrap;
@@ -4841,8 +4820,6 @@ body:not(.is-mobile) .modal.mod-settings {
   }
 }
 
-/* Appearance has no pane ID in the iOS sheet. Match the built-in light
-   scheme and accent well together, independently of language or row order. */
 body .modal.mod-settings .setting-tab-screen:has(select.dropdown > option[value="moonstone"]):has(.setting-item-control > input[type="color"]),
 body .modal.mod-community-theme,
 body .modal.mod-settings .mod-community-theme {
@@ -5129,7 +5106,6 @@ body .modal.mod-settings .mod-community-theme {
   }
 }
 
-/* The switch track stays put. Direction and the thumb carry the state. */
 @media (prefers-contrast: no-preference) and (forced-colors: none) {
   body .modal.mod-settings .setting-item-control > .checkbox-container {
     --toggle-background: var(--sk-toggle-track);
@@ -5181,8 +5157,6 @@ body .modal.mod-settings .setting-item {
   }
 }
 
-/* Keep the original button label for layout and the accessible name.
-   The spinner has its own ink while the operation is in progress. */
 body .modal:is(.mod-settings, .mod-community-modal)
   :is(.setting-item-control, .community-modal-button-container, .feedback-banner-content, :where(.vertical-tab-content) > .modal-button-container)
   > button.mod-loading {
@@ -5192,8 +5166,6 @@ body .modal:is(.mod-settings, .mod-community-modal)
   text-shadow: none;
 }
 
-/* A narrow sheet or large system text can leave a value barely a word
-   wide. The pane is Obsidian's own inline-size container. */
 @container (width < 24em) {
   body:not(.is-mobile) .modal.mod-settings .setting-group:is(.mod-hotkeys, .mod-list) > .setting-items > .setting-item,
   body .modal.mod-settings .setting-tab-screen .setting-group .setting-items > .setting-item:is(.mod-navigable:has(> .setting-item-control > .setting-item-value), .mod-stepper) {
@@ -5212,7 +5184,6 @@ body .modal:is(.mod-settings, .mod-community-modal)
   }
 }
 
-/* Keep scrolled labels out of the native sheet's Back and Close buttons. */
 body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search {
   & .modal-header::after {
     mask-image: linear-gradient(#000 54%, transparent 80%);
@@ -5223,8 +5194,6 @@ body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search {
   }
 }
 
-/* The native search field floats above both lists. Obsidian already
-   reserves end travel, so fade the content without moving the last row. */
 body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search
   :is(.vertical-tab-header, .mod-community-theme .community-modal-search-results-wrapper) {
   --sk-search-inset: min(var(--safe-area-inset-bottom, 0px), 86px);
@@ -5232,8 +5201,6 @@ body.is-ios.is-phone.is-native-sheet .modal.mod-settings.mod-native-search
   mask-image: linear-gradient(to bottom, #000 calc(100% - var(--sk-search-inset) - 20px), transparent calc(100% - var(--sk-search-inset) + 10px));
 }
 
-/* Obsidian's fixed 160 px thumbnail can crowd out the name and status
-   in a narrow rail layout. Size it from the result, keeping the full image. */
 body.is-ios.is-phone .mod-community-theme {
   & .community-modal-search-results {
     container: sk-theme-list / inline-size;
@@ -5282,7 +5249,6 @@ body.is-ios.is-phone .mod-community-theme {
   }
 }
 
-/* At larger text scales, stack the preview below its description. */
 @container sk-theme-list (width < 20em) {
   body.is-ios.is-phone .mod-community-theme .community-item {
     grid-template-columns: minmax(0, 1fr);
@@ -5301,8 +5267,6 @@ body .workspace :is(a, button, .clickable-icon, .empty-state-action):focus-visib
   outline-offset: -2px;
 }
 
-/* Arrow navigation in Files sets has-focus on the title. The selected
-   range and the open file keep their own washes everywhere else. */
 body .workspace .nav-files-container :is(
   .workspace-leaf.mod-active .tree-item-self.has-focus,
   .tree-item-self:focus-visible,

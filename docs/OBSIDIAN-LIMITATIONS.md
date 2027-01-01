@@ -11,6 +11,16 @@ The desktop checks on 27 December 2026 used Obsidian and installer 1.16.2 on mac
 3. Add a dated result under the entry with the Obsidian version and installer or mobile build, skepvox version, platform, observation and evidence. Mark it **Still limited**, **Changed**, **Resolved** or **Unverified**. Keep the last confirmed version when a check is skipped.
 4. If a new element, attribute, setting or native state makes a remedy possible, record it. Check the [minimum supported version](../manifest.json) before retiring a fallback. Keep a small reproduction here and put detailed measurements in [Testing](./TESTING.md).
 
+## Footnote at the end of a line
+
+**Still limited on 1 January 2027.** In Obsidian 1.16.2 on macOS, set the optional companion to Literata at 16 px. Use a 544 CSS px note pane with a 423.55 px text column. Put the caret outside this paragraph and define both footnotes below it.
+
+```md
+At dawn, a thin silver line crossed the inlet.[^1] The east lantern went dark just before our boat reached the jetty.[^2]
+```
+
+With both skepvox 1.0.13 and 1.0.14, Reading view kept the word "jetty." and its reference together on the last line. Live Preview left the word on the preceding line and wrapped the reference by itself. At pane widths of 518 and 664 px both modes agreed. The editor places its own zero-width widgets beside the reference. Recheck line breaking at these widths before changing spacing or the size of the marker.
+
 ## Switch views partway down the note
 
 Compare the same visible words at the top, after a short scroll, with a block clipped by the top edge and again just past it. Keep the caret away from the sample. Switch to Reading and back, letting fonts, images and the layout settle each time.

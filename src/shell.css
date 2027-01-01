@@ -200,6 +200,53 @@ body:not(.is-mobile) .workspace-ribbon::before {
   }
 }
 
+@media screen and (forced-colors: none) {
+  .workspace-leaf-content .backlink-pane > .tree-item-self:not(.is-collapsed) {
+    --nav-heading-color: var(--sk-title);
+    --nav-heading-color-hover: var(--sk-signal);
+  }
+
+  .workspace-leaf-content[data-type="markdown"] .embedded-backlinks .backlink-pane .search-result-file-matched-text {
+    color: var(--sk-title);
+    background-color: var(--sk-match);
+  }
+
+  /* In a single Search pane, a press wins over keyboard focus and
+     keyboard focus wins over a stationary pointer. Keep the host ring. */
+  .workspace-leaf-content[data-type="search"] {
+    & .search-result-file-match.mobile-tap .search-result-file-matched-text,
+    .workspace-leaf.mod-active &:not(:has(.search-result-file-match.mobile-tap)) .search-result-file-match.has-focus .search-result-file-matched-text {
+      color: var(--background-primary);
+      background-color: var(--sk-signal);
+    }
+
+    @media (hover: hover) {
+      &:not(:has(.search-result-file-match:is(.has-focus, .mobile-tap))) .search-result-file-match:hover .search-result-file-matched-text {
+        color: var(--background-primary);
+        background-color: var(--sk-signal);
+      }
+    }
+  }
+
+  /* Only the number changes. Leave the thumbnail frame and page alone. */
+  .workspace-leaf-content[data-type="pdf"] .pdf-sidebar-container .thumbnail.selected[data-loaded][data-page-label]:not([data-page-label=""])::after {
+    color: var(--background-primary);
+    background-color: var(--sk-signal);
+  }
+
+  .date-picker-popup .date-picker-title {
+    color: var(--sk-title);
+  }
+
+  /* Today can also be selected. Keep the selection fill and focus ring. */
+  .date-picker-popup .date-picker-day.date-picker-day-today {
+    background-image: linear-gradient(currentcolor, currentcolor);
+    background-repeat: no-repeat;
+    background-size: 35% 1.5px;
+    background-position: center bottom 3px;
+  }
+}
+
 .workspace .search-result-file-title {
   color: var(--text-normal);
   font-weight: 500;

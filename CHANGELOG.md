@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.14 · 1 January 2027
+
+- Search gives the active match more contrast. Keyboard focus takes priority over hover. The PDF sidebar reverses the colors of the current page number and keeps the thumbnail frame unchanged.
+- Footnote references and return arrows use the link color. A short mark identifies unused entries. Expanded Backlinks groups and matches now share the same colors beside and below the note.
+- The calendar marks today even when it is selected. In date and time properties, an underline shows which part of the value you are editing.
+
 ## 1.0.13 · 30 December 2026
 
 - Reading view now keeps the usual paragraph gap after a heading, so switching from Live Preview preserves your place when the paragraph follows one blank line.

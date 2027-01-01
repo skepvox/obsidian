@@ -2,6 +2,7 @@ import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import postcss from 'postcss';
 import {icons} from '../src/icons.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -30,7 +31,17 @@ for (const name of readdirSync(resolve(root,'licenses')).sort()) {
   out.push('/* '+name+'\n'+text+'\n*/');
 }
 out.push(icons());
-for (const name of ['palette','shell','desktop','tree','notes','bases','mobile','settings','access']) out.push(read('src/'+name+'.css'));
+for (const name of ['palette','shell','desktop','tree','notes','bases','mobile','settings','access']) {
+  // Omit section notes from the download. Keep the notices above,
+  // marked comments and inline lint instructions intact.
+  const sheet = postcss.parse(read('src/'+name+'.css'));
+  sheet.each(node => {
+    if (node.type !== 'comment' || /^(?:!|stylelint\b|@license\b|copyright\b)/i.test(node.text)) return;
+    if (node.next()) node.next().raws.before = node.raws.before;
+    node.remove();
+  });
+  out.push(sheet.toString().trim());
+}
 const built = out.join('\n\n')+'\n';
 if (process.argv.includes('--check')) {
   if (bytes('theme.css').toString() !== built) throw Error('Rebuild theme.css before release');
