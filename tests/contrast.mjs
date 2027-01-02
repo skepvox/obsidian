@@ -49,6 +49,18 @@ const surfaces = `
 
 async function controls(page, light) {
   await page.evaluate(html => { document.body.innerHTML = html }, surfaces);
+  const checkAccents = async () => {
+    const colors = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('span'));
+      probe.style.cssText = 'color:var(--interactive-accent);background:hsl(var(--interactive-accent-hsl));border-color:hsl(var(--color-accent-hsl))';
+      const s = getComputedStyle(probe);
+      const result = [s.color, s.backgroundColor, s.borderTopColor];
+      probe.remove();
+      return result;
+    });
+    assert.equal(new Set(colors).size, 1, 'accent aliases '+colors);
+  };
+  await checkAccents();
   const style = (selector, prop, pseudo) => page.locator(selector).evaluateAll(
     (items, [prop, pseudo]) => items.map(el => getComputedStyle(el, pseudo)[prop]), [prop, pseudo]);
   const wash = light ? 'rgb(209, 206, 197)' : 'rgb(50, 44, 64)';
@@ -90,6 +102,7 @@ async function controls(page, light) {
   assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), [light ? 'rgb(20, 94, 96)' : 'rgb(15, 80, 77)']);
   await page.emulateMedia({contrast:'more'});
   if (await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)) {
+    await checkAccents();
     assert.deepEqual(await style('.checkbox-container', 'backgroundColor', '::after'), await style('body', 'backgroundColor'));
     assert.deepEqual(await style('.has-focus', 'outlineStyle', '::after'), ['solid']);
   }

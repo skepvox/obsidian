@@ -2,6 +2,20 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.16
+
+### Scrolling after an embedded Base
+
+On 2 January 2027, WebKit build 2311 reproduced the [1.0.15 failure](#1015) in mobile Reading view. Adding a paragraph after an embedded Base left the short 24 px gap in place. The theme now checks the last content block directly so WebKit updates the spacing when a new block appears.
+
+With 1.0.16, Chromium and WebKit builds 2227 and 2311 passed the [embedded Base checks](../tests/native.mjs) at 393, 466 and 951 CSS px. Adding text restored the host's 311 px fixture padding in Reading view and Live Preview. Removing it restored 24 px on the Duo and the 86 px bottom allowance on the phone with floating controls. Reading view also passed repeated insertions and removals of paragraphs and headings with and without a footer.
+
+### Accent colors
+
+The [contrast checks](../tests/contrast.mjs) compare the solid accent with both HSL values in Light and Dark at standard and increased contrast. With skepvox plugin 0.2.18, Chromium and WebKit checked all eight palettes at 393 and 466 px. Chromium also simulated forced colors. These checks compare the colors supplied to controls. Native iOS icons were outside this test.
+
+Clean Obsidian 1.16.2 vaults on macOS opened the theme and companion in Live Preview and Reading view. Upgrading from theme 1.0.15 and plugin 0.2.17 preserved the saved choices and test note. The 477 reference files and 68 folders in [Tide Atlas](#tide-atlas-after-the-move) matched the archived 15 Pro and composite Duo inventories. Mobile coverage used browser fixtures. We did not repeat the physical device checks or refresh the gallery for this patch.
+
 ## 1.0.15
 
 ### Reopening Live Preview on the folded Duo

@@ -1,4 +1,4 @@
-/* skepvox 1.0.15 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.16 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -1248,7 +1248,8 @@ body.theme-dark {
   --color-cyan-rgb: 118, 213, 208;
   --color-purple-rgb: 185, 162, 234;
   --color-pink-rgb: 223, 145, 189;
-  --sk-action-hsl: 216deg, 21%, 71%;
+  --sk-action-hsl: 215.625deg, 21.333%, 70.588%;
+  --sk-ink-hsl: 215.455deg, 39.286%, 89.020%;
 }
 
 body.theme-light {
@@ -1336,7 +1337,8 @@ body.theme-light {
   --color-cyan-rgb: 34, 90, 93;
   --color-purple-rgb: 86, 68, 113;
   --color-pink-rgb: 120, 56, 73;
-  --sk-action-hsl: 262deg, 12%, 32%;
+  --sk-action-hsl: 262.105deg, 11.515%, 32.353%;
+  --sk-ink-hsl: 261.429deg, 12.069%, 22.745%;
 }
 
 body:is(.theme-dark, .theme-light) {
@@ -3598,8 +3600,10 @@ body .bases-header:has(~ .bases-view.is-grouped[data-view-type="list"]) {
 body.is-mobile {
   --bases-header-height: 48px;
 
-  /* The direct child check triggers WebKit updates after a trailing Base. */
-  & :where(.markdown-reading-view > .markdown-preview-view) > .markdown-preview-sizer:has(> .el-p):has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child),
+  /* WebKit needs the last paragraph test on the direct child as well as
+     the embed check to refresh the padding when a later block changes. */
+  & .markdown-reading-view > :where(.markdown-preview-view)
+    > .markdown-preview-sizer:where(:has(> .el-p:nth-last-child(1 of :not(.mod-footer)))):has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child),
   & .markdown-source-view.is-live-preview [class~="cm-content"]:has(> .bases-embed:nth-last-child(1 of :not([class~="HyperMD-empty-line"]))) {
     padding-block-end: var(--sk-base-end, 24px) !important;
   }
@@ -5302,6 +5306,7 @@ body .workspace .nav-files-container :is(
 @media (prefers-contrast: more) {
   body:is(.theme-dark, .theme-light) {
     --text-muted: var(--text-normal);
+    --sk-action-hsl: var(--sk-ink-hsl);
     --text-faint: var(--text-normal);
     --sk-guide: var(--text-normal);
     --sk-control-border: var(--text-normal);

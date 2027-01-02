@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.0.16 · 2 January 2027
+
+- In mobile Reading view, adding text below an embedded Base restores the usual scrolling space at the end of the note. Removing that text brings back the shorter gap.
+- Controls that read the accent in HSL now match the default Light and Dark palettes, including with increased contrast. Update the optional skepvox plugin to 0.2.18 for the same correction in its palettes.
+
 ## 1.0.15 · 2 January 2027
 
 - On a folded iPhone Duo with controls on the right, Live Preview now places line numbers beside the controls as soon as Obsidian reports the rail. This reduces the jump from left to right when a note reopens.

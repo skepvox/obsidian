@@ -85,7 +85,8 @@ body.theme-dark {
   --color-cyan-rgb: 118, 213, 208;
   --color-purple-rgb: 185, 162, 234;
   --color-pink-rgb: 223, 145, 189;
-  --sk-action-hsl: 216deg, 21%, 71%;
+  --sk-action-hsl: 215.625deg, 21.333%, 70.588%;
+  --sk-ink-hsl: 215.455deg, 39.286%, 89.020%;
 }
 
 body.theme-light {
@@ -173,7 +174,8 @@ body.theme-light {
   --color-cyan-rgb: 34, 90, 93;
   --color-purple-rgb: 86, 68, 113;
   --color-pink-rgb: 120, 56, 73;
-  --sk-action-hsl: 262deg, 12%, 32%;
+  --sk-action-hsl: 262.105deg, 11.515%, 32.353%;
+  --sk-ink-hsl: 261.429deg, 12.069%, 22.745%;
 }
 
 body:is(.theme-dark, .theme-light) {

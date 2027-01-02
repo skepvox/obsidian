@@ -40,6 +40,7 @@ body .workspace .nav-files-container :is(
 @media (prefers-contrast: more) {
   body:is(.theme-dark, .theme-light) {
     --text-muted: var(--text-normal);
+    --sk-action-hsl: var(--sk-ink-hsl);
     --text-faint: var(--text-normal);
     --sk-guide: var(--text-normal);
     --sk-control-border: var(--text-normal);

@@ -180,6 +180,32 @@ async function lastBase(page,phoneClasses) {
       },{cls,live,floating});
       const end=floating?'86px':'24px';
       assert.deepEqual(m,{clipped:false,gutterClear:true,end,followed:'311px',restored:end},'Trailing Base at '+width+' live='+live);
+      if(!live){
+        // A preceding paragraph keeps :has(> .el-p) true throughout. Exercise
+        // repeated edits with and without Obsidian's optional footer.
+        const gaps=await page.evaluate(()=>{
+          const sizer=document.querySelector('.markdown-preview-sizer');
+          sizer.firstElementChild.className='el-p';
+          const footer=sizer.querySelector('.mod-footer'),values=[];
+          const gap=()=>values.push(getComputedStyle(sizer).paddingBottom);
+          for(const tail of [footer,null]){
+            if(!tail)footer.remove();
+            gap();
+            for(const kind of ['el-p','el-h2','el-p']){
+              const block=document.createElement('div');
+              block.className=kind;
+              block.innerHTML=kind==='el-p'?'<p>Following text</p>':'<h2>Next</h2>';
+              sizer.insertBefore(block,tail);
+              gap();
+              block.remove();
+              gap();
+            }
+          }
+          return values;
+        });
+        const cycle=[end,'311px',end,'311px',end,'311px',end];
+        assert.deepEqual(gaps,[...cycle,...cycle],'Reading after a Base at '+width);
+      }
     }
   }
 }

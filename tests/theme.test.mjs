@@ -50,7 +50,7 @@ test('Build is current and portable',()=>{
     ':has(~ .bases-view:is([data-view-type="table"], [data-view-type="list"]))',
     ':has(~ .bases-view.is-grouped[data-view-type="list"])',
     ':has(~ .bases-view:is([data-view-type="table"], .is-grouped[data-view-type="list"]))',
-    ':has(> .el-p)',
+    ':has(> .el-p:nth-last-child(1 of :not(.mod-footer)))',
     ':has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child)',
     ':has(> .bases-embed:nth-last-child(1 of :not([class~="HyperMD-empty-line"])))',
     ':has(+ a.tag)',

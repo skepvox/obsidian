@@ -149,8 +149,10 @@ body .bases-header:has(~ .bases-view.is-grouped[data-view-type="list"]) {
 body.is-mobile {
   --bases-header-height: 48px;
 
-  /* The direct child check triggers WebKit updates after a trailing Base. */
-  & :where(.markdown-reading-view > .markdown-preview-view) > .markdown-preview-sizer:has(> .el-p):has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child),
+  /* WebKit needs the last paragraph test on the direct child as well as
+     the embed check to refresh the padding when a later block changes. */
+  & .markdown-reading-view > :where(.markdown-preview-view)
+    > .markdown-preview-sizer:where(:has(> .el-p:nth-last-child(1 of :not(.mod-footer)))):has(> .el-p:nth-last-child(1 of :not(.mod-footer)) > p > .bases-embed:only-child),
   & .markdown-source-view.is-live-preview [class~="cm-content"]:has(> .bases-embed:nth-last-child(1 of :not([class~="HyperMD-empty-line"]))) {
     padding-block-end: var(--sk-base-end, 24px) !important;
   }
