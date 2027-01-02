@@ -2,6 +2,24 @@
 
 When Obsidian changes, revisit the [known limits and release checks](./OBSIDIAN-LIMITATIONS.md). For layout reviews, [switch views partway down the note](./OBSIDIAN-LIMITATIONS.md#switch-views-partway-down-the-note) as well as at the top.
 
+## 1.0.15
+
+### Reopening Live Preview on the folded Duo
+
+On 2 January 2027, we reloaded a saved note four times on a folded iPhone Duo running iOS 27.4 with native controls on the right, line numbers enabled and Midnight Reading selected. We loaded the 1.0.15 stylesheet in memory and verified its digest on each reload. In all four runs the first clear editor frame in the wired screen capture showed the numbers on the right. At 466 × 678 CSS px, the text started at 18 px and occupied 324 px. The number column started at 346 px and stayed there as the native bar appeared. After restoring the installed 1.0.13 stylesheet, the numbers appeared on the left for about 117 ms before moving right.
+
+The theme can use the rail side before the native bar appears. In two runs WebKit briefly calculated a left column before loading the stylesheet. We saw no corresponding jump on screen. These were document reloads inside the running app. A full quit and relaunch, a note restored partway down and folding during editing remain unverified on hardware.
+
+The [startup test](../tests/regressions.mjs) reproduced the jump with 1.0.14 in Chromium and WebKit. It compares the title, writing column and line numbers before and after the native bar appears, with and without the pane marker. It checks Reading view and Live Preview in both schemes, the default and a chosen text size, and line numbers on and off. The test also checks that a missing, left or conflicting rail signal and an unfolded screen do not trigger early placement.
+
+In a separate browser comparison, 56 layouts per engine covered rotation, changing rail sides, unfolding and returning to the front screen. Early placement matched the settled 1.0.14 layout. The other positions stayed unchanged. The companion checks passed across eight palettes and five font choices.
+
+In clean Obsidian 1.16.2 vaults on macOS, we switched between Live Preview and Reading view at 610 and 1140 px in Light and Dark. Desktop numbers stayed on the left. Typing and undo worked in both schemes. The [heading comparison](../tests/view-parity.mjs) now measures words from the top of each heading block in both views, since WebKit can position an inline span below that edge.
+
+The full suite passed with Chromium and WebKit build 2227 using [the local executable option](#local-checks). WebKit build 2311 also passed the startup test. In the [embedded Base test](../tests/native.mjs) on that build, adding a paragraph after a Base in Reading view left 24 px of bottom padding instead of restoring 311 px. We reproduced this separately with both 1.0.14 and 1.0.15. The behavior on a physical phone remains unverified.
+
+All 477 reference files and 68 folders in [Tide Atlas](#tide-atlas-after-the-move) matched the saved 29 December phone inventory and a fresh Duo inventory. The comparison flagged one additional empty note on the Duo. We left it in place. The existing gallery is unchanged.
+
 ## 1.0.14
 
 ### Search, PDF thumbnails and reading cues

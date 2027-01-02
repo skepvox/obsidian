@@ -5,6 +5,63 @@ const near=(a,b,what,tolerance=0.5)=>assert.ok(Math.abs(a-b)<=tolerance,what+' '
 const pixel=(png,x,y)=>[...png.data.subarray(4*(Math.floor(y)*png.width+Math.floor(x)),4*(Math.floor(y)*png.width+Math.floor(x))+3)];
 const delta=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
 
+// The folded Duo can restore the editor before the native bar or pane marker.
+// Check the first themed layout and both orders of the later signals.
+export async function foldedStartup(page,classes) {
+  await page.setViewportSize({width:466,height:678});
+  await page.evaluate(()=>{
+    const leaf=document.querySelector('[data-type="markdown"]');
+    leaf.style.cssText='display:flex;flex-direction:column';
+    leaf.insertAdjacentHTML('afterbegin','<div class="view-header"><div class="view-header-left"></div><div class="view-header-title-container">Jetty</div><div class="view-actions"></div></div>');
+  });
+  for(const mode of ['dark','light'])for(const marked of [false,true])for(const size of [null,16]){
+    const states=await page.evaluate(async ({classes,mode,marked,size})=>{
+      const q=s=>document.querySelector(s),body=document.body;
+      body.className=classes.replace('has-native-bar','')+' theme-'+mode+' has-trailing-rail';
+      body.style.cssText='--preferred-text-scale:0.91666667;--view-header-height:44px;--native-header-top:24px;--safe-area-inset-top:0px';
+      if(size)body.style.setProperty('--font-text-size',size+'px');
+      const pane=q('.workspace-tabs'),gutter=q('.cm-gutters'),parent=gutter.parentElement;
+      pane.classList.toggle('mod-beside-rail',marked);
+      q('#reading').textContent=q('#editing').textContent='Check the first line and the next line as the note opens.';
+      await document.fonts.ready;
+      const bounds=el=>{
+        const r=el.getBoundingClientRect();
+        return [r.x,r.width,r.y,r.height];
+      };
+      const measure=()=>{
+        const live=bounds(q('#editing')),numbers=bounds(q('.cm-lineNumbers')),read=bounds(q('#reading'));
+        gutter.remove();
+        const plain=bounds(q('#editing'));
+        parent.prepend(gutter);
+        const title=bounds(q('[data-type="markdown"] .view-header-title-container'));
+        return {live,numbers,read,plain,title,size:parseFloat(getComputedStyle(q('#editing')).fontSize)};
+      };
+      const early=measure();
+      body.classList.add('has-native-bar');
+      const bar=measure();
+      pane.classList.add('mod-beside-rail');
+      return {early,bar,settled:measure()};
+    },{classes,mode,marked,size});
+    const id='folded startup '+[mode,marked,size??'default'].join(' ');
+    assert.deepEqual(states.early,states.settled,id+' before the bar');
+    assert.deepEqual(states.bar,states.settled,id+' before the pane marker');
+    const {live,plain,read,numbers}=states.early;
+    assert.deepEqual(live,plain,id+' numbers off');
+    for(const view of [live,read])assert.deepEqual(view.slice(0,2),[18,324],id+' writing column');
+    near(numbers[0],346,id+' numbers beside the rail');
+    near(states.early.size,(size??15)*11/12,id+' body size',.02);
+  }
+
+  // The same width can also occur without a rail or on the leading side.
+  for(const extra of ['', 'has-leading-rail', 'has-leading-rail has-trailing-rail', 'is-fold-open has-trailing-rail']){
+    const order=await page.evaluate(({classes,extra})=>{
+      document.body.className=classes.replace('has-native-bar','')+' theme-dark '+extra;
+      return getComputedStyle(document.querySelector('.cm-gutters')).order;
+    },{classes,extra});
+    assert.equal(order,'0','premature right gutter for '+extra);
+  }
+}
+
 export async function documentLayout(page,classes) {
   await page.setViewportSize({width:469,height:669});
   await page.evaluate(()=>{

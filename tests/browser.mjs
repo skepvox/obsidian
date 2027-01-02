@@ -7,7 +7,7 @@ import {contrast} from './contrast.mjs';
 import {passages,selection,settings} from './reading.mjs';
 import {frontmatter,headingSpacing} from './frontmatter.mjs';
 import {viewParity,linkStates,headingInk} from './view-parity.mjs';
-import {workshopTree,navigation,documentLayout,inlineSpacing,graphAndDrawers,drawerBlur,quoteAccents,desktopControls} from './regressions.mjs';
+import {workshopTree,navigation,documentLayout,foldedStartup,inlineSpacing,graphAndDrawers,drawerBlur,quoteAccents,desktopControls} from './regressions.mjs';
 import {lists,bodySizes} from './lists.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -325,6 +325,9 @@ for(const engine of [chromium,webkit]){
     await page.setContent(host);
     await page.addStyleTag({content:css});
     const count=await panes(page);
+    await page.setContent(host);
+    await page.addStyleTag({content:css});
+    await foldedStartup(page,bodyClasses);
     await page.setContent(host);
     await page.addStyleTag({content:css});
     const quotes=await quoteAccents(page,bodyClasses);

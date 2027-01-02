@@ -35,15 +35,18 @@ export async function viewParity(page, phoneClasses) {
       const gaps = blocks.slice(1).map((b, i) => b.top - blocks[i].bottom);
 
       const title = 'Measure the water just before dawn and check the lights by the bridge';
-      const words = el => {
+      // Measure both views from the heading block. The editor's inline span
+      // can start below the top of its line box in WebKit.
+      const words = (el, block = el) => {
         const range = new Range();
+        const top = rect(block).top;
         return [...title.matchAll(/\S+/g)].map(({index}) => {
           range.setStart(el.firstChild, index);
           range.setEnd(el.firstChild, index + 1);
           // WebKit can return a zero-width box after the hanging space
           // before the first visible character of the next line.
           const glyph = [...range.getClientRects()].find(box => box.width > 0);
-          return glyph.top - rect(el).top;
+          return glyph.top - top;
         });
       };
       const mismatches = [];
@@ -60,7 +63,7 @@ export async function viewParity(page, phoneClasses) {
         await document.fonts.load(getComputedStyle(heading).fontWeight + ' 16px "skepvox Mono"');
         for (const width of widths) {
           read.style.width = edit.style.width = width + 'px';
-          const a = words(rendered), b = words(heading.firstChild);
+          const a = words(rendered), b = words(heading.firstChild, heading);
           if (a.some((y, i) => Math.abs(y - b[i]) > 1)) mismatches.push({level, width, a, b});
           // A paragraph follows one editable blank, even when the heading wraps.
           const readingGap = rect(read.lastChild.firstChild).top - rect(rendered).bottom;

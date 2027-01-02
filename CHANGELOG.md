@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.15 · 2 January 2027
+
+- On a folded iPhone Duo with controls on the right, Live Preview now places line numbers beside the controls as soon as Obsidian reports the rail. This reduces the jump from left to right when a note reopens.
+
 ## 1.0.14 · 1 January 2027
 
 - Search gives the active match more contrast. Keyboard focus takes priority over hover. The PDF sidebar reverses the colors of the current page number and keeps the thumbnail frame unchanged.

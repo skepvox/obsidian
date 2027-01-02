@@ -287,9 +287,13 @@ body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav.show-view-header:n
   }
 }
 
+/* On the folded Duo the trailing rail and its inset arrive before the
+   native bar. Apply the note layout together as soon as the side is known.
+   Keep waiting for the bar on an open Duo or with a leading rail. */
+
 /* A marked pane already has a safe area. After a swap the only pane
    sometimes loses its marker. Repair only that case. */
-body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
+body.is-ios.is-phone.has-native-chrome.has-trailing-rail:is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):dir(ltr) .workspace-split.mod-root
   > .workspace-tabs:not(.mod-beside-rail):nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split)) {
   & .workspace-leaf-content:not([data-type="markdown"]) {
     padding-inline-end: var(--safe-area-inset-right, 0);
@@ -320,7 +324,7 @@ body.is-ios.is-phone.has-native-chrome:not(.has-leading-rail, .has-trailing-rail
   & > .view-actions { justify-self: end; }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail):dir(ltr) .mod-root {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):dir(ltr) .mod-root {
   --sk-gutter: max(22px, 40px - var(--file-margins-x));
 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
@@ -423,7 +427,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr)
   }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) .cm-gutters > [class~="cm-lineNumbers"] {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)) .cm-gutters > [class~="cm-lineNumbers"] {
   min-width: 20px;
 }
 
@@ -470,7 +474,7 @@ body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm
 }
 
 /* Compact rail layout. Inline reader sizing remains authoritative. */
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)) {
   --font-text-size: 15px;
   --p-spacing: var(--sk-size);
 
@@ -507,7 +511,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
 }
 
 /* One root pane and one native rail. Leave the other header layouts alone. */
-body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
+body.is-ios.is-phone.has-native-chrome.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
   .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"]) {

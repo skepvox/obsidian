@@ -1,4 +1,4 @@
-/* skepvox 1.0.14 | MIT | Built from src/ and fonts/ */
+/* skepvox 1.0.15 | MIT | Built from src/ and fonts/ */
 
 /*
 MIT License
@@ -3903,7 +3903,7 @@ body.is-ios.is-phone:where(.has-native-chrome.is-floating-nav.show-view-header:n
   }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr) .workspace-split.mod-root
+body.is-ios.is-phone.has-native-chrome.has-trailing-rail:is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):dir(ltr) .workspace-split.mod-root
   > .workspace-tabs:not(.mod-beside-rail):nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split)) {
   & .workspace-leaf-content:not([data-type="markdown"]) {
     padding-inline-end: var(--safe-area-inset-right, 0);
@@ -3932,7 +3932,7 @@ body.is-ios.is-phone.has-native-chrome:not(.has-leading-rail, .has-trailing-rail
   & > .view-actions { justify-self: end; }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail):dir(ltr) .mod-root {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):dir(ltr) .mod-root {
   --sk-gutter: max(22px, 40px - var(--file-margins-x));
 
   & .workspace-leaf-content[data-type="markdown"] > .view-content {
@@ -4035,7 +4035,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar.has-trailing-rail:dir(ltr)
   }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) .cm-gutters > [class~="cm-lineNumbers"] {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)) .cm-gutters > [class~="cm-lineNumbers"] {
   min-width: 20px;
 }
 
@@ -4080,7 +4080,7 @@ body.is-ios.is-phone.has-native-chrome:is(.has-native-bar, .is-floating-nav) .cm
   }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has-trailing-rail) {
+body.is-ios.is-phone.has-native-chrome:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)) {
   --font-text-size: 15px;
   --p-spacing: var(--sk-size);
 
@@ -4114,7 +4114,7 @@ body.is-ios.is-phone.has-native-chrome.has-native-bar:is(.has-leading-rail, .has
   }
 }
 
-body.is-ios.is-phone.has-native-chrome.has-native-bar.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):not(.has-leading-rail.has-trailing-rail):dir(ltr)
+body.is-ios.is-phone.has-native-chrome.is-floating-nav.show-view-header:is(.has-leading-rail, .has-trailing-rail):is(.has-native-bar, :not(.is-fold-open, .has-leading-rail)):not(.has-leading-rail.has-trailing-rail):dir(ltr)
   .workspace-split.mod-root
   > .workspace-tabs:nth-child(1 of :is(.workspace-tabs, .workspace-split)):nth-last-child(1 of :is(.workspace-tabs, .workspace-split))
   .workspace-leaf:is(.mod-active, .mod-visible, :only-child) > .workspace-leaf-content:is([data-type="markdown"], [data-type="bases"]) {
